@@ -47,6 +47,145 @@ FOOTER_BG= "#444444"
 
 DOCUMENT_MAX_LENGTH = 100
 
+
+
+# ==============================================================
+# =======  functions============================================
+# ==============================================================
+
+
+#TODO: GET INFO FROM METADATA (ADD IN MODEL TRAINING) CHECK ENRICHEMENT RESULT WITH MONGODB
+def display_results(results):
+
+    # Clear table before display results
+    for content in table_frame.winfo_children():
+        content.destroy()
+
+    # update text in result count label
+    if len(results) == 0:
+        results_count.config(text="We couldn't find any relevant results for your question. Please try asking in a different way.")
+    else:
+        results_count.config(text=f"{len(results)} results found")
+
+    headers = ["#", "Detail", "% Similarity"]
+
+    # Add table headers
+    for col, header in enumerate(headers):
+
+        label = tk.Label(
+            table_frame,
+            text=header,
+            bg=TABLE_HEADER_BG,
+            fg=TABLE_HEADER_FG,
+            font=(FONT, 11, "bold"),
+            padx=15,
+            pady=12
+        )
+
+        label.grid(row=0, column=col, sticky="nsew")
+
+    # add results 
+    for index, result in enumerate(results):
+        row = index + 1
+        row_bg = TABLE_BG if index % 2 == 0 else TABLE_ZEBRA_BG
+
+        # first column | result number
+        tk.Label(
+            table_frame,
+            text=row,
+            bg=row_bg,
+            padx=10,
+            pady=15
+        ).grid(row=row, column=0, sticky="nsew")
+
+        # second column | Result content
+        content = tk.Frame(table_frame, bg=row_bg)
+
+        content.grid(
+            row=row,
+            column=1,
+            sticky="nsew"
+        )
+
+        document_title = f"Document {index + 1}"
+        tk.Label(
+            content,
+            text=document_title,
+            font=(FONT, 11, "bold"),
+            bg=row_bg,
+            anchor="w",
+            justify="left",
+            wraplength=500
+        ).pack(fill="x", padx=10, pady=(10, 3))
+
+        document = result["document"]
+        document_text =document[:DOCUMENT_MAX_LENGTH] + ("..." if len(document) > DOCUMENT_MAX_LENGTH else "")
+
+        tk.Label(
+            content,
+            text=document_text,
+            font=(FONT, 10),
+            fg=TABLE_FG,
+            bg=row_bg,
+            wraplength=500,
+            justify="left",
+            anchor="w"
+        ).pack(fill="x", padx=10, pady=(0, 10))
+         
+        # third column | % similarity
+        similarity_fg = get_similarity_color(result['similarity'])
+        tk.Label(
+            table_frame,
+            text=f"{result['similarity']:.0%}",
+            font=(FONT, 12, "bold"),
+            fg=similarity_fg,
+            bg=row_bg
+        ).grid(row=row, column=2, sticky="nsew")
+
+    table_frame.columnconfigure(1, weight=1)
+
+
+def get_similarity_color(similarity):
+    if similarity >= SIMILARITY_HIGH:
+        return SIMILARITY_HIGH_FG
+    elif similarity >= SIMILARITY_MED:
+        return SIMILARITY_MED_FG
+    elif similarity >= SIMILARITY_LOW:
+        return SIMILARITY_LOW_FG
+    else:
+        return SIMILARITY_NONE
+
+def search_click():
+    hide_error()
+
+    try:
+        query = query_input.get().strip()
+        results = search(query)
+        display_results(results)
+
+    except QueryValidationError as err: #/*TODO: Control validation message and syst errors -> log*/
+        show_error(err)
+    except Exception as e:
+        show_error("An unexpected error occurred. Please try again.")
+        print(f"System error: {e}") 
+
+
+def show_error(message):
+    error_label.config(text=message)
+    error_label.pack(
+        after=search_frame,
+        fill="x",
+        anchor="w",
+        pady=(5, 0),
+        padx=(30, 0)
+    )
+
+def hide_error():
+    error_label.pack_forget()
+
+
+
+
 # ==============================================================
 # =======  window ==============================================
 # ==============================================================
@@ -222,139 +361,4 @@ query_input.focus()
 
 window.mainloop()
 
-
-
-# ==============================================================
-# =======  functions============================================
-# ==============================================================
-
-
-#TODO: GET INFO FROM METADATA (ADD IN MODEL TRAINING) CHECK ENRICHEMENT RESULT WITH MONGODB
-def display_results(results):
-
-    # Clear table before display results
-    for content in table_frame.winfo_children():
-        content.destroy()
-
-    # update text in result count label
-    if len(results) == 0:
-        results_count.config(text="We couldn't find any relevant results for your question. Please try asking in a different way.")
-    else:
-        results_count.config(text=f"{len(results)} results found")
-
-    headers = ["#", "Detail", "% Similarity"]
-
-    # Add table headers
-    for col, header in enumerate(headers):
-
-        label = tk.Label(
-            table_frame,
-            text=header,
-            bg=TABLE_HEADER_BG,
-            fg=TABLE_HEADER_FG,
-            font=(FONT, 11, "bold"),
-            padx=15,
-            pady=12
-        )
-
-        label.grid(row=0, column=col, sticky="nsew")
-
-    # add results 
-    for index, result in enumerate(results):
-        row = index + 1
-        row_bg = TABLE_BG if index % 2 == 0 else TABLE_ZEBRA_BG
-
-        # first column | result number
-        tk.Label(
-            table_frame,
-            text=row,
-            bg=row_bg,
-            padx=10,
-            pady=15
-        ).grid(row=row, column=0, sticky="nsew")
-
-        # second column | Result content
-        content = tk.Frame(table_frame, bg=row_bg)
-
-        content.grid(
-            row=row,
-            column=1,
-            sticky="nsew"
-        )
-
-        document_title = f"Document {index + 1}"
-        tk.Label(
-            content,
-            text=document_title,
-            font=(FONT, 11, "bold"),
-            bg=row_bg,
-            anchor="w",
-            justify="left",
-            wraplength=500
-        ).pack(fill="x", padx=10, pady=(10, 3))
-
-        document = result["document"]
-        document_text =document[:DOCUMENT_MAX_LENGTH] + ("..." if len(document) > DOCUMENT_MAX_LENGTH else "")
-
-        tk.Label(
-            content,
-            text=document_text,
-            font=(FONT, 10),
-            fg=TABLE_FG,
-            bg=row_bg,
-            wraplength=500,
-            justify="left",
-            anchor="w"
-        ).pack(fill="x", padx=10, pady=(0, 10))
-         
-        # third column | % similarity
-        similarity_fg = get_similarity_color(result['similarity'])
-        tk.Label(
-            table_frame,
-            text=f"{result['similarity']:.0%}",
-            font=(FONT, 12, "bold"),
-            fg=similarity_fg,
-            bg=row_bg
-        ).grid(row=row, column=2, sticky="nsew")
-
-    table_frame.columnconfigure(1, weight=1)
-
-
-def get_similarity_color(similarity):
-    if similarity >= SIMILARITY_HIGH:
-        return SIMILARITY_HIGH_FG
-    elif similarity >= SIMILARITY_MED:
-        return SIMILARITY_MED_FG
-    elif similarity >= SIMILARITY_LOW:
-        return SIMILARITY_LOW_FG
-    else:
-        return SIMILARITY_NONE
-
-def search_click():
-    hide_error()
-
-    try:
-        query = query_input.get().strip()
-        results = search(query)
-        display_results(results)
-
-    except QueryValidationError as err: #/*TODO: Control validation message and syst errors -> log*/
-        show_error(err)
-    except Exception as e:
-        show_error("An unexpected error occurred. Please try again.")
-        print(f"System error: {e}") 
-
-
-def show_error(message):
-    error_label.config(text=message)
-    error_label.pack(
-        after=search_frame,
-        fill="x",
-        anchor="w",
-        pady=(5, 0),
-        padx=(30, 0)
-    )
-
-def hide_error():
-    error_label.pack_forget()
 
