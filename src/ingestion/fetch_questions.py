@@ -1,9 +1,11 @@
 #Questions
-
+from environment.current_dail import dates
+from pathlib import Path
 import requests
 import json
 
 all_questions = []
+questions_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "questions.json"
 
 def fetch_questions(start_date, end_date):
     BASE_URL = "https://api.oireachtas.ie/v1/questions"
@@ -32,32 +34,42 @@ def fetch_questions(start_date, end_date):
 
             print(f"Total {len(all_questions)} records.")
 
+            #save collected records
+            with open(questions_file, "w") as file:
+                json.dump(all_questions, file, indent=4)
+
             # Move to the next page
             params["skip"] += len(records)
 
             # Stop when the last page is reached
             if len(records) < params["limit"]:
-                with open("data/raw_data/questions.json", "w") as file:
-                    json.dump(all_questions, file, indent=4)
-                print("Total questions collected:", len(all_questions))
                 break
 
-        # 2. The request exceeds the specified timeout.
+        #The request exceeds the specified timeout.
         except requests.exceptions.Timeout as e:
             print(f"Timeout: {e}")
+            raise
 
-        # 3. Oireachtas returns an unsuccessful HTTP response (e.g., 401, 429, or 500).
+        #Oireachtas returns an unsuccessful HTTP response (e.g., 401, 429, or 500).
         except requests.HTTPError as error:
             print(f"Oireachtas endpoint returned HTTP {error}.")
+            raise
 
-        # 4. A connection failure or another request-related error occurs
-        except requests.exceptions.RequestException as e:
-            print(f"Something went wrong -->: {e}")
-
-        # 5. The server returns a response that cannot be decoded as valid JSON.
+        #The server returns a response that cannot be decoded as valid JSON.
         except requests.exceptions.JSONDecodeError as e: #response isnt valid json
             print(f"The response is not a valid JSON: {e}")
+            raise
 
-        return None
+        #A connection failure or another request-related error occurs
+        except requests.exceptions.RequestException as e:
+            print(f"Something went wrong -->: {e}")
+            raise
 
-    return all_questions
+def execute_fetch_questions():
+    for date in dates.dates:
+        for start_date, end_date in date:
+            fetch_questions(start_date, end_date)
+
+# print("Total questions collected:", len(all_questions))
+
+
