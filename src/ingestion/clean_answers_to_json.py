@@ -41,6 +41,6 @@ def fetch_cleaned_questions(df):
             cleaned_questions.append(question)
 
     with open(questions_file, "w") as file:
-        json.dump(cleaned_questions, file, indent=4)
+        json.dump(cleaned_questions, file, indent=4,default=int)
 
     print("Total questions in questions_cleaned.json : ", len(cleaned_questions))
