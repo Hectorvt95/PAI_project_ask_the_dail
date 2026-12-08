@@ -1,0 +1,80 @@
+from pymongo import MongoClient
+from sentence_transformers import SentenceTransformer
+import pandas as pd
+
+#model to use from hugging face
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+#this to get the cleaned questions from the db
+client = MongoClient("mongodb://127.0.0.1:27018", serverSelectionTimeoutMS=5000)
+db = client["ask_the_dail"]
+questions = db["cleaned_questions"]
+
+#this will include questions and answers fieds from the mongo db
+questions_records = list(questions.find({}, {"questionText":1,"answerText":1}))
+
+#we have to extract the text for each question retrieved
+text = []
+
+#This will ensure that if a question has a None, it doesnt brake/cause noise, but
+#will manage by inserting a ""
+for question in questions_records:
+    question_text = question.get("questionText")
+    answer_text = question.get("answerText")
+
+    if pd.isna(question_text):
+        question_text = ""
+    if pd.isna(answer_text):
+        answer_text = ""
+
+    text.append("Question: " + question_text + "\n" +
+                  "Answer: " + answer_text)
+
+#vectors will be a list of encoded tuples of questions and answers
+vectors = model.encode(
+    text,
+    normalize_embeddings=True,
+    batch_size=64).tolist()
+
+#zip will take each record and vector as pairs
+for question, vector in zip(questions_records, vectors):
+
+    result = questions.update_one(
+        {"_id": question["_id"]},
+        {"$set": {"embedding": vector}},
+        upsert=True)
+
+    print(f"Question/Answer with id {question["_id"]} saved as vector")
+
+    if result.modified_count:
+        print(f"Question/Answer with id {question["_id"]} updated with embedding vectors")
+    else:
+        print(f"Question id-{question["_id"]} already exists without changes")
+
+client.close()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,6 +1,5 @@
 from pathlib import Path
 import json
-import pandas as pd
 
 cleaned_questions=[]
 questions_file = Path(__file__).resolve().parents[2]/ "data" / "processed" / "questions_cleaned.json"

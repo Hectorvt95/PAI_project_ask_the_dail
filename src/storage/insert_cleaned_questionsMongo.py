@@ -4,7 +4,7 @@ import numpy as np
 
 client = MongoClient("mongodb://127.0.0.1:27018",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
-cleaned_questions = db["cleaned_questions"]
+cleaned_questions = db["questions"]
 
 def insert_cleaned_questions(df):
 
