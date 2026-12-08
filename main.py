@@ -6,7 +6,6 @@ from pymongo import MongoClient
 import pandas as pd
 import json
 
-
 #Fetching all the questions from the API, this will save then into a JSON file and store them as a list of dictionaries in all_raw_questions
 
 def json_questions():
@@ -71,6 +70,8 @@ def main():
 
     #load the cleaned questions into the DB
     # insert_cleaned_questionsMongo.insert_cleaned_questions(df_cleaned)
+
+    #Load the cleaned questions from db to vectorisation process
 
 
 
