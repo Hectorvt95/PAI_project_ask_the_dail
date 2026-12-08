@@ -13,7 +13,7 @@ def fetch_questions(start_date, end_date):
     params = {
         "date_start": start_date,
         "date_end": end_date,
-        "limit": 500,
+        "limit": 3,
         "skip": 0
     }
 

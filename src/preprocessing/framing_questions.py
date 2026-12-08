@@ -11,6 +11,7 @@ def create_df_questions():
     len(raw_records_questions) #this is a list of dictionaries with all the raw questions
 
     df = pd.json_normalize(raw_records_questions, sep="_") #this will flatten the whole nested elements
+    df = df.iloc[-2000:].copy()
     df["showAs"] = df["showAs"].str.strip() #to remove the extra spaces before and after the
 
     #selection of the columns we want to drop as we dont need them to be in the database
@@ -37,7 +38,7 @@ def create_df_questions():
     # print(df.shape)
     # print(df.columns.tolist())
     # print(df.head(2))
-
+    print("A subset of the last 2000 last questions has been created")
     return df
 
 
