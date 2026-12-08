@@ -1,0 +1,5 @@
+# MongoDB database files
+database/nosql/ask_the_dail_DB/
+
+# ChromaDB vector database
+database/chroma_db/

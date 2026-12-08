@@ -91,9 +91,9 @@ def insert_questionsmongo(raw_data_questions):
         result = raw_questions.update_one(
             {"_id": _id},
             {"$set": question},
-            upsert=True
-        )
+            upsert=True)
         number_id +=1
+
         if result.upserted_id:
             #print(result.acknowledged)
             print(f"New question inserted, id: {number_id} - {result.acknowledged}" )
