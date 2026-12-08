@@ -2,7 +2,7 @@
 from pymongo import MongoClient
 
 #mongo dababase connection
-client = MongoClient("mongodb://127.0.0.1:27018",serverSelectionTimeoutMS=5000)
+client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
 raw_members = db["raw_members"]
 members = db["members"]

@@ -3,7 +3,7 @@ import pandas as pd
 from pymongo import MongoClient
 
 def create_df_questions():
-    client = MongoClient("mongodb://127.0.0.1:27018",serverSelectionTimeoutMS=5000)
+    client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
     db = client["ask_the_dail"]
     raw_questions = db["raw_questions"]
 

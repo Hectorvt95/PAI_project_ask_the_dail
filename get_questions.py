@@ -21,7 +21,7 @@ def load_clean_questions():
 
 def connection_check_mongo():
     client = MongoClient(
-        "mongodb://127.0.0.1:27018",
+        "mongodb://127.0.0.1:27018/?directConnection=true",
         serverSelectionTimeoutMS=5000)
     try:
         # Ping the server to confirm the connection.
@@ -35,50 +35,46 @@ def main():
     #json_questions()
 
     #Load questions.json
-    #raw_data_questions = load_raw_questions()
-    #print("Total questions collected:", len(raw_data_questions))
+    raw_data_questions = load_raw_questions()
+    print("Total questions collected:", len(raw_data_questions))
 
     #Check if MongoDB is running in Docker.
-    #connection_check_mongo()
+    connection_check_mongo()
 
     #Insert questions into MongoDB
-    #insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
+    insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
     #db object, re organize them and re name them
-    #preprocessed_df = framing_questions.create_df_questions()
-    #print(preprocessed_df.shape)
-    #print(preprocessed_df.columns.tolist())
+    preprocessed_df = framing_questions.create_df_questions()
+    print(preprocessed_df.shape)
+    print(preprocessed_df.columns.tolist())
 
     #now we will extract each answer from their corresponding question, this extraction will be from an xml
-    #df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
+    df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
 
     #for the answers we need to perform some cleaning
-    #df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
+    df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
 
     #proceeding with general cleaning procedure for cols such as fill empty strings, date col type to int
     #int to int
-    #df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
+    df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
 
     #save the df into a cleaned json
-    #clean_answers_to_json.fetch_cleaned_questions(df_cleaned)
-    #print("The cleaned questions were saved as a JSON at data/processed/questions_cleaned.json")
+    clean_answers_to_json.fetch_cleaned_questions(df_cleaned)
+    print("The cleaned questions were saved as a JSON at data/processed/questions_cleaned.json")
 
     #load the cleaned questions
-    #cleaned_questions = load_clean_questions()
-    #df_cleaned = pd.DataFrame(cleaned_questions)
+    cleaned_questions = load_clean_questions()
+    df_cleaned = pd.DataFrame(cleaned_questions)
 
     #load the cleaned questions into the DB
-    #insert_cleaned_questionsMongo.insert_cleaned_questions(df_cleaned)
+    insert_cleaned_questionsMongo.insert_cleaned_questions(df_cleaned)
 
-    #print("The cleaned questions were inserted into MongoDB")
+    print("The cleaned questions were inserted into MongoDB")
 
-    load
-
-
-
-
+    #then goes vetorize_question to add the vector into the db
 
 if __name__ == "__main__":
     main()

@@ -1,12 +1,18 @@
 
+
 services:
   mongodb:
-    image: mongo:8.0
+    image: mongodb/mongodb-atlas-local:8.3
     container_name: ask_the_dail
     ports:
       - "127.0.0.1:27018:27017"
     volumes:
-      - ./ask_the_dail_DB:/data/db
+      - atlas_db:/data/db
+      - atlas_configdb:/data/configdb
+      - atlas_mongot:/data/mongot
     restart: unless-stopped
 
- 
+volumes:
+  atlas_db:
+  atlas_configdb:
+  atlas_mongot:
