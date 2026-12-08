@@ -23,8 +23,8 @@ def fetch_cleaned_questions(df):
             answerBy = df.at[i,"answer_by"]
 
             question = {
-                "_id": _id,
-                "date": date,
+                "_id": int(_id),
+                "date": int(date),
                 "questionNumber": questionNumber,
                 "dail_number": dail_number,
                 "debateId": debateId,
@@ -41,6 +41,6 @@ def fetch_cleaned_questions(df):
             cleaned_questions.append(question)
 
     with open(questions_file, "w") as file:
-        json.dump(cleaned_questions, file, indent=4,default=int)
+        json.dump(cleaned_questions, file, indent=4, default=str)
 
     print("Total questions in questions_cleaned.json : ", len(cleaned_questions))

@@ -48,7 +48,7 @@ def extract_answer(df):
 def clean_answers(df):
     # now for each question they ask, there is a number linked, lets remove that number with a regex
     # https://docs.python.org/3/library/re.html
-    df["question_text"] = df["question_text"].str.replace(r"^\s*\d{1,2}\.\s*", "", regex=True) #from the start lets remove numbers with 1 or 2 digits and the dot that comes after
+    df["question_text"] = df["question_text"].str.replace(r"^\s*\d{1,3}\.\s*", "", regex=True) #from the start lets remove numbers with 1 or 3 digits and the dot that comes after
     print("The new question_text col has been cleaned from the numeric question at the start. i.e. -> 1. The question..")
 
     #There are some weird results inside the answers such as  \n\t\t\t\t\t\t  and this is because it registers the line brakes inside the xml, we need to get rid of these
