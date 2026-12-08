@@ -11,8 +11,12 @@ import json
 def json_questions():
     fetch_api_raw_questions.execute_fetch_questions()
 
-def load_questions():
+def load_raw_questions():
     with open("data/raw/questions.json", "r", encoding="utf-8") as file:
+        return json.load(file)
+
+def load_clean_questions():
+    with open("data/processed/clean_questions.json", "r", encoding="utf-8") as file:
         return json.load(file)
 
 def connection_check_mongo():
@@ -28,38 +32,41 @@ def connection_check_mongo():
 
 def main():
     #Fetch from API and save the response as a JSON
-    json_questions()
+    #json_questions()
 
     #Load questions.json
-    raw_data_questions = load_questions()
-    print("Total questions collected:", len(raw_data_questions))
+    #raw_data_questions = load_raw_questions()
+    #print("Total questions collected:", len(raw_data_questions))
 
     #Check if MongoDB is running in Docker.
-    connection_check_mongo()
+    #connection_check_mongo()
 
     #Insert questions into MongoDB
-    insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
+    #insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
     #db object, re organize them and re name them
-    preprocessed_df = framing_questions.create_df_questions()
-    print(preprocessed_df.shape)
-    print(preprocessed_df.columns.tolist())
+    #preprocessed_df = framing_questions.create_df_questions()
+    #print(preprocessed_df.shape)
+    #print(preprocessed_df.columns.tolist())
 
     #now we will extract each answer from their corresponding question, this extraction
     #will be from an xml
-    df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
+    #df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
 
     #for the corrected answers we need to perform some cleaning
-    df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
+    #df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
 
     #proceeding with general cleaning procedure for cols such as fill empty strings, date col type to int
     #int to int
-    df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
+    #df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
 
     #save the df into a cleaned json
-    clean_answers_to_json.fetch_cleaned_questions(df_cleaned)
+    #clean_answers_to_json.fetch_cleaned_questions(df_cleaned)
+
+    #insert the
+
 
 
 if __name__ == "__main__":
