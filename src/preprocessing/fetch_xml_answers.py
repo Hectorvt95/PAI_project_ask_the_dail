@@ -55,7 +55,7 @@ def clean_answers(df):
     df["answer_text"] = df["answer_text"].fillna("").apply(lambda x: " ".join(str(x).split())) #this will change all the spaces and indentations for a single space.
     print("The new answer_text column has been cleaned fom the line brakes such as /n/t ")
 
-    #The question col might have the same problem, so we will have to apply the same cleaning technique
+    #The question col might have the same problem, so we will have to apply the same cleaning technique as before
     df["question_text"] = df["question_text"].fillna("").apply(lambda x: " ".join(str(x).split()))
     print("The new question_text column has been cleaned fom the line brakes such as /n/t ")
 

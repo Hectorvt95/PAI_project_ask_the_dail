@@ -1,7 +1,7 @@
-from ingestion import fetch_api_raw_questions
-from preprocessing import framing_questions, fetch_xml_answers
-from storage import insert_raw_questionsMongo, insert_cleaned_questionsMongo
-from ingestion import clean_answers_to_json
+from src.ingestion import fetch_api_raw_questions
+from src.preprocessing import framing_questions, fetch_xml_answers
+from src.storage import insert_raw_questionsMongo, insert_cleaned_questionsMongo
+from src.ingestion import clean_answers_to_json
 from pymongo import MongoClient
 import pandas as pd
 import json
@@ -46,26 +46,32 @@ def main():
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
-    #db object, re organize them and re name them
+    #db object, re organize them and re name them.*#Here we frame the information we want to work with for each record
     preprocessed_df = framing_questions.create_df_questions()
     print(preprocessed_df.shape)
     print(preprocessed_df.columns.tolist())
 
-    #now we will extract each answer from their corresponding question, this extraction will be from an xml
+    #now we will extract each answer from their corresponding cleaned question, this extraction will be from an xml
+    #this to enrich our db by extracting the corresponding answer
     df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
 
-    #for the answers we need to perform some cleaning
+    #for the answers we need to perform some cleaning such as:
+    # remove the first numbers from the answer as the answer is linked to a question for example it might start as "1. the ..." or "67. It was .."
+    # remove the line brakes \n \t out of both text, answers and questions
+    # remove the training document id that its contained in the question text.
     df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
 
-    #proceeding with general cleaning procedure for cols such as fill empty strings, date col type to int
-    #int to int
+    #proceeding with general cleaning procedure for cols such as:
+    # fill empty strings with None type so its read as Null
+    # date col type to int
+    # int to int
     df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
 
-    #save the df into a cleaned json
+    #save the clean question-answer dataframe into a cleaned json
     clean_answers_to_json.fetch_cleaned_questions(df_cleaned)
     print("The cleaned questions were saved as a JSON at data/processed/questions_cleaned.json")
 
-    #load the cleaned questions
+    #load the cleaned question-anaswers from the json
     cleaned_questions = load_clean_questions()
     df_cleaned = pd.DataFrame(cleaned_questions)
 
@@ -74,7 +80,8 @@ def main():
 
     print("The cleaned questions were inserted into MongoDB")
 
-    #then goes vetorize_question to add the vector into the db
+    #the next step is the vectorisation of the questions and answers, next is vectorise_questions.py
+
 
 if __name__ == "__main__":
     main()

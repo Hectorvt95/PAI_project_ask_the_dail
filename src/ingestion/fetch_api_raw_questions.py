@@ -30,7 +30,8 @@ def fetch_questions(start_date, end_date):
             print(f"No records found in range {start_date}-{end_date}")
 
         else:
-            #here we select 3 random questions per range of day
+            #here we select 100 random questions per range of months, it collects all the responses from the
+            #selected range of days lets say 01-01 to 31-01
             records = rng.sample(records, k=min(100, len(records)))
             all_questions.extend(records)
             print(f"Records added: {len(records)} for {start_date}. Total of {len(all_questions)} records fetched.")
