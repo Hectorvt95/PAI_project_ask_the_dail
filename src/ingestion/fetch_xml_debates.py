@@ -1,147 +1,142 @@
-"""
-Ingest from XML: fill in the speech text for debate days whose API record has none.
-
-For about a third of the sitting days in the window, the debates API lists the
-sections and speakers but no speech text. The full text is always in the day's
-Akoma Ntoso XML file (record.formats.xml.uri). This script downloads that XML
-for those days only, and stores the speeches in the SAME shape as the API's
-debateSections, in a field `xml_sections` of the raw_debates document, so the
-cleaning step can treat both sources alike.
-
-Re-running is safe: days that already have text (from the API or the XML)
-are skipped.
-
-Usage (from the repository root):
-    python -m src.ingestion.fetch_xml_debates
-"""
-import argparse
-from datetime import date, datetime, timezone
-import re
 import time
+from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
 import requests
+from pymongo import MongoClient, errors
 
-from src.utils import config
-from src.utils.helpers import ApiError, get_with_retry
+MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
+DATABASE_NAME = "ask_the_dail"
+START_DATE = "2024-12-18"
 
-SPACE_RE = re.compile(r"\s+")
-HAS_API_TEXT = "record.debateSections.debateSection.text.0"
-
-
-def _local(tag):
-    return tag.split("}")[-1]
+NS = {"akn": "http://docs.oasis-open.org/legaldocml/ns/akn/3.0/CSD13"}
 
 
-def _text(element):
-    return SPACE_RE.sub(" ", "".join(element.itertext())).strip()
-
-
-def parse_day_xml(xml_text, day_uri):
-    """
-    One debate day's XML -> a list shaped like the API's debateSections:
-    [{"debateSection": {"uri", "showAs", "debateSectionId", "parentDebateSection",
-                        "text": [{"textType": "speech", "text", "speaker": {...}}]}}]
-    Only sections with at least one speech are returned.
-    """
-    root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
-    persons = {}
-    for el in root.iter():
-        if _local(el.tag) == "TLCPerson":
-            href = el.get("href") or ""
-            persons[el.get("eId")] = {
-                "showAs": el.get("showAs") or "",
-                "memberCode": href.rstrip("/").split("/")[-1] if "/member/id/" in href else None,
-            }
-
-    parent_of = {child: parent for parent in root.iter() for child in parent}
-    base = day_uri.rsplit("/", 1)[0] if day_uri else ""          # .../debate/main -> .../debate
-    sections = []
-    for sec in root.iter():
-        if _local(sec.tag) != "debateSection":
-            continue
-        heading = next((_text(c) for c in sec if _local(c.tag) == "heading"), "")
-        parent = parent_of.get(sec)
-        parent_heading = ""
-        if parent is not None and _local(parent.tag) == "debateSection":
-            parent_heading = next((_text(c) for c in parent if _local(c.tag) == "heading"), "")
-
-        speeches = []
-        for sp in sec:                                            # direct children only
-            if _local(sp.tag) != "speech":
-                continue
-            ref = (sp.get("by") or "").lstrip("#")
-            person = persons.get(ref, {})
-            from_text = next((_text(c) for c in sp if _local(c.tag) == "from"), "")
-            words = " ".join(_text(c) for c in sp if _local(c.tag) == "p").strip()
-            if not words:
-                continue
-            speeches.append({
-                "textType": "speech",
-                "text": words,
-                "speaker": {"showAs": person.get("showAs") or from_text,
-                            "memberCode": person.get("memberCode"),
-                            "role": (sp.get("as") or "").lstrip("#").replace("_", " ") or None},
-            })
-        if speeches:
-            eid = sec.get("eId")
-            sections.append({"debateSection": {
-                "uri": f"{base}/{eid}" if base and eid else None,
-                "debateSectionId": eid,
-                "showAs": heading,
-                "parentDebateSection": {"showAs": parent_heading} if parent_heading else None,
-                "text": speeches,
-            }})
-    return sections
-
-
-def fill_missing_text(db, start=None, end=None, session=None):
-    start = start or config.WINDOW_START
-    end = end or config.window_end()
-    session = session or requests.Session()
-    session.headers.update({"User-Agent": "AskTheDail-student-project (NCI H9PAI)"})
-
-    query = {"record.date": {"$gte": start, "$lte": end},
-             HAS_API_TEXT: {"$exists": False}, "xml_sections": {"$exists": False}}
-    todo = list(db.raw_debates.find(query, {"record.uri": 1, "record.formats": 1, "record.date": 1}))
-    counts = {"days_to_fill": len(todo), "filled": 0, "no_xml_link": 0, "no_speeches_in_xml": 0,
-              "failed": 0}
-    print(f"{len(todo)} debate days in {start}..{end} have no speech text in the API record")
-
-    for i, doc in enumerate(todo, start=1):
-        record = doc.get("record") or {}
-        uri = ((record.get("formats") or {}).get("xml") or {}).get("uri")
-        if not uri:
-            counts["no_xml_link"] += 1
-            continue
+def download_xml(url):
+    for attempt in range(2):
         try:
-            response = get_with_retry(session, uri)
-            response.encoding = "utf-8"
-            sections = parse_day_xml(response.text, record.get("uri"))
-        except (ApiError, ET.ParseError) as exc:
-            print(f"  failed {record.get('date')}: {exc}")
-            counts["failed"] += 1
+            response = requests.get(url, timeout=60)
+            response.raise_for_status()
+            return response.content
+        except requests.exceptions.RequestException as error:
+            print(f"Error: could not download {url} (attempt {attempt + 1}): {error}")
+            time.sleep(5)
+    return None
+
+
+def read_speaker_names(root):
+    names = {}
+    for person in root.findall(".//akn:TLCPerson", NS):
+        names[person.get("eId")] = person.get("showAs")
+    return names
+
+
+def parse_day_xml(xml_content):
+    root = ET.fromstring(xml_content)
+    names = read_speaker_names(root)
+
+    speeches_by_section = {}
+    for section in root.findall(".//akn:debateSection", NS):
+        section_id = section.get("eId")
+        speeches = []
+
+        for speech in section.findall("akn:speech", NS):
+            speaker_id = speech.get("by", "").replace("#", "")
+            speaker = names.get(speaker_id)
+            if speaker is None:
+                speaker = speech.findtext("akn:from", default="", namespaces=NS).strip()
+
+            paragraphs = []
+            for paragraph in speech.findall("akn:p", NS):
+                paragraphs.append("".join(paragraph.itertext()))
+            text = " ".join(paragraphs).strip()
+
+            if text != "":
+                speeches.append({"speaker": speaker, "text": text})
+
+        if len(speeches) > 0:
+            speeches_by_section[section_id] = speeches
+
+    return speeches_by_section
+
+
+def find_sections_without_text(collection):
+    query = {
+        "date": {"$gte": START_DATE},
+        "section.text.0": {"$exists": False},
+        "xml_speeches": {"$exists": False}
+    }
+    fields = {"_id": 1, "date": 1, "xml_uri": 1, "section.debateSectionId": 1}
+    return list(collection.find(query, fields))
+
+
+def group_by_day(sections):
+    days = {}
+    for section in sections:
+        xml_uri = section.get("xml_uri")
+        if xml_uri is None:
             continue
-        if not sections:
-            counts["no_speeches_in_xml"] += 1
-        db.raw_debates.update_one({"_id": doc["_id"]}, {"$set": {
-            "xml_sections": sections, "xml_uri": uri,
-            "xml_fetched_at": datetime.now(timezone.utc)}})
-        counts["filled"] += 1
-        if i % 10 == 0 or i == len(todo):
-            print(f"  {i}/{len(todo)} days processed")
-        time.sleep(config.PAUSE_BETWEEN_REQUESTS)
-    return counts
+        if xml_uri not in days:
+            days[xml_uri] = []
+        days[xml_uri].append(section)
+    return days
 
 
-def main(argv=None):
-    from src.storage.store_debates_mongo import get_db
+def fill_from_xml(collection):
+    sections = find_sections_without_text(collection)
+    print(f"{len(sections)} debate sections have no speech text in the API record")
 
-    parser = argparse.ArgumentParser(description="Fill missing debate text from the day XML")
-    parser.add_argument("--start", default=None)
-    parser.add_argument("--end", default=None)
-    args = parser.parse_args(argv)
-    print("Finished:", fill_missing_text(get_db(), args.start, args.end))
+    days = group_by_day(sections)
+    print(f"Their text is in {len(days)} sitting-day XML files")
+
+    filled = 0
+    not_in_xml = 0
+    failed_days = 0
+    fetched_at = datetime.now(timezone.utc).isoformat()
+
+    for xml_uri in days:
+        content = download_xml(xml_uri)
+        if content is None:
+            failed_days += 1
+            continue
+
+        try:
+            speeches_by_section = parse_day_xml(content)
+        except ET.ParseError as error:
+            print(f"Error: could not read the XML from {xml_uri}: {error}")
+            failed_days += 1
+            continue
+
+        for section in days[xml_uri]:
+            section_id = section.get("section", {}).get("debateSectionId")
+            speeches = speeches_by_section.get(section_id, [])
+
+            collection.update_one(
+                {"_id": section["_id"]},
+                {"$set": {"xml_speeches": speeches, "xml_fetched_at": fetched_at}}
+            )
+            if len(speeches) > 0:
+                filled += 1
+            else:
+                not_in_xml += 1
+
+        time.sleep(0.5)
+
+    print(f"Filled {filled} sections from XML")
+    print(f"{not_in_xml} sections had no speeches in the XML either")
+    print(f"{failed_days} days could not be downloaded or read")
+
+
+def main():
+    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+        collection = client[DATABASE_NAME]["raw_debates"]
+        fill_from_xml(collection)
+    except errors.ServerSelectionTimeoutError:
+        print(f"Error: cannot reach MongoDB at {MONGO_URI}. Is the Docker container running?")
+    finally:
+        client.close()
 
 
 if __name__ == "__main__":

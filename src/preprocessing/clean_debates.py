@@ -1,122 +1,238 @@
-"""
-Cleaning steps for the debates. Each step takes the speeches table and returns
-(cleaned table, number of rows affected), so the notebook can show every step.
+import csv
+import json
+import os
+from datetime import datetime
 
-Run the whole cleaning without the notebook:
-    python -m src.preprocessing.clean_debates
-"""
-import html
-import re
-import unicodedata
+from pymongo import MongoClient, errors
 
-import pandas as pd
+MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
+DATABASE_NAME = "ask_the_dail"
+START_DATE = "2024-12-18"
 
-from src.utils import config
-from src.utils.helpers import is_missing
+MIN_WORDS = 8
 
-TAG_RE = re.compile(r"<[^>]+>")
-SPACE_RE = re.compile(r"\s+")
-CHAIR_LABELS = ["An Ceann Comhairle", "An Leas-Cheann Comhairle", "An Cathaoirleach",
-                "An Leas-Chathaoirleach", "An Cathaoirleach Gníomhach", "Acting Chairperson"]
+SPEECHES_FILE = "data/processed/debates_speeches.json"
+QUALITY_FILE = "results/outputs/debates_data_quality.csv"
+
+CHAIR_LABELS = [
+    "An Ceann Comhairle",
+    "An Leas-Cheann Comhairle",
+    "An Cathaoirleach Gníomhach",
+    "An Cathaoirleach",
+    "An Leas-Chathaoirleach",
+    "Acting Chairperson"
+]
 
 
-def normalise_text(text):
-    """Repair wrong encoding (DÃ¡il -> Dáil), remove HTML, use NFC and tidy spaces. Case is kept."""
-    if is_missing(text):
-        return ""
-    if "Ã" in text or "â€" in text:          # typical signs of UTF-8 read as Windows-1252
+def read_raw_sections():
+    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+        collection = client[DATABASE_NAME]["raw_debates"]
+        return list(collection.find({"date": {"$gte": START_DATE}}).sort("date", 1))
+    except errors.ServerSelectionTimeoutError:
+        print(f"Error: cannot reach MongoDB at {MONGO_URI}. Is the Docker container running?")
+        return []
+    finally:
+        client.close()
+
+
+def is_valid_date(text):
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def get_speeches(raw):
+    speeches = []
+    section = raw.get("section", {})
+    text_list = section.get("text")
+    if text_list is None:
+        text_list = []
+
+    for item in text_list:
+        if item.get("textType") == "speech":
+            speaker = None
+            if item.get("speaker") is not None:
+                speaker = item["speaker"].get("showAs")
+            speeches.append({"speaker": speaker, "text": item.get("text")})
+
+    if len(speeches) == 0:
+        speeches = raw.get("xml_speeches", [])
+    return speeches
+
+
+def validate_sections(raw_sections):
+    valid = []
+    rejected = 0
+    for raw in raw_sections:
+        if raw.get("_id") is None or not is_valid_date(raw.get("date")):
+            rejected += 1
+            continue
+        if len(get_speeches(raw)) == 0:
+            rejected += 1
+            continue
+        valid.append(raw)
+    return valid, rejected
+
+
+def flatten_speeches(sections):
+    speeches = []
+    for raw in sections:
+        section = raw.get("section", {})
+        position = 0
+        for speech in get_speeches(raw):
+            speeches.append({
+                "section_id": raw["_id"],
+                "date": raw["date"],
+                "house": raw.get("house"),
+                "chamber": raw.get("chamber"),
+                "title": section.get("showAs"),
+                "position": position,
+                "speaker": speech.get("speaker"),
+                "text": speech.get("text")
+            })
+            position += 1
+    return speeches
+
+
+def fix_broken_characters(text):
+    if "Ã" in text or "â€" in text:
         try:
             text = text.encode("cp1252").decode("utf-8")
         except (UnicodeEncodeError, UnicodeDecodeError):
             pass
-    text = html.unescape(TAG_RE.sub(" ", text))
-    text = unicodedata.normalize("NFC", text).replace(" ", " ").replace("​", "")
-    return SPACE_RE.sub(" ", text).strip()
-
-
-def strip_speaker_label(text, speaker):
-    """Remove a speaker label at the start ("Deputy X ...", "An Cathaoirleach ...")."""
-    labels = list(CHAIR_LABELS)
-    if speaker:
-        labels += [f"Deputy {speaker}", f"Senator {speaker}", speaker]
-    for label in sorted(labels, key=len, reverse=True):     # longest first
-        if text.startswith(label + " "):
-            return text[len(label) + 1:].lstrip(" :.-")
     return text
 
 
-def remove_missing_text(speeches):
-    missing = speeches["text"].map(is_missing)
-    return speeches[~missing].copy(), int(missing.sum())
+def remove_speaker_label(text, speaker):
+    labels = list(CHAIR_LABELS)
+    if speaker:
+        labels.append(f"Deputy {speaker}")
+        labels.append(f"Senator {speaker}")
+        labels.append(speaker)
+
+    for label in labels:
+        if text.startswith(label + " "):
+            text = text[len(label) + 1:]
+            if text.startswith("("):
+                end = text.find(")")
+                if end != -1:
+                    text = text[end + 1:]
+            return text.strip()
+    return text
 
 
-def normalise_speeches(speeches):
-    original = speeches["text"].copy()
-    out = speeches.copy()
-    out["text"] = [strip_speaker_label(normalise_text(t), s) for t, s in zip(out["text"], out["speaker"])]
-    return out, int((original != out["text"]).sum())
+def clean_text(text, speaker):
+    text = fix_broken_characters(text)
+    text = " ".join(text.split())
+    text = remove_speaker_label(text, speaker)
+    return text
 
 
-def remove_short_speeches(speeches, min_words=None):
-    min_words = min_words or config.MIN_WORDS
-    out = speeches.copy()
-    out["words"] = out["text"].str.split().str.len()
-    short = out["words"] < min_words
-    return out[~short].copy(), int(short.sum())
+def clean_speeches(speeches):
+    cleaned = []
+    missing = 0
+    changed = 0
+    for speech in speeches:
+        text = speech.get("text")
+        if text is None or text.strip() == "":
+            missing += 1
+            continue
+
+        new_text = clean_text(text, speech.get("speaker"))
+        if new_text != text:
+            changed += 1
+
+        speech["text"] = new_text
+        cleaned.append(speech)
+    return cleaned, missing, changed
 
 
-def standardise_dates(speeches, start=None, end=None):
-    """Dates to YYYY-MM-DD; drop rows whose date is invalid or outside the window."""
-    start, end = start or config.WINDOW_START, end or config.window_end()
-    parsed = pd.to_datetime(speeches["date"], errors="coerce")
-    bad = parsed.isna() | (parsed < pd.Timestamp(start)) | (parsed > pd.Timestamp(end))
-    out = speeches.copy()
-    out["date"] = parsed.dt.strftime("%Y-%m-%d")
-    return out[~bad].copy(), int(bad.sum())
+def remove_short_speeches(speeches):
+    kept = []
+    removed = 0
+    for speech in speeches:
+        word_count = len(speech["text"].split())
+        if word_count < MIN_WORDS:
+            removed += 1
+            continue
+        speech["word_count"] = word_count
+        kept.append(speech)
+    return kept, removed
 
 
-def remove_duplicate_speeches(speeches):
-    key = (speeches["section_uri"].astype(str) + "|" + speeches["speaker"].astype(str)
-           + "|" + speeches["text"].str.lower())
-    dupes = key.duplicated()
-    return speeches[~dupes].copy(), int(dupes.sum())
+def remove_duplicates(speeches):
+    kept = []
+    seen = set()
+    removed = 0
+    for speech in speeches:
+        key = (speech["section_id"], speech["speaker"], speech["text"].lower())
+        if key in seen:
+            removed += 1
+            continue
+        seen.add(key)
+        kept.append(speech)
+    return kept, removed
 
 
-def run_cleaning(raw_days):
-    """All steps in order. Returns (clean chunks DataFrame, data-quality rows)."""
-    from src.preprocessing.transform_debates import chunk_sections, flatten_speeches
+def save_speeches(speeches):
+    os.makedirs("data/processed", exist_ok=True)
+    with open(SPEECHES_FILE, "w", encoding="utf-8") as file:
+        json.dump(speeches, file, indent=4, ensure_ascii=False)
+    print(f"Saved {len(speeches)} clean speeches to {SPEECHES_FILE}")
 
-    quality = []
-    speeches, _ = flatten_speeches(raw_days)
-    quality.append(("flatten", len(raw_days), len(speeches), "sitting days -> one row per speech"))
-    for name, step, reason in [
-        ("missing text", remove_missing_text, "no text to search"),
-        ("normalise text", normalise_speeches, "texts tidied (count unchanged)"),
-        ("short interjections", remove_short_speeches, f"fewer than {config.MIN_WORDS} words"),
-        ("dates", standardise_dates, "invalid or outside the window"),
-        ("duplicates", remove_duplicate_speeches, "same speaker, section and text"),
-    ]:
-        before = len(speeches)
-        speeches, affected = step(speeches)
-        quality.append((name, before, len(speeches), f"{affected:,} {reason}"))
-    chunks = chunk_sections(speeches)
-    quality.append(("chunking", len(speeches), len(chunks), f"chunks of up to {config.CHUNK_WORDS} words"))
-    report = pd.DataFrame(quality, columns=["step", "records_before", "records_after", "reason"])
-    return chunks, report
+
+def save_quality_report(rows):
+    os.makedirs("results/outputs", exist_ok=True)
+    with open(QUALITY_FILE, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["step", "records_before", "records_after", "note"])
+        for row in rows:
+            writer.writerow(row)
+    print(f"Saved the data-quality table to {QUALITY_FILE}")
 
 
 def main():
-    from src.storage.store_debates_mongo import get_db, save_clean_debates
+    quality = []
 
-    db = get_db()
-    raw_days = list(db.raw_debates.find(
-        {"record.date": {"$gte": config.WINDOW_START, "$lte": config.window_end()}},
-        {"record": 1, "xml_sections": 1}))
-    chunks, report = run_cleaning(raw_days)
-    config.OUTPUTS.mkdir(parents=True, exist_ok=True)
-    report.to_csv(config.OUTPUTS / "debates_data_quality.csv", index=False)
-    print(report.to_string(index=False))
-    print("clean_debates saved:", save_clean_debates(db, chunks.drop(columns=["words"]).to_dict("records")))
+    raw_sections = read_raw_sections()
+    if len(raw_sections) == 0:
+        print("No raw debate sections found. Run fetch_api_debates.py first.")
+        return
+    print(f"Retrieved {len(raw_sections)} raw debate sections from MongoDB")
+
+    sections, rejected = validate_sections(raw_sections)
+    quality.append(["validate", len(raw_sections), len(sections),
+                    f"{rejected} sections with no ID, a bad date or no speech text"])
+
+    speeches = flatten_speeches(sections)
+    quality.append(["flatten", len(sections), len(speeches), "one record per speech"])
+
+    before = len(speeches)
+    speeches, missing, changed = clean_speeches(speeches)
+    quality.append(["clean text", before, len(speeches),
+                    f"{missing} speeches with no text; {changed} texts tidied"])
+
+    before = len(speeches)
+    speeches, removed = remove_short_speeches(speeches)
+    quality.append(["short interjections", before, len(speeches),
+                    f"{removed} speeches under {MIN_WORDS} words"])
+
+    before = len(speeches)
+    speeches, removed = remove_duplicates(speeches)
+    quality.append(["duplicates", before, len(speeches),
+                    f"{removed} repeated speeches"])
+
+    print()
+    for row in quality:
+        print(f"{row[0]}: {row[1]} -> {row[2]} ({row[3]})")
+    print()
+
+    save_speeches(speeches)
+    save_quality_report(quality)
 
 
 if __name__ == "__main__":
