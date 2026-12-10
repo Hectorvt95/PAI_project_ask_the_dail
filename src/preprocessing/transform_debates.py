@@ -1,120 +1,107 @@
-"""
-Transform the nested debate records into flat tables.
+import csv
+import json
+import os
+from datetime import datetime, timezone
 
-* text_source():      where a day's speech text comes from (API JSON, XML or none)
-* flatten_speeches(): sitting days -> one row per speech
-* chunk_sections():   speeches -> ~200-word chunks per debate section
-"""
-import re
+CHUNK_WORDS = 200
 
-import pandas as pd
-
-from src.utils import config
+SPEECHES_FILE = "data/processed/debates_speeches.json"
+CHUNKS_FILE = "data/processed/debates_chunks.json"
+QUALITY_FILE = "results/outputs/debates_data_quality.csv"
 
 
-def text_source(doc):
-    sections = doc["record"].get("debateSections") or []
-    if any((s.get("debateSection") or {}).get("text") for s in sections):
-        return "API JSON"
-    if doc.get("xml_sections"):
-        return "XML"
-    return "no text"
+def load_speeches():
+    if not os.path.exists(SPEECHES_FILE):
+        print(f"Error: {SPEECHES_FILE} not found. Run clean_debates.py first.")
+        return []
+    with open(SPEECHES_FILE, "r", encoding="utf-8") as file:
+        return json.load(file)
 
 
-def sections_of(doc):
-    """The day's sections with speeches: from the API record, else from the XML."""
-    sections = doc["record"].get("debateSections") or []
-    if any((s.get("debateSection") or {}).get("text") for s in sections):
-        return sections
-    return doc.get("xml_sections") or []
+def group_by_section(speeches):
+    sections = {}
+    for speech in speeches:
+        section_id = speech["section_id"]
+        if section_id not in sections:
+            sections[section_id] = []
+        sections[section_id].append(speech)
+    return sections
 
 
-def days_table(raw_days):
-    """One row per sitting day: id, date, House, number of sections, text source."""
-    days = pd.DataFrame([{
-        "day_id": d["_id"],
-        "date": d["record"].get("date"),
-        "house": (d["record"].get("chamber") or {}).get("showAs")
-                 or (d["record"].get("house") or {}).get("showAs"),
-        "sections_listed": len(d["record"].get("debateSections") or []),
-        "text_source": text_source(d),
-    } for d in raw_days])
-    days["month"] = days["date"].str[:7]
-    return days
+def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
+    return {
+        "_id": f"{first_speech['section_id']}#{chunk_no}",
+        "section_id": first_speech["section_id"],
+        "date": first_speech["date"],
+        "house": first_speech["house"],
+        "chamber": first_speech["chamber"],
+        "title": first_speech["title"],
+        "speakers": "; ".join(speakers),
+        "text": " ".join(words),
+        "chunk_no": chunk_no,
+        "word_count": len(words),
+        "cleaned_at": cleaned_at
+    }
 
 
-def flatten_speeches(raw_days):
-    """
-    Sitting days -> one row per speech. Headings and summaries in a section's
-    text list are not speeches and are left out. Returns (DataFrame, number left out).
-    """
-    rows, non_speech = [], 0
-    for doc in raw_days:
-        day = doc["record"]
-        house = (day.get("chamber") or {}).get("showAs") or (day.get("house") or {}).get("showAs")
-        source = text_source(doc)
-        for item in sections_of(doc):
-            sec = item.get("debateSection") or {}
-            parent = (sec.get("parentDebateSection") or {}).get("showAs")
-            for position, t in enumerate(sec.get("text") or []):
-                if t.get("textType") != "speech":
-                    non_speech += 1
-                    continue
-                speaker = t.get("speaker") or {}
-                rows.append({
-                    "day_id": doc["_id"], "date": day.get("date"), "house": house,
-                    "text_source": source, "section_uri": sec.get("uri"),
-                    "section_title": sec.get("showAs"), "parent_title": parent,
-                    "position": position, "speaker": speaker.get("showAs"),
-                    "member_code": speaker.get("memberCode"), "text": t.get("text"),
-                })
-    return pd.DataFrame(rows), non_speech
+def chunk_section(section_speeches, cleaned_at):
+    chunks = []
+    words = []
+    speakers = []
+    first_speech = section_speeches[0]
 
+    for speech in section_speeches:
+        for word in speech["text"].split():
+            words.append(word)
+            if speech["speaker"] and speech["speaker"] not in speakers:
+                speakers.append(speech["speaker"])
 
-def chunk_words(sentences, max_words):
-    """Group sentences into lists of at most max_words words (a too-long sentence is cut)."""
-    chunks, current = [], []
-    for sentence in sentences:
-        words = sentence.split()
-        while len(words) > max_words:
-            if current:
-                chunks.append(current)
-                current = []
-            chunks.append(words[:max_words])
-            words = words[max_words:]
-        if len(current) + len(words) > max_words:
-            chunks.append(current)
-            current = []
-        current.extend(words)
-    if current:
-        chunks.append(current)
+            if len(words) == CHUNK_WORDS:
+                chunks.append(build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at))
+                words = []
+                speakers = []
+
+    if len(words) > 0:
+        chunks.append(build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at))
     return chunks
 
 
-def chunk_sections(speeches, max_words=None):
-    """
-    Join each section's speeches in order and split them into chunks of at most
-    max_words words. Each chunk names only the speakers who speak in it.
-    """
-    max_words = max_words or config.CHUNK_WORDS
-    records = []
-    for section_uri, group in speeches.sort_values("position").groupby("section_uri", sort=False):
-        spans, position, sentences = [], 0, []
-        for row in group.itertuples():
-            n = len(row.text.split())
-            spans.append((position, position + n, row.speaker))
-            position += n
-            sentences += re.split(r"(?<=[.!?])\s+", row.text)
-        first, start = group.iloc[0], 0
-        for n, words in enumerate(chunk_words(sentences, max_words), start=1):
-            end = start + len(words)
-            speakers = list(dict.fromkeys(s for a, b, s in spans if s and a < end and b > start))
-            records.append({
-                "_id": f"{section_uri}#chunk{n}", "source": "debates", "date": first["date"],
-                "house": first["house"], "title": first["section_title"],
-                "parent_title": first["parent_title"], "member": "; ".join(speakers),
-                "text": " ".join(words), "words": len(words), "chunk_no": n,
-                "section_uri": section_uri, "url": section_uri, "text_source": first["text_source"],
-            })
-            start = end
-    return pd.DataFrame(records)
+def make_chunks(speeches):
+    cleaned_at = datetime.now(timezone.utc).isoformat()
+    sections = group_by_section(speeches)
+
+    all_chunks = []
+    for section_id in sections:
+        all_chunks.extend(chunk_section(sections[section_id], cleaned_at))
+    return all_chunks
+
+
+def save_chunks(chunks):
+    os.makedirs("data/processed", exist_ok=True)
+    with open(CHUNKS_FILE, "w", encoding="utf-8") as file:
+        json.dump(chunks, file, indent=4, ensure_ascii=False)
+    print(f"Saved {len(chunks)} chunks to {CHUNKS_FILE}")
+
+
+def add_to_quality_report(speech_count, chunk_count):
+    os.makedirs("results/outputs", exist_ok=True)
+    with open(QUALITY_FILE, "a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"])
+
+
+def main():
+    speeches = load_speeches()
+    if len(speeches) == 0:
+        return
+    print(f"Loaded {len(speeches)} clean speeches")
+
+    chunks = make_chunks(speeches)
+    print(f"{len(speeches)} speeches -> {len(chunks)} chunks of up to {CHUNK_WORDS} words")
+
+    save_chunks(chunks)
+    add_to_quality_report(len(speeches), len(chunks))
+
+
+if __name__ == "__main__":
+    main()

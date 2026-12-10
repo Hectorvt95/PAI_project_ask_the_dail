@@ -1,4 +1,10 @@
 # MongoDB database files
 database/nosql/ask_the_dail_DB/
 
+# Large debate data files: rebuilt by the scripts, too big for GitHub
+data/raw/debates.json
+data/processed/debates_speeches.json
+data/processed/debates_chunks.json
 
+# Python cache files
+__pycache__/

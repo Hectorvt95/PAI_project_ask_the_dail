@@ -1,84 +1,139 @@
-"""
-Ingest the debates from the Oireachtas API (JSON) into MongoDB (raw_debates).
+import json
+import os
+import time #This is to pause between requests for dates, requests for the API, and MongoClient for the database.
+from datetime import datetime, timezone
 
-* Scope: Dáil and Seanad sitting days (chamber_type=house) from config.WINDOW_START
-  (first sitting of the 34th Dáil) to the run date.
-* Month by month, because one API query returns at most 10,000 results.
-* Page by page (limit/skip), with retries for network and server errors.
-* Each sitting day is stored once: _id = its Oireachtas URI (upsert), with
-  `source` and `fetched_at` added and the API record kept unchanged in `record`.
+import requests 
+from pymongo import MongoClient, errors
 
-Usage (from the repository root):
-    python -m src.ingestion.fetch_api_debates
-"""
-import argparse
-import time
+API_URL = "https://api.oireachtas.ie/v1/debates"
 
-import requests
+START_DATE = "2024-12-18"
+END_DATE = datetime.now().strftime("%Y-%m-%d")
 
-from src.storage.store_debates_mongo import get_db, upsert_raw
-from src.utils import config
-from src.utils.helpers import get_with_retry, month_ranges
+PAGE_SIZE = 500
 
-URL = f"{config.API_BASE}/debates"
+MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
+DATABASE_NAME = "ask_the_dail"
 
+RAW_FILE = "data/raw/debates.json"
 
-def validate_date(text):
-    from datetime import datetime
-    try:
-        datetime.strptime(text, "%Y-%m-%d")
-    except (TypeError, ValueError) as exc:
-        raise ValueError(f"Invalid date '{text}': use YYYY-MM-DD") from exc
-    return text
+def fetch_page(skip):
+    params = {
+        "chamber_type": "house",
+        "date_start": START_DATE,
+        "date_end": END_DATE,
+        "limit": PAGE_SIZE,
+        "skip": skip
+    }
 
+    for attempt in range(2):
+        try:
+            response = requests.get(API_URL, params=params, timeout=30)
+            response.raise_for_status()
+            return response.json()
+        except requests.exceptions.RequestException as error:
+            print(f"Error: the request failed (attempt {attempt + 1}): {error}")
+            time.sleep(5)
 
-def fetch_month(session, first, last):
-    """Yield every debate record (one per sitting day) between first and last."""
+    return None
+
+def fetch_all_debates():
+    all_records = []
     skip = 0
+
     while True:
-        params = {"chamber_type": "house", "date_start": first, "date_end": last,
-                  "limit": config.PAGE_SIZE, "skip": skip}
-        results = get_with_retry(session, URL, params=params).json().get("results") or []
-        if not results:                      # an empty page means there is nothing left
-            return
+        data = fetch_page(skip)
+        if data is None:
+            print("Stopping: a page could not be downloaded.")
+            break
+
+        results = data.get("results", [])
+        if len(results) == 0:
+            break
+
         for item in results:
             record = item.get("debateRecord")
-            if record:
-                yield record
-        skip += len(results)
-        time.sleep(config.PAUSE_BETWEEN_REQUESTS)
+            if record is not None:
+                all_records.append(record)
 
+        print(f"Downloaded {len(all_records)} debate days so far")
+        skip = skip + PAGE_SIZE
+        time.sleep(0.5)
 
-def ingest_debates(db, start=None, end=None, session=None):
-    start = validate_date(start or config.WINDOW_START)
-    end = validate_date(end or config.window_end())
-    if start > end:
-        raise ValueError("start date must not be after end date")
-    session = session or requests.Session()
-    session.headers.update({"User-Agent": "AskTheDail-student-project (NCI H9PAI)"})
+    return all_records
 
-    counts = {"received": 0, "inserted": 0, "updated": 0, "missing_id": 0}
-    for first, last in month_ranges(start, end):
-        for record in fetch_month(session, first, last):
-            counts["received"] += 1
-            if not record.get("uri"):
-                counts["missing_id"] += 1
-                continue
-            new = upsert_raw(db.raw_debates, record["uri"], record, "debates")
-            counts["inserted" if new else "updated"] += 1
-        print(f"{first[:7]}: {counts['received']} sitting days received so far")
-    db.raw_debates.create_index("record.date")
-    counts["total_in_collection"] = db.raw_debates.count_documents({})
-    return counts
+def save_raw_file(records):
+    with open(RAW_FILE, "w", encoding= "utf-8") as file:
+        json.dump(records, file, indent=4, ensure_ascii=False)
+    print(f"Saved {len(records)} debate days to {RAW_FILE}")
 
+def split_into_sections(records):
+    sections = []
+    fetched_at = datetime.now(timezone.utc).isoformat() 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description="Download the debates into raw_debates")
-    parser.add_argument("--start", default=None)
-    parser.add_argument("--end", default=None)
-    args = parser.parse_args(argv)
-    print("Finished:", ingest_debates(get_db(), args.start, args.end))
+    for record in records:
+        xml = record.get("formats", {}).get("xml")
+        xml_uri = None
+        if xml is not None:
+            xml_uri = xml.get("uri")  
 
+        for item in record.get("debateSections", []):
+            section = item.get("debateSection")
+            if section is None or section.get("uri") is None:
+                continue 
+
+            sections.append({ 
+                "_id": section.get("uri"),
+                "date": record.get("date"),
+                "house": record.get("house", {}).get("showAs"),
+                "chamber": record.get("chamber", {}).get("showAs"),
+                "day_uri": record.get("uri"),
+                "xml_uri": xml_uri,
+                "section": section,
+                "source": "oireachtas_api",
+                "fetched_at": fetched_at
+            })
+
+    return sections
+
+def save_sections_to_mongo(sections):
+    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+        collection = client[DATABASE_NAME]["raw_debates"]
+
+        new_count = 0
+        updated_count = 0
+        for section in sections:
+            fields = dict(section)
+            del fields["_id"]
+
+            result = collection.update_one({"_id": section["_id"]}, {"$set": fields}, upsert=True)
+            if result.upserted_id is not None:
+                new_count += 1
+            else:
+                updated_count += 1
+
+        print(f"raw_debates: {new_count} new sections, {updated_count} updated")
+        print(f"raw_debates now holds {collection.count_documents({})} sections")
+    except errors.ServerSelectionTimeoutError:
+        print(f"Error: cannot reach MongoDB at {MONGO_URI}. Is the Docker container running?")
+    finally:
+        client.close()
+
+def main():
+    records = fetch_all_debates()
+    if len(records) == 0:
+        print("No debate records were downloaded, so nothing was saved.")
+        return
+
+    os.makedirs("data/raw", exist_ok=True)
+    save_raw_file(records)
+
+    sections = split_into_sections(records)
+    print(f"Split {len(records)} debate days into {len(sections)} debate sections")
+    save_sections_to_mongo(sections)
 
 if __name__ == "__main__":
     main()

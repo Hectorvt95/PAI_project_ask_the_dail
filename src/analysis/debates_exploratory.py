@@ -1,30 +1,44 @@
-"""
-Exploratory summary of the clean debates (from MongoDB).
+from pymongo import MongoClient, errors
 
-Usage (from the repository root):
-    python -m src.analysis.debates_exploratory
-"""
-import pandas as pd
+MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
+DATABASE_NAME = "ask_the_dail"
 
 
-def summary(chunks):
-    """Key figures about the clean debate chunks (a DataFrame)."""
-    return {
-        "chunks": len(chunks),
-        "sections": chunks["section_uri"].nunique(),
-        "sitting_days": chunks["date"].nunique(),
-        "first_date": chunks["date"].min(),
-        "last_date": chunks["date"].max(),
-        "chunks_per_house": chunks["house"].value_counts().to_dict(),
-        "mean_words_per_chunk": round(chunks["words"].mean(), 1) if "words" in chunks else None,
-    }
+def print_summary(collection):
+    print("Debate chunks:", collection.count_documents({}))
+    print("Debate sections:", len(collection.distinct("section_id")))
+    print("Sitting days:", len(collection.distinct("date")))
+
+    first = collection.find({}, {"_id": 0, "date": 1}).sort("date", 1).limit(1)
+    last = collection.find({}, {"_id": 0, "date": 1}).sort("date", -1).limit(1)
+    for chunk in first:
+        print("First date:", chunk["date"])
+    for chunk in last:
+        print("Last date:", chunk["date"])
+
+    print("\nChunks per house:")
+    for house in collection.distinct("house"):
+        print(f"  {house}: {collection.count_documents({'house': house})}")
+
+    total_words = 0
+    chunk_count = 0
+    for chunk in collection.find({}, {"_id": 0, "word_count": 1}):
+        total_words += chunk["word_count"]
+        chunk_count += 1
+    if chunk_count > 0:
+        print(f"\nAverage words per chunk: {round(total_words / chunk_count, 1)}")
 
 
 def main():
-    from src.storage.store_debates_mongo import get_db
-    chunks = pd.DataFrame(list(get_db().clean_debates.find({}, {"text": 0})))
-    for key, value in summary(chunks).items():
-        print(f"{key}: {value}")
+    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+        collection = client[DATABASE_NAME]["clean_debates"]
+        print_summary(collection)
+    except errors.ServerSelectionTimeoutError:
+        print(f"Error: cannot reach MongoDB at {MONGO_URI}. Is the Docker container running?")
+    finally:
+        client.close()
 
 
 if __name__ == "__main__":
