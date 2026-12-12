@@ -5,6 +5,7 @@ Values can be overridden with environment variables (e.g. in a .env file).
 import os
 from datetime import date
 from pathlib import Path
+from pymongo import MongoClient
 
 try:
     from dotenv import load_dotenv

@@ -11,11 +11,14 @@ raw_questions = db["raw_questions"]
 raw_members = db["raw_members"]
 raw_votes = db["raw_votes"]
 
-## - DEBATES INGESTION -##
+cleaned_questions = db["clean_questions"]
+
+
+## - DEBATES STORAGE -##
 
 
 
-## - BILLS INGESTION -##
+## - BILLS STORAGE -##
 bills_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "bills.json"
 def load_raw_bills():
     print("--------loading bills from json --------")
@@ -31,7 +34,6 @@ def truncate_raw_bills():
     print("------deleting previous raw bills records in Mongo--------")
     result = raw_bills.delete_many({})
     print(f"{result.deleted_count} records were deleted")
-
 
 def storage_raw_bills():
     print("------saving records from json to Mongo--------")
@@ -58,7 +60,7 @@ def storage_raw_bills():
             print(f"Raw record already exists: {_id}")
 
 
-## - QUESTIONS INGESTION - ##
+## - QUESTIONS STORAGE - ##
 questions_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "questions.json"
 def load_raw_questions():
     try:
@@ -169,6 +171,62 @@ def storage_raw_questions():
             print(f"Existing question updated, id: {number_id}")
         else:
             print(f"Question id-{number_id} already exists without changes")
+
+def insert_cleaned_questions_mdb(df):
+    for i,record in df.iterrows():
+        _id = df.at[i,"_id"]
+        date = df.at[i,"date"]
+        uri = df.at[i,"uri"]
+        debateSectionUri = df.at[i,"debateSectionUri"]
+        questionNumber = df.at[i,"questionNumber"]
+        dail_number = df.at[i,"dail_number"]
+        debateId = df.at[i,"debateId"]
+        topic = df.at[i,"topic"]
+        departmentMinister = df.at[i,"departmentMinister"]
+        deputy = df.at[i,"deputy"]
+        deputyCode = df.at[i,"deputyCode"]
+        house = df.at[i,"house"]
+        questionText = df.at[i,"questionText"]
+        answerText = df.at[i,"answerText"]
+        answerBy = df.at[i,"answerBy"]
+
+        question = {
+            "_id": _id,
+            "date": date,
+            "uri": uri,
+            "debateSectionUri": debateSectionUri,
+            "debateId": debateId,
+            "questionNumber": questionNumber,
+            "dail_number": dail_number,
+            "topic": topic,
+            "departmentMinister": departmentMinister,
+            "deputy": deputy,
+            "deputyCode": deputyCode,
+            "house": house,
+            "questionText": questionText,
+            "answerText": answerText,
+            "answerBy": answerBy
+        }
+
+        #This correct a small error handling numbers, when we transform numbers, they return np.int64 instead
+        #of the real value, so we need to return it to a normal numeric value
+        question = {
+            key: value.item() if isinstance(value, np.generic) else value
+            for key, value in question.items()
+        }
+
+        result = cleaned_questions.update_one(
+            {"_id": question["_id"]},
+            {"$set": question}
+            , upsert=True)
+
+        if result.upserted_id:
+            print(f"New cleaned question inserted, id: {_id} - {result.acknowledged}" )
+        elif result.modified_count:
+            print(f"Existing cleaned question updated, id: {_id}")
+        else:
+            print(f"Cleaned question id-{_id} already exists without changes")
+
 
 ## - MEMBERS INGESTION -##
 members_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "members.json"
