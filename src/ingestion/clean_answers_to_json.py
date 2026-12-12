@@ -1,17 +1,19 @@
 from pathlib import Path
 import json
 
-cleaned_questions=[]
 questions_file = Path(__file__).resolve().parents[2]/ "data" / "processed" / "questions_cleaned.json"
 
 def fetch_cleaned_questions(df):
+    cleaned_questions = []
     for i,record in df.iterrows():
 
             _id = df.at[i,"_id"]
             date = df.at[i,"date"]
+            uri = df.at[i,"uri"]
+            debateSectionUri = df.at[i,"debateSectionUri"]
+            debateId = df.at[i, "debate_id"]
             questionNumber = df.at[i,"questionNumber"]
             dail_number = df.at[i,"dail_number"]
-            debateId = df.at[i,"debate_id"]
             topic = df.at[i,"topic"]
             departmentMinister = df.at[i,"department_minister"]
             deputy = df.at[i,"deputy"]
@@ -23,10 +25,12 @@ def fetch_cleaned_questions(df):
 
             question = {
                 "_id": int(_id),
-                "date": int(date),
+                "date": date,
+                "uri": uri,
+                "debateSectionUri": debateSectionUri,
                 "questionNumber": questionNumber,
-                "dail_number": dail_number,
                 "debateId": debateId,
+                "dail_number": dail_number,
                 "topic": topic,
                 "departmentMinister": departmentMinister,
                 "deputy": deputy,

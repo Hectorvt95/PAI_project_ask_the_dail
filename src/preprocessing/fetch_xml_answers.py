@@ -70,9 +70,9 @@ def general_cleaning(df):
     df = df.replace(r"^\s*$", None, regex=True)
     print("Empty strings replaced with NULL (None)")
 
-    # this will remove the - out of the date so its fully numerical
-    df["date"] = df["date"].str.replace("-", "").astype(int)
-    print("Date col was cleaned from its - symbol and its numerical now")
+    # # this will remove the - out of the date so its fully numerical
+    # df["date"] = df["date"].str.replace("-", "").astype(int)
+    # print("Date col was cleaned from its - symbol and its numerical now")
 
     print(df.columns.tolist())
     return df

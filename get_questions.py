@@ -35,14 +35,14 @@ def main():
     #json_questions()
 
     #Load questions.json
-    raw_data_questions = load_raw_questions()
-    print("Total questions collected:", len(raw_data_questions))
+    #raw_data_questions = load_raw_questions()
+    #print("Total questions collected:", len(raw_data_questions))
 
     #Check if MongoDB is running in Docker.
-    connection_check_mongo()
+    #connection_check_mongo()
 
     #Insert questions into MongoDB
-    insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
+    #insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
@@ -53,18 +53,21 @@ def main():
 
     #now we will extract each answer from their corresponding cleaned question, this extraction will be from an xml
     #this to enrich our db by extracting the corresponding answer
+    print("Extracting answers for each question")
     df_raw_answer = fetch_xml_answers.extract_answer(preprocessed_df)
 
     #for the answers we need to perform some cleaning such as:
     # remove the first numbers from the answer as the answer is linked to a question for example it might start as "1. the ..." or "67. It was .."
     # remove the line brakes \n \t out of both text, answers and questions
     # remove the training document id that its contained in the question text.
+    print("Formating and cleaning answer records")
     df_answer_cleaned_cols = fetch_xml_answers.clean_answers(df_raw_answer)
 
     #proceeding with general cleaning procedure for cols such as:
     # fill empty strings with None type so its read as Null
     # date col type to int
     # int to int
+    print("General cleaning for cleaned question/answer records before BD injection")
     df_cleaned = fetch_xml_answers.general_cleaning(df_answer_cleaned_cols)
 
     #save the clean question-answer dataframe into a cleaned json

@@ -12,6 +12,8 @@ def insert_cleaned_questions(df):
 
         _id = df.at[i,"_id"]
         date = df.at[i,"date"]
+        uri = df.at[i,"uri"]
+        debateSectionUri = df.at[i,"debateSectionUri"]
         questionNumber = df.at[i,"questionNumber"]
         dail_number = df.at[i,"dail_number"]
         debateId = df.at[i,"debateId"]
@@ -28,9 +30,11 @@ def insert_cleaned_questions(df):
         question = {
             "_id": _id,
             "date": date,
+            "uri": uri,
+            "debateSectionUri": debateSectionUri,
+            "debateId": debateId,
             "questionNumber": questionNumber,
             "dail_number": dail_number,
-            "debateId": debateId,
             "topic": topic,
             "departmentMinister": departmentMinister,
             "deputy": deputy,

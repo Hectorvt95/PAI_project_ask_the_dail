@@ -7,7 +7,7 @@ import json
 
 all_questions = []
 questions_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "questions.json"
-rng = random.Random()
+rng = random.Random(42) #this is to address reproducibility
 
 def fetch_questions(start_date, end_date):
     BASE_URL = "https://api.oireachtas.ie/v1/questions"
@@ -31,7 +31,7 @@ def fetch_questions(start_date, end_date):
 
         else:
             #here we select 100 random questions per range of months, it collects all the responses from the
-            #selected range of days lets say 01-01 to 31-01
+            #selected range of days lets say 01-01 to 31-0
             records = rng.sample(records, k=min(100, len(records)))
             all_questions.extend(records)
             print(f"Records added: {len(records)} for {start_date}. Total of {len(all_questions)} records fetched.")

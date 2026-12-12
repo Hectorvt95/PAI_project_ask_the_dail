@@ -11,8 +11,8 @@ START_DATE = "2024-12-18"
 
 MIN_WORDS = 8
 
-SPEECHES_FILE = "data/processed/debates_speeches.json"
-QUALITY_FILE = "results/outputs/debates_data_quality.csv"
+SPEECHES_FILE = "../../data/processed/debates_speeches.json"
+QUALITY_FILE = "../../results/outputs/debates_data_quality.csv"
 
 CHAIR_LABELS = [
     "An Ceann Comhairle",
