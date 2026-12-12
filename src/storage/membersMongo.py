@@ -1,4 +1,4 @@
-#Insert all the raw  questions into the database
+#Insert all the raw  members into the database
 from pymongo import MongoClient
 
 #mongo dababase connection
@@ -26,7 +26,7 @@ def insert_raw_members(raw_data_members):
         member_code = member.get("member").get("memberCode")
         
         result = raw_members.update_one(
-            {"memberCode": member_code},
+            {"_id": member_code},
             {"$set": member},
             upsert=True
         )
@@ -47,6 +47,8 @@ def insert_members():
         _id = raw_member.get("_id")
         raw_member_data = raw_member.get("member")
 
+        #===== Extracting only current membership data =========
+
         memberships = raw_member_data.get("memberships", [])
         membership = memberships[-1].get("membership") if memberships else {}
 
@@ -60,17 +62,13 @@ def insert_members():
         represent = represents[-1].get("represent") if represents else {}
 
         clean_member = {
-            "_id": _id,
-            "memberCode": raw_member_data.get("memberCode"),
             "full_name": raw_member_data.get("fullName"),
-            "current_membership": {
-                "house": house.get("houseCode"),
-                "house_number": house.get("houseNo"),
-                "start_date": date_range.get("start"),
-                "end_date": date_range.get("end"),
-                "party": party.get("showAs"),
-                "constituency": represent.get("showAs")
-            }
+            "house": house.get("houseCode"),
+            "house_number": house.get("houseNo"),
+            "start_date": date_range.get("start"),
+            "end_date": date_range.get("end"),
+            "party": party.get("showAs"),
+            "constituency": represent.get("showAs")            
         }
 
         result = members.update_one(
