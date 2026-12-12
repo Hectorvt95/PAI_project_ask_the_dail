@@ -8,8 +8,8 @@ import time
 from src.utils import config
 from src.utils.helpers import get_with_retry
 
-json_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "bills.json"
-all_records = []
+bills_json_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "bills.json"
+bills_all_records = []
 
 
 def fetch_bills(start_date, end_date, session=None):
@@ -45,7 +45,7 @@ def _fetch_bills(start_date, end_date, session):
             break
 
         print(f"Total {len(records)} records fetched in range {start_date} to {end_date}.")
-        all_records.extend(records)
+        bills_all_records.extend(records)
 
         # Move to the next page
         params["skip"] += len(records)
@@ -56,7 +56,7 @@ def _fetch_bills(start_date, end_date, session):
 
 def execute_fetch_bills():
     #Clean file
-    with open(json_file, "w") as file:
+    with open(bills_json_file, "w") as file:
         json.dump([], file, indent=4)
 
     #Fetch by date
@@ -66,8 +66,8 @@ def execute_fetch_bills():
                 fetch_bills(start_date, end_date, session=session)
 
      #save collected records
-    with open(json_file, "w") as file:
-        json.dump(all_records, file, indent=4)
+    with open(bills_json_file, "w") as file:
+        json.dump(bills_all_records, file, indent=4)
 
 
 

@@ -8,13 +8,54 @@ db = client["ask_the_dail"]
 raw_debates = db["raw_debates"]
 raw_bills = db["raw_bills"]
 raw_questions = db["raw_questions"]
+raw_members = db["raw_members"]
+raw_votes = db["raw_votes"]
 
 ## - DEBATES INGESTION -##
 
 
 
 ## - BILLS INGESTION -##
+bills_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "bills.json"
+def load_raw_bills():
+    print("--------loading bills from json --------")
+    try:
+        with open(bills_raw_json, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        raise FileNotFoundError(f"Bills file was not found at: {bills_raw_json}. Fetch bills first (ingestion)")
+    except json.decoder.JSONDecodeError as e:#
+        raise ValueError(f"Raw bills file is not a valid JSON: {bills_raw_json}")
 
+def truncate_raw_bills():
+    print("------deleting previous raw bills records in Mongo--------")
+    result = raw_bills.delete_many({})
+    print(f"{result.deleted_count} records were deleted")
+
+
+def storage_raw_bills():
+    print("------saving records from json to Mongo--------")
+
+    raw_data_records = load_raw_bills()
+    print(f"{len(raw_data_records)} records has been collected from json file")
+
+    truncate_raw_bills()
+
+    for raw in raw_data_records:
+        _id = raw.get("bill", {}).get("uri")
+
+        result = raw_bills.update_one(
+            {"_id": _id},
+            {"$set": raw},
+            upsert=True
+        )
+
+        if result.upserted_id:
+            print(f"New raw record inserted: {_id}")
+        elif result.modified_count:
+            print(f"Raw record updated: {_id}")
+        else:
+            print(f"Raw record already exists: {_id}")
 
 
 ## - QUESTIONS INGESTION - ##
@@ -128,3 +169,89 @@ def storage_raw_questions():
             print(f"Existing question updated, id: {number_id}")
         else:
             print(f"Question id-{number_id} already exists without changes")
+
+## - MEMBERS INGESTION -##
+members_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "members.json"
+def load_raw_members():
+    print("--------loading members from json --------")
+    try:
+        with open(members_raw_json, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        raise FileNotFoundError(f"Members file was not found at: {members_raw_json}. Fetch members first (ingestion process)")
+    except json.decoder.JSONDecodeError as e:#
+        raise ValueError(f"Raw members file is not a valid JSON: {members_raw_json}")
+
+def truncate_raw_members():
+    print("------deleting previous raw members records in Mongo--------")
+    result = raw_members.delete_many({})
+    print(f"{result.deleted_count} records were deleted")
+
+
+def storage_raw_members():
+    print("------saving members records from json to Mongo--------")
+
+    raw_data_records = load_raw_members()
+    print(f"{len(raw_data_records)} records has been collected from json file")
+
+    truncate_raw_members()
+
+    for member in raw_data_records:
+    
+        member_code = member.get("member").get("memberCode")
+        
+        result = raw_members.update_one(
+            {"_id": member_code},
+            {"$set": member},
+            upsert=True
+        )
+
+        if result.upserted_id:
+            print(f"New raw member inserted: {member_code}")
+        elif result.modified_count:
+            print(f"Raw member updated: {member_code}")
+        else:
+            print(f"Raw member already exists: {member_code}")
+
+## - VOTES INGESTION -##
+votes_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "votes.json"
+def load_raw_votes():
+    print("--------loading votes from json --------")
+    try:
+        with open(votes_raw_json, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        raise FileNotFoundError(f"Votes file was not found at: {votes_raw_json}. Fetch votes first (ingestion process)")
+    except json.decoder.JSONDecodeError as e:#
+        raise ValueError(f"Raw votes file is not a valid JSON: {votes_raw_json}")
+
+def truncate_raw_votes():
+    print("------deleting previous raw votes records in Mongo--------")
+    result = raw_votes.delete_many({})
+    print(f"{result.deleted_count} records were deleted")
+
+
+def storage_raw_votes():
+    print("------saving votes records from json to Mongo--------")
+
+    raw_data_records = load_raw_votes()
+    print(f"{len(raw_data_records)} records has been collected from json file")
+
+    truncate_raw_votes()
+    
+    for raw in raw_data_records:
+        _id = raw.get("division", {}).get("uri")
+
+        result = raw_votes.update_one(
+            {"_id": _id},
+            {"$set": raw},
+            upsert=True
+        )
+
+        if result.upserted_id:
+            print(f"New raw record inserted: {_id}")
+        elif result.modified_count:
+            print(f"Raw record updated: {_id}")
+        else:
+            print(f"Raw record already exists: {_id}")
+
