@@ -1,20 +1,33 @@
 from pathlib import Path
-import utils.validations as validations
+from ..utils.validations import validate_query
 from sentence_transformers import SentenceTransformer
 import chromadb
 
+
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path.cwd().parent))
+
+from src.storage.searchMongo import get_votes_by_id, get_votes_by_section_id, get_debate_section, get_debates_by_id,  get_debates
+
+
+
+
+
+
 PATH_DIR= Path(__file__).resolve().parent.parent
 
-# Load pretrained model and collection
-model = SentenceTransformer(
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
-client = chromadb.PersistentClient(
-    path=str(f"{PATH_DIR}/chroma_db")
-)
-collection = client.get_collection(
-    name="oireachtas_debate"
-)
+# # Load pretrained model and collection
+# model = SentenceTransformer(
+#     "sentence-transformers/all-MiniLM-L6-v2"
+# )
+# client = chromadb.PersistentClient(
+#     path=str(f"{PATH_DIR}/chroma_db")
+# )
+# collection = client.get_collection(
+#     name="oireachtas_debate"
+# )
 
 # print(f"Collection: {collection.name}")
 # print(f"Stored documents: {collection.count()}")
@@ -29,32 +42,61 @@ collection = client.get_collection(
 
 
 def search(query):
+    return []
 
-    validations.validate_query(query)
+#     validate_query(query)
 
-    query_embedding = model.encode(
-        query,
-        normalize_embeddings=True
-    )
+#     query_embedding = model.encode(
+#         query,
+#         normalize_embeddings=True
+#     )
 
-    results = collection.query(
-        query_embeddings=[query_embedding.tolist()],
-        n_results=10,
-        include=["documents", "distances"]
-    )
+#     results = collection.query(
+#         query_embeddings=[query_embedding.tolist()],
+#         n_results=10,
+#         include=["documents", "distances"]
+#     )
 
-    search_results = []
+#     search_results = []
 
-    for i in range(len(results["ids"][0])):
+#     for i in range(len(results["ids"][0])):
 
-        document = results["documents"][0][i]
-        distance = results["distances"][0][i]
-        similarity = 1 - distance
+#         document = results["documents"][0][i]
+#         distance = results["distances"][0][i]
+#         similarity = 1 - distance
 
-        search_results.append({
-            "document": document,
-            "distance": round(distance, 4),
-            "similarity": round(similarity, 4)
-        })
-    # print(search_results)
-    return search_results
+#         search_results.append({
+#             "document": document,
+#             "distance": round(distance, 4),
+#             "similarity": round(similarity, 4)
+#         })
+#     # print(search_results)
+#     return search_results
+
+def enrich_results(query):
+    # results = search(query)
+    results = [{
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-02-19/debate/main",
+                "section_id": "dbsect_14",
+                "document": "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text text",
+                "similarity": 0.89,
+                },
+                {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2024-12-18/debate/main",
+                "document": "text text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text text",
+                "section_id": "dbsect_14",
+                "similarity": 0.40,
+                },
+            ]
+
+
+    if results:
+        includeMembers = True
+        includeQuestions = True
+        includeVotes = True
+
+        for res in results:
+            res["section"] = get_debate_section(res["debate_id"], res["section_id"], includeQuestions, includeMembers, includeVotes)
+
+    return results
+
