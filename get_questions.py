@@ -1,4 +1,7 @@
-from src.ingestion import fetch_api_raw_questions
+from src.ingestion import ingestion
+from database.nosql.setup_mongodb import connection_check_mongo
+from src.storage import storage
+
 from src.preprocessing import framing_questions, fetch_xml_answers
 from src.storage import insert_raw_questionsMongo, insert_cleaned_questionsMongo
 from src.ingestion import clean_answers_to_json
@@ -9,7 +12,7 @@ import json
 #Fetching all the questions from the API, this will save then into a JSON file and store them as a list of dictionaries in all_raw_questions
 
 def json_questions():
-    fetch_api_raw_questions.execute_fetch_questions()
+    ingestion.execute_ingestion_questions()
 
 def load_raw_questions():
     with open("data/raw/questions.json", "r", encoding="utf-8") as file:
@@ -19,30 +22,15 @@ def load_clean_questions():
     with open("data/processed/questions_cleaned.json", "r", encoding="utf-8") as file:
         return json.load(file)
 
-def connection_check_mongo():
-    client = MongoClient(
-        "mongodb://127.0.0.1:27018/?directConnection=true",
-        serverSelectionTimeoutMS=5000)
-    try:
-        # Ping the server to confirm the connection.
-        print("MongoDB ping:", client.admin.command("ping"))
-
-    finally:
-        client.close()
-
 def main():
     #Fetch from API and save the response as a JSON
-    #json_questions()
-
-    #Load questions.json
-    #raw_data_questions = load_raw_questions()
-    #print("Total questions collected:", len(raw_data_questions))
+    json_questions()
 
     #Check if MongoDB is running in Docker.
-    #connection_check_mongo()
+    connection_check_mongo()
 
     #Insert questions into MongoDB
-    #insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
+    insert_raw_questionsMongo.insert_questionsmongo(raw_data_questions)
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
@@ -75,13 +63,13 @@ def main():
     print("The cleaned questions were saved as a JSON at data/processed/questions_cleaned.json")
 
     #load the cleaned question-anaswers from the json
-    cleaned_questions = load_clean_questions()
-    df_cleaned = pd.DataFrame(cleaned_questions)
+    # cleaned_questions = load_clean_questions()
+    # df_cleaned = pd.DataFrame(cleaned_questions)
 
     #load the cleaned questions into the DB
-    insert_cleaned_questionsMongo.insert_cleaned_questions(df_cleaned)
+    # insert_cleaned_questionsMongo.insert_cleaned_questions(df_cleaned)
 
-    print("The cleaned questions were inserted into MongoDB")
+    # print("The cleaned questions were inserted into MongoDB")
 
     #the next step is the vectorisation of the questions and answers, next is vectorise_questions.py
 
