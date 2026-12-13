@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 import time #This is to pause between requests for dates, requests for the API, and MongoClient for the database.
 from datetime import datetime, timezone
 
@@ -16,7 +17,7 @@ PAGE_SIZE = 500
 MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
 DATABASE_NAME = "ask_the_dail"
 
-RAW_FILE = "data/raw/debates.json"
+RAW_FILE = Path(__file__).resolve().parents[2] / "data" / "raw" / "debates.json"
 
 def fetch_page(skip):
     params = {
@@ -128,7 +129,7 @@ def main():
         print("No debate records were downloaded, so nothing was saved.")
         return
 
-    os.makedirs("data/raw", exist_ok=True)
+    os.makedirs(RAW_FILE.parent, exist_ok=True)
     save_raw_file(records)
 
     sections = split_into_sections(records)

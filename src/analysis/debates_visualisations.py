@@ -1,12 +1,13 @@
 import csv
 import json
 import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-QUALITY_FILE = "results/outputs/debates_data_quality.csv"
-CHUNKS_FILE = "data/processed/debates_chunks.json"
-FIGURES_FOLDER = "results/figures"
+QUALITY_FILE = Path(__file__).resolve().parents[2] / "results" / "outputs" / "debates_data_quality.csv"
+CHUNKS_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_chunks.json"
+FIGURES_FOLDER = Path(__file__).resolve().parents[2] / "results" / "figures"
 
 
 def records_per_step():

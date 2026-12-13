@@ -2,6 +2,7 @@ import csv
 import json
 import os
 from datetime import datetime
+from pathlib import Path
 
 from pymongo import MongoClient, errors
 
@@ -11,8 +12,8 @@ START_DATE = "2024-12-18"
 
 MIN_WORDS = 8
 
-SPEECHES_FILE = "../../data/processed/debates_speeches.json"
-QUALITY_FILE = "../../results/outputs/debates_data_quality.csv"
+SPEECHES_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_speeches.json"
+QUALITY_FILE = Path(__file__).resolve().parents[2] / "results" / "outputs" / "debates_data_quality.csv"
 
 CHAIR_LABELS = [
     "An Ceann Comhairle",
@@ -179,14 +180,14 @@ def remove_duplicates(speeches):
 
 
 def save_speeches(speeches):
-    os.makedirs("data/processed", exist_ok=True)
+    os.makedirs(SPEECHES_FILE.parent, exist_ok=True)
     with open(SPEECHES_FILE, "w", encoding="utf-8") as file:
         json.dump(speeches, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(speeches)} clean speeches to {SPEECHES_FILE}")
 
 
 def save_quality_report(rows):
-    os.makedirs("results/outputs", exist_ok=True)
+    os.makedirs(QUALITY_FILE.parent, exist_ok=True)
     with open(QUALITY_FILE, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["step", "records_before", "records_after", "note"])

@@ -5,6 +5,8 @@ import requests
 import pandas as pd
 import xml.etree.ElementTree as ET
 import json
+from src.preprocessing import clean_debates, transform_debates
+from src.storage import store_debates_mongo
 
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
@@ -17,6 +19,13 @@ raw_members = db["raw_members"]
 raw_votes = db["raw_votes"]
 
 ## - DEBATES PRE PROCESSING -##
+def process_debates():
+    clean_debates.main()
+    transform_debates.main()
+
+def store_processed_debates():
+    store_debates_mongo.main()
+
 
 
 

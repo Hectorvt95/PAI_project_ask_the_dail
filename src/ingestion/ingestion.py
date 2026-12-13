@@ -7,8 +7,19 @@ import time
 
 from src.utils import config
 from src.utils.helpers import get_with_retry
+from src.ingestion import fetch_api_debates, fetch_xml_debates
 
 ## - DEBATES INGESTION -##
+def execute_ingestion_debates():
+    records = fetch_api_debates.fetch_all_debates()
+    if len(records) == 0:
+        print("No debate records were downloaded")
+        return
+    fetch_api_debates.save_raw_file(records)
+
+def execute_ingestion_debates_xml():
+    fetch_xml_debates.main()
+
 
 ## - BILLS INGESTION -##
 bills_json_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "bills.json"

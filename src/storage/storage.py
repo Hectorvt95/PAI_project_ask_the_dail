@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 from pymongo import MongoClient
+from src.ingestion import fetch_api_debates
 
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
@@ -17,6 +18,23 @@ members = db["members"]
 votes = db["votes"]
 
 ## - DEBATES STORAGE -##
+debates_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "debates.json"
+
+def storage_raw_debates():
+    try:
+        with open(debates_raw_json, "r", encoding="utf-8") as file:
+            records = json.load(file)
+    except FileNotFoundError:
+        print(f"Debates file not found at: {debates_raw_json}. Fetch debates first (ingestion)")
+        return
+    except json.decoder.JSONDecodeError:
+        print(f"Raw debates file is not a valid JSON: {debates_raw_json}")
+        return
+
+    sections = fetch_api_debates.split_into_sections(records)
+    print(f"Split {len(records)} debate days into {len(sections)} debate sections")
+    fetch_api_debates.save_sections_to_mongo(sections)
+
 
 
 

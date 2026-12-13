@@ -10,6 +10,7 @@ def main ():
     ingestion.execute_ingestion_bills()
 
     # - Debates
+    ingestion.execute_ingestion_debates()
 
     # - Members
     ingestion.execute_ingestion_members()
@@ -22,7 +23,9 @@ def main ():
     storage.storage_raw_questions()
     # - Bills
     storage.storage_raw_bills()
-    # - Debates
+    # - Debates (the XML step fills missing speech text, so it runs after the raw sections are in MongoDB)
+    storage.storage_raw_debates()
+    ingestion.execute_ingestion_debates_xml()
     # - Members
     storage.storage_raw_members()
     # - Votes
@@ -32,10 +35,14 @@ def main ():
     # Retrieve and process records
     ## - Questions
     cleaned_questions_df = preprocessing.process_questions()
+    # - Debates
+    preprocessing.process_debates()
 
     # Store processed records
     ## - Questions
     preprocessing.store_processed_questions(cleaned_questions_df)
+    # - Debates
+    preprocessing.store_processed_debates()
     # - Bills
     preprocessing.store_processed_bills()
     # - Members

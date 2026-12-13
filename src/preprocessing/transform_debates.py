@@ -2,14 +2,15 @@ import csv
 import json
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 CHUNK_WORDS = 200
 
-SPEECHES_FILE = "../../data/processed/debates_speeches.json"
-CHUNKS_FILE = "../../data/processed/debates_chunks.json"
-QUALITY_FILE = "../../results/outputs/debates_data_quality.csv"
+SPEECHES_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_speeches.json"
+CHUNKS_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_chunks.json"
+QUALITY_FILE = Path(__file__).resolve().parents[2] / "results" / "outputs" / "debates_data_quality.csv"
 
-c
+
 def load_speeches():
     if not os.path.exists(SPEECHES_FILE):
         print(f"Error: {SPEECHES_FILE} not found. Run clean_debates.py first.")
@@ -77,14 +78,14 @@ def make_chunks(speeches):
 
 
 def save_chunks(chunks):
-    os.makedirs("data/processed", exist_ok=True)
+    os.makedirs(CHUNKS_FILE.parent, exist_ok=True)
     with open(CHUNKS_FILE, "w", encoding="utf-8") as file:
         json.dump(chunks, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(chunks)} chunks to {CHUNKS_FILE}")
 
 
 def add_to_quality_report(speech_count, chunk_count):
-    os.makedirs("results/outputs", exist_ok=True)
+    os.makedirs(QUALITY_FILE.parent, exist_ok=True)
     with open(QUALITY_FILE, "a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"])
