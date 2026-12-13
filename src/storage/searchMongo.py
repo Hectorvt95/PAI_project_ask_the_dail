@@ -5,23 +5,45 @@ from pymongo import MongoClient
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
 
-raw_votes = db["raw_votes"]
 votes = db["votes"]
-
-raw_questions= db["raw_questions"]
-questions= db["raw_questions"]
-
+questions= db["questions"]
 members = db["members"]
-raw_members = db["raw_members"]
+debates = db["debates"] 
+bills = db["bills"] 
 
-debates = db["raw_debates"]
-raw_debates = db["raw_debates"]
+def get_bills():
+    return list(bills.find({}))
 
+def get_bill_by_id(id):
+    record = bills.find_one({"_id": id})
+
+    if not record:
+        return None
+
+    primary_sponsor = record.get("primary_sponsor") or {}
+
+    if primary_sponsor:
+        member_code = primary_sponsor.get("member_code")
+        if member_code:
+            primary_sponsor["member"] = get_member_by_id(member_code) or {}
+
+    for s in record.get("sponsors") or []:
+        member_code = s.get("member_code")
+        if member_code:
+            s["member"] = get_member_by_id(member_code) or {}
+
+    return record
+
+def get_questions():
+    return list(questions.find({}))
+
+def get_question_by_id(id):
+    return questions.find_one({"_id": id})
 
 def get_votes():
     return list(votes.find({}))
 
-def get_votes_by_id(id):
+def get_vote_by_id(id):
     return votes.find_one({"_id": id})
 
 def get_votes_by_section_id(debate_id, section_id, includeMembers=False):
@@ -43,9 +65,6 @@ def get_votes_by_section_id(debate_id, section_id, includeMembers=False):
 
     return records
 
-
-
-
 def get_members():
     return list(members.find({}))
 
@@ -55,11 +74,10 @@ def get_member_by_code(member_code):
 def get_member_by_id(id):
     return members.find_one({"_id": id})
 
-
 def get_debates():
     return list(debates.find({}))
 
-def get_debates_by_id(id):
+def get_debate_by_id(id):
     return debates.find_one({"_id": id})
 
 def get_debate_section(debate_id, section_id, includeQuestions=False, includeMembers=False, includeVotes=False):
