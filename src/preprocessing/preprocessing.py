@@ -27,8 +27,6 @@ def store_processed_debates():
     store_debates_mongo.main()
 
 
-
-
 ## - BILLS PRE PROCESSING -##
 def save_cleaned_bills_json():
     cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "bills_cleaned.json"
@@ -255,7 +253,6 @@ def process_questions():
 def store_processed_questions(df):
     save_cleaned_questions_json(df)
     insert_cleaned_questions_mdb(df)
-
 
 ## - MEMBERS PRE PROCESSING -##
 def save_cleaned_members_json():

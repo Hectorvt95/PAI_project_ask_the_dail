@@ -42,7 +42,7 @@ def main():
     print("The cleaned questions were saved as a JSON at data/processed/questions_cleaned.json")
 
     # print("The cleaned questions were inserted into MongoDB")
-
+    
     #the next step is the vectorisation of the questions and answers, next is vectorise_questions.py
 
 

@@ -8,10 +8,8 @@ def main ():
     ingestion.execute_ingestion_questions()
     # - Bills
     ingestion.execute_ingestion_bills()
-
     # - Debates
     ingestion.execute_ingestion_debates()
-
     # - Members
     ingestion.execute_ingestion_members()
     # - Votes
@@ -19,7 +17,7 @@ def main ():
 
 
     # Store raw records in MongoDB
-    ## - Questions
+    # - Questions
     storage.storage_raw_questions()
     # - Bills
     storage.storage_raw_bills()
@@ -33,13 +31,14 @@ def main ():
 
 
     # Retrieve and process records
-    ## - Questions
+    # - Questions
     cleaned_questions_df = preprocessing.process_questions()
     # - Debates
     preprocessing.process_debates()
 
+
     # Store processed records
-    ## - Questions
+    # - Questions
     preprocessing.store_processed_questions(cleaned_questions_df)
     # - Debates
     preprocessing.store_processed_debates()
@@ -49,6 +48,13 @@ def main ():
     preprocessing.store_processed_members()
     # - Votes
     preprocessing.store_processed_votes()
+
+
+    # Merge Tables
+    # - Question
+    # - Debates
+    # - Bills
+
 
 
     #run the AI feature

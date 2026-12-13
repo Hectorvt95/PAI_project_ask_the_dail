@@ -36,8 +36,6 @@ def storage_raw_debates():
     fetch_api_debates.save_sections_to_mongo(sections)
 
 
-
-
 ## - BILLS STORAGE -##
 bills_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "bills.json"
 bills_cleaned_json = Path(__file__).resolve().parents[2] / "data" / "processed" / "bills_cleaned.json"
