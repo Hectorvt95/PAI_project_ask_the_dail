@@ -2,6 +2,7 @@ from src.ingestion import ingestion
 from src.storage import storage
 from src.preprocessing import preprocessing
 from src.preprocessing import processing
+from src.services import ai_component
 
 
 def main ():
@@ -60,7 +61,8 @@ def main ():
 
 
 
-    #run the AI feature
+    #run the AI feature - Embeddings and index
+    ai_component.prepare_vector_search()
 
 
 
