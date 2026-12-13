@@ -7,6 +7,9 @@ import time
 import requests
 
 from src.utils import config
+import re
+import html
+
 
 logger = logging.getLogger(__name__)
 RETRY_STATUS = {429, 500, 502, 503, 504}
@@ -57,3 +60,11 @@ def month_ranges(start, end):
 def is_missing(value):
     """True if a text value is missing, not text, or only whitespace."""
     return not isinstance(value, str) or not value.strip()
+
+
+def remove_html(text):
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = " ".join(text.split())
+
+    return text

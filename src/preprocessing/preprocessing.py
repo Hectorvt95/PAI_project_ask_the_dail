@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 import json
 from src.preprocessing import clean_debates, transform_debates
 from src.storage import store_debates_mongo
+from src.utils.helpers import remove_html
+
 
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
@@ -74,7 +76,7 @@ def save_cleaned_bills_json():
             "bill_number": bill_number,
             "year": year,
             "type": type,
-            "title": title,
+            "title": remove_html(title),
             "primary_sponsor": primary_sponsor,
             "sponsors": sponsors,
             "debates": debates

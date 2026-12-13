@@ -1,6 +1,8 @@
 from src.ingestion import ingestion
 from src.storage import storage
 from src.preprocessing import preprocessing
+from src.preprocessing import processing
+
 
 def main ():
     #** ACQUIRE DATASETS **# -  Fetch from API and save the response as a JSON
@@ -54,6 +56,7 @@ def main ():
     # - Question
     # - Debates
     # - Bills
+    processing.storage_bills_unified_collection()
 
 
 
