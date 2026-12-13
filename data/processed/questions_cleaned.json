@@ -31943,23 +31943,6 @@
         "answerBy": "JackChambers "
     },
     {
-        "_id": 1072,
-        "date": "2025-12-18",
-        "uri": "https://data.oireachtas.ie/ie/oireachtas/question/2025-12-18/pq_49",
-        "debateSectionUri": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-12-18/writtens/dbsect_91",
-        "questionNumber": "49",
-        "debateId": "dbsect_91",
-        "dail_number": "34",
-        "topic": "Disabilities Assessments",
-        "departmentMinister": "Children",
-        "deputy": "Barry Heneghan",
-        "deputyCode": "Barry-Heneghan.D.2024-11-29",
-        "house": "dail",
-        "questionText": "Deputy Barry Heneghan asked the Minister for Children, Disability and Equality the current average waiting times for assessment of need determinations under the Disability Act 2005, broken down by CHO area, in tabular form; the steps her Department is taking to reduce delays and ensure timely access to statutory assessments for children, including those in Dublin Bay North; and if she will make a statement on the matter.",
-        "answerText": NaN,
-        "answerBy": NaN
-    },
-    {
         "_id": 2184,
         "date": "2026-12-10",
         "uri": "https://data.oireachtas.ie/ie/oireachtas/question/2026-12-10/pq_40",

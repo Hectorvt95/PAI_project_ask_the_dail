@@ -1,6 +1,5 @@
-from pathlib import Path
 from pymongo import MongoClient
-from src.ingestion import fetch_api_debates
+import pandas as pd
 
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
@@ -10,13 +9,10 @@ bills = db["bills"]
 debates = db["debates"]
 merged = db["ask_the_dail"]
 
+
 ## - DEBATES STORAGE - ##
 
-
 ## - BILLS STORAGE - ##
-
-
-
 def storage_bills_unified_collection():
     print("--------saving  cleaned bill records to unified collection in Mongo--------")
 
@@ -40,13 +36,14 @@ def storage_bills_unified_collection():
             text = text + " sponsors: " + ", ".join([sponsor.get("member_code") for sponsor in sponsors])
 
         if len(sponsors) > 0:
-            text = text + " debates: " + ", ".join([debate.get("title") for debate in debates]) ##TODO: check if this is not redundant
+            text = text + " debates: " + ", ".join(
+                [debate.get("title") for debate in debates])  ##TODO: check if this is not redundant
 
         merged_record = {
             "title": record.get("title"),
             "text": text
         }
-       
+
         result = merged.update_one(
             {"_id": _id},
             {"$set": merged_record},
@@ -60,12 +57,40 @@ def storage_bills_unified_collection():
         else:
             duplicated_count = duplicated_count + 1
 
-    print(f"Summary: {inserted_count} bills records have been inserted in merged collection, {updated_count} records have been updated and {duplicated_count} without changes")
-        
-
-
+    print(
+        f"Summary: {inserted_count} bills records have been inserted in merged collection, {updated_count} records have been updated and {duplicated_count} without changes")
 
 ## - QUESTION STORAGE - ##
+def storage_questions_unified_collection():
+    records_questions = list(questions.find({}, {}))
+    records_questions_df = pd.DataFrame(records_questions)
 
+    count = 0
+    for i, record in records_questions_df.iterrows():
+        uri = records_questions_df.at[i, "uri"]
+        title = records_questions_df.at[i, "topic"]
+        question_text = records_questions_df.at[i, "questionText"]
+        answer_text = records_questions_df.at[i, "answerText"]
+
+        question = {
+            "_id": uri,
+            "title": title,
+            "type": "Q/A",
+            "text": question_text + "\n\nAnswer: " + answer_text
+        }
+
+        result = merged.update_one(
+            {"_id": uri},
+            {"$set": question},
+            upsert=True
+        )
+        count += 1
+
+        if result.upserted_id:
+            print(f"New question/answer inserted, id {uri[-15:]}, count: {count} - {result.acknowledged}")
+        elif result.modified_count:
+            print(f"Existing question/answer updated, id: ..{uri[-15:]}")
+        else:
+            print(f"Question/answer id- ..{uri[-15:]} already exists without changes")
 
 

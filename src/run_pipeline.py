@@ -35,7 +35,7 @@ def main ():
 
     # Retrieve and process records
     # - Questions
-    cleaned_questions_df = preprocessing.process_questions()
+    cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
     # - Debates
     preprocessing.process_debates()
 
@@ -55,6 +55,7 @@ def main ():
 
     # Merge Tables
     # - Question
+    processing.storage_questions_unified_collection()
     # - Debates
     # - Bills
     processing.storage_bills_unified_collection()
