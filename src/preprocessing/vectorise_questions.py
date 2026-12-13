@@ -38,7 +38,7 @@ def vectorise():
         normalize_embeddings=True,
         batch_size=64).tolist()
 
-    #zip will take each record and vector as pairs
+    #zip will take each question and vector as pairs
     for question, vector in zip(questions_records, vectors):
 
         result = questions.update_one(
@@ -55,6 +55,8 @@ def vectorise():
 
     client.close()
 
+
+#https://www.mongodb.com/docs/vector-search/indexes/vector-search-type/?deployment-type=atlas&embedding=auto&interface=driver&language=python
 def create_vector_index():
     client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true", serverSelectionTimeoutMS=5000)
     db = client["ask_the_dail"]
@@ -73,7 +75,7 @@ def create_vector_index():
                 "name": "question_vector_index",
                 "type": "vectorSearch",
                 "definition": {
-                    "fields": [{
+                    "fields": [{                     #this is the filter for the index
                         "type": "vector",
                         "path": "embedding",
                         "numDimensions": 384,

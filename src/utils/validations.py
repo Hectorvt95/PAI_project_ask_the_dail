@@ -1,4 +1,4 @@
-from utils.exceptions import QueryValidationError
+from ..utils.exceptions import QueryValidationError
 import re 
 
 def validate_query(query):

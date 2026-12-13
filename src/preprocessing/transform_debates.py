@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 
 CHUNK_WORDS = 200
 
-SPEECHES_FILE = "data/processed/debates_speeches.json"
-CHUNKS_FILE = "data/processed/debates_chunks.json"
-QUALITY_FILE = "results/outputs/debates_data_quality.csv"
+SPEECHES_FILE = "../../data/processed/debates_speeches.json"
+CHUNKS_FILE = "../../data/processed/debates_chunks.json"
+QUALITY_FILE = "../../results/outputs/debates_data_quality.csv"
 
-
+c
 def load_speeches():
     if not os.path.exists(SPEECHES_FILE):
         print(f"Error: {SPEECHES_FILE} not found. Run clean_debates.py first.")
