@@ -5,21 +5,16 @@ from src.ingestion import fetch_api_debates
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
-
-
-questions = db["clean_questions"]
+questions = db["questions"]
 bills = db["bills"]
-members = db["members"]
-votes = db["votes"]
+debates = db["debates"]
 merged = db["ask_the_dail"]
-
-
-
 
 ## - DEBATES STORAGE - ##
 
 
 ## - BILLS STORAGE - ##
+
 
 
 def storage_bills_unified_collection():
@@ -67,6 +62,8 @@ def storage_bills_unified_collection():
 
     print(f"Summary: {inserted_count} bills records have been inserted in merged collection, {updated_count} records have been updated and {duplicated_count} without changes")
         
+
+
 
 ## - QUESTION STORAGE - ##
 
