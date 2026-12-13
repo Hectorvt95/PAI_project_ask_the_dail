@@ -5,6 +5,7 @@ MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
 DATABASE_NAME = "ask_the_dail"
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+COLLECTION_NAME = "clean_debates"
 INDEX_NAME = "debate_vector_index"
 BATCH_SIZE = 500
 TOP_K = 5
@@ -30,7 +31,7 @@ def embed_chunks(collection, model):
 
 
 def create_vector_index(db):
-    collection = db["clean_debates"]
+    collection = db[COLLECTION_NAME]
 
     names = []
     for index in collection.list_search_indexes():
@@ -41,7 +42,7 @@ def create_vector_index(db):
         return
 
     db.command({
-        "createSearchIndexes": "clean_debates",
+        "createSearchIndexes": COLLECTION_NAME,
         "indexes": [{
             "name": INDEX_NAME,
             "type": "vectorSearch",
@@ -109,7 +110,7 @@ def main():
     try:
         client.admin.command("ping")
         db = client[DATABASE_NAME]
-        collection = db["clean_debates"]
+        collection = db[COLLECTION_NAME]
 
         model = SentenceTransformer(MODEL_NAME)
         embed_chunks(collection, model)
