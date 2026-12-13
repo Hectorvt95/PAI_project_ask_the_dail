@@ -12,7 +12,7 @@ raw_questions = db["raw_questions"]
 raw_members = db["raw_members"]
 raw_votes = db["raw_votes"]
 
-cleaned_questions = db["clean_questions"]
+cleaned_questions = db["questions"]
 bills = db["bills"]
 members = db["members"]
 votes = db["votes"]
