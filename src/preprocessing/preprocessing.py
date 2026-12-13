@@ -1,4 +1,4 @@
-from src.storage.storage import insert_cleaned_questions_mdb
+from src.storage.storage import insert_cleaned_questions_mdb, storage_bills, storage_members, storage_votes
 from pathlib import Path
 from pymongo import MongoClient
 import requests
@@ -13,13 +13,74 @@ raw_debates = db["raw_debates"]
 raw_bills = db["raw_bills"]
 raw_questions = db["raw_questions"]
 
+raw_members = db["raw_members"]
+raw_votes = db["raw_votes"]
 
 ## - DEBATES PRE PROCESSING -##
 
 
 
 ## - BILLS PRE PROCESSING -##
+def save_cleaned_bills_json():
+    cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "bills_cleaned.json"
+    raw_records = raw_bills.find({})
+    cleaned_records = []
+    for raw in raw_records:
 
+        bill= raw.get("bill", {})
+
+        _id= bill.get("uri")
+        bill_number= bill.get("billNo","")
+        year= bill.get("billYear","")
+        type= bill.get("billType","")
+        title= bill.get("longTitleEn","")
+    
+        _sponsors = bill.get("sponsors") or []
+    
+        primary_sponsor = {}
+        sponsors = []
+    
+        #=== get sponsors (members)
+        for sponsor in _sponsors:
+            sponsorData = sponsor.get("sponsor")
+            if sponsorData.get("isPrimary", False)  == True:
+                primary_sponsor = {
+                    "member_code": sponsorData.get("by", {}).get("uri") or ""
+                }
+            else:
+                sponsors.append({
+                    "member_code": sponsorData.get("by", {}).get("uri") or ""
+                })
+    
+        #=== get debate sections
+        _debates = bill.get("debates") or []
+        debates = []
+        for debate in _debates:
+            debates.append({
+                "debate_id":  debate.get("uri", ""),
+                "section_id": debate.get("debateSectionId", ""),
+                "title": debate.get("showAs", "")
+            })
+    
+        cleaned_records.append({
+            "_id": _id,
+            "bill_number": bill_number,
+            "year": year,
+            "type": type,
+            "title": title,
+            "primary_sponsor": primary_sponsor,
+            "sponsors": sponsors,
+            "debates": debates
+        })    
+        
+    with open(cleaned_file, "w") as file:
+        json.dump(cleaned_records, file, indent=4, default=str)
+
+    print(f"{len(cleaned_records)} bills have been saved at {cleaned_file}")
+    
+def store_processed_bills():
+    save_cleaned_bills_json()
+    storage_bills()
 
 
 ## - QUESTIONS PRE PROCESSING - ##
@@ -187,3 +248,129 @@ def store_processed_questions(df):
     insert_cleaned_questions_mdb(df)
 
 
+## - MEMBERS PRE PROCESSING -##
+def save_cleaned_members_json():
+    cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "members_cleaned.json"
+    raw_records = raw_members.find({})
+    cleaned_records = []
+    
+    for raw_member in raw_records:
+    
+        raw_member_data = raw_member.get("member") or {}
+        _id = raw_member_data.get("memberCode")
+
+        #===== Extracting only current membership data =========
+
+        memberships = raw_member_data.get("memberships", [])
+        membership = memberships[-1].get("membership") if memberships else {}
+
+        house = membership.get("house", {})
+        date_range = membership.get("dateRange", {})
+
+        parties = membership.get("parties", [])
+        party = parties[-1].get("party") if parties else {}
+
+        represents = membership.get("represents", [])
+        represent = represents[-1].get("represent") if represents else {}
+
+        cleaned_records.append({
+                "_id": _id,
+                "full_name": raw_member_data.get("fullName"),
+                "house": house.get("houseCode"),
+                "house_number": house.get("houseNo"),
+                "start_date": date_range.get("start"),
+                "end_date": date_range.get("end"),
+                "party": party.get("showAs"),
+                "constituency": represent.get("showAs")            
+            })    
+        
+    with open(cleaned_file, "w") as file:
+        json.dump(cleaned_records, file, indent=4, default=str)
+
+    print(f"{len(cleaned_records)} members have been saved at {cleaned_file}")
+    
+def store_processed_members():
+    save_cleaned_members_json()
+    storage_members()
+
+
+## - VOTES PRE PROCESSING -##
+def save_cleaned_votes_json():
+    cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "votes_cleaned.json"
+    
+    raw_records = raw_votes.find({})
+    cleaned_records = []
+
+    for raw in raw_records:
+    
+        division = raw.get("division") or {}
+        _id = division.get("uri")
+
+
+        #===== Extracting data from division =========
+        house = division.get("house") or {}
+        subject = division.get("subject") or {}
+        debate = division.get("debate" ) or {}
+        tallies = division.get("tallies" ) or {}
+
+        votes_yes = tallies.get("taVotes" ) or {}
+        votes_no = tallies.get("nilVotes") or {}
+        votes_abstain = tallies.get("staonVotes" ) or {}
+
+        all_votes = []
+
+        #=== get members with votes = Yes
+        for member in votes_yes.get("members") or []:
+            memberCode = member.get("member", {}).get("memberCode")
+
+            all_votes.append({
+                "member_code": memberCode,
+                "vote": "Yes"
+            })
+        
+        #=== get members with votes = No
+        for member in votes_no.get("members") or []:
+            memberCode = member.get("member", {}).get("memberCode")
+
+            all_votes.append({
+                "member_code": memberCode,
+                "vote": "No"
+            })
+
+        #=== get members with votes = Abstain
+        for member in votes_abstain.get("members") or []:
+            memberCode = member.get("member", {}).get("memberCode")
+
+            all_votes.append({
+                "member_code": memberCode,
+                "vote": "Abstain"
+            })
+
+        cleaned_records.append({
+                "_id": _id,
+                "vote_id": division.get("voteId"),
+                "isBill": division.get("isBill"),
+                "uri": division.get("uri"),
+                "date": division.get("date"),
+                "house": house.get("houseCode"),
+                "house_number": house.get("houseNo"),
+                "subject": subject.get("showAs", "").strip(),
+                "outcome": division.get("outcome"),
+                "debate_id": debate.get("uri"),
+                "debate_section": debate.get("debateSection"),
+                "debate_title": debate.get("showAs"),
+                "tallies_count": len(tallies),
+                "vote_count_yes": votes_yes.get("tally", 0),
+                "vote_count_no": votes_no.get("tally", 0),
+                "vote_count_abstain": votes_abstain.get("tally", 0),
+                "votes": all_votes
+            })    
+    
+    with open(cleaned_file, "w") as file:
+        json.dump(cleaned_records, file, indent=4, default=str)
+
+    print(f"{len(cleaned_records)} votes have been saved at {cleaned_file}")
+    
+def store_processed_votes():
+    save_cleaned_votes_json()
+    storage_votes()

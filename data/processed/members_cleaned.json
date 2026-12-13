@@ -1,0 +1,2402 @@
+[
+    {
+        "_id": "Ciar\u00e1n-Ahern.D.2024-11-29",
+        "full_name": "Ciar\u00e1n Ahern",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Dublin South-West"
+    },
+    {
+        "_id": "William-Aird.D.2024-11-29",
+        "full_name": "William Aird",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Laois"
+    },
+    {
+        "_id": "Catherine-Ardagh.S.2016-04-25",
+        "full_name": "Catherine Ardagh",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin South-Central"
+    },
+    {
+        "_id": "Ivana-Bacik.S.2007-07-23",
+        "full_name": "Ivana Bacik",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Dublin Bay South"
+    },
+    {
+        "_id": "Cathy-Bennett.D.2024-11-29",
+        "full_name": "Cathy Bennett",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cavan-Monaghan"
+    },
+    {
+        "_id": "Grace-Boland.D.2024-11-29",
+        "full_name": "Grace Boland",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Fingal West"
+    },
+    {
+        "_id": "Richard-Boyd-Barrett.D.2011-03-09",
+        "full_name": "Richard Boyd Barrett",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "People Before Profit-Solidarity",
+        "constituency": "D\u00fan Laoghaire"
+    },
+    {
+        "_id": "Tom-Brabazon.D.2024-11-29",
+        "full_name": "Tom Brabazon",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin Bay North"
+    },
+    {
+        "_id": "John-Brady.D.2016-10-03",
+        "full_name": "John Brady",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Wicklow"
+    },
+    {
+        "_id": "Brian-Brennan.D.2024-11-29",
+        "full_name": "Brian Brennan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Wicklow-Wexford"
+    },
+    {
+        "_id": "Shay-Brennan.D.2024-11-29",
+        "full_name": "Shay Brennan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin Rathdown"
+    },
+    {
+        "_id": "Colm-Brophy.D.2016-10-03",
+        "full_name": "Colm Brophy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin South-West"
+    },
+    {
+        "_id": "James-Browne.D.2016-10-03",
+        "full_name": "James Browne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Wexford"
+    },
+    {
+        "_id": "Pat-Buckley.D.2016-10-03",
+        "full_name": "Pat Buckley",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cork East"
+    },
+    {
+        "_id": "Colm-Burke.S.2011-05-25",
+        "full_name": "Colm Burke",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cork North-Central"
+    },
+    {
+        "_id": "Peter-Burke.D.2016-10-03",
+        "full_name": "Peter Burke",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Longford-Westmeath"
+    },
+    {
+        "_id": "Mary-Butler.D.2016-10-03",
+        "full_name": "Mary Butler",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Waterford"
+    },
+    {
+        "_id": "Paula-Butterly.D.2024-11-29",
+        "full_name": "Paula Butterly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Louth"
+    },
+    {
+        "_id": "Jerry-Buttimer.S.2007-07-23",
+        "full_name": "Jerry Buttimer",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cork South-Central"
+    },
+    {
+        "_id": "Joanna-Byrne.D.2024-11-29",
+        "full_name": "Joanna Byrne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Louth"
+    },
+    {
+        "_id": "Malcolm-Byrne.D.2019-11-29",
+        "full_name": "Malcolm Byrne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Wicklow-Wexford"
+    },
+    {
+        "_id": "Thomas-Byrne.D.2007-06-14",
+        "full_name": "Thomas Byrne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Meath East"
+    },
+    {
+        "_id": "Michael-Cahill.D.2024-11-29",
+        "full_name": "Michael Cahill",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Kerry"
+    },
+    {
+        "_id": "Holly-Cairns.D.2020-02-08",
+        "full_name": "Holly Cairns",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Cork South-West"
+    },
+    {
+        "_id": "Catherine-Callaghan.D.2024-11-29",
+        "full_name": "Catherine Callaghan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Carlow-Kilkenny"
+    },
+    {
+        "_id": "Dara-Calleary.D.2007-06-14",
+        "full_name": "Dara Calleary",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Mayo"
+    },
+    {
+        "_id": "Se\u00e1n-Canney.D.2016-10-03",
+        "full_name": "Se\u00e1n Canney",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Galway East"
+    },
+    {
+        "_id": "Miche\u00e1l-Carrigy.S.2020-03-30",
+        "full_name": "Miche\u00e1l Carrigy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Longford-Westmeath"
+    },
+    {
+        "_id": "Jennifer-Carroll-MacNeill.D.2020-02-08",
+        "full_name": "Jennifer Carroll MacNeill",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "D\u00fan Laoghaire"
+    },
+    {
+        "_id": "Matt-Carthy.D.2020-02-08",
+        "full_name": "Matt Carthy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cavan-Monaghan"
+    },
+    {
+        "_id": "Jack-Chambers.D.2016-10-03",
+        "full_name": "Jack Chambers",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin West"
+    },
+    {
+        "_id": "Sorca-Clarke.D.2020-02-08",
+        "full_name": "Sorca Clarke",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Longford-Westmeath"
+    },
+    {
+        "_id": "Peter-'Chap'-Cleere.D.2024-11-29",
+        "full_name": "Peter 'Chap' Cleere",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Carlow-Kilkenny"
+    },
+    {
+        "_id": "John-Clendennen.D.2024-11-29",
+        "full_name": "John Clendennen",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Offaly"
+    },
+    {
+        "_id": "Michael-Collins.D.2016-10-03",
+        "full_name": "Michael Collins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent Ireland",
+        "constituency": "Cork South-West"
+    },
+    {
+        "_id": "Niall-Collins.D.2007-06-14",
+        "full_name": "Niall Collins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Limerick County"
+    },
+    {
+        "_id": "Catherine-Connolly.D.2016-10-03",
+        "full_name": "Catherine Connolly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": "2025-10-25",
+        "party": "Independent",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "John-Connolly.D.2024-11-29",
+        "full_name": "John Connolly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Rose-Conway-Walsh.S.2016-04-25",
+        "full_name": "Rose Conway-Walsh",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Mayo"
+    },
+    {
+        "_id": "Joe-Cooney.D.2024-11-29",
+        "full_name": "Joe Cooney",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Clare"
+    },
+    {
+        "_id": "Ruth-Coppinger.D.2014-05-23",
+        "full_name": "Ruth Coppinger",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "People Before Profit-Solidarity",
+        "constituency": "Dublin West"
+    },
+    {
+        "_id": "R\u00e9ada-Cronin.D.2020-02-08",
+        "full_name": "R\u00e9ada Cronin",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Kildare North"
+    },
+    {
+        "_id": "Cathal-Crowe.D.2020-02-08",
+        "full_name": "Cathal Crowe",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Clare"
+    },
+    {
+        "_id": "Se\u00e1n-Crowe.D.2002-06-06",
+        "full_name": "Se\u00e1n Crowe",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin South-West"
+    },
+    {
+        "_id": "David-Cullinane.S.2011-05-25",
+        "full_name": "David Cullinane",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Waterford"
+    },
+    {
+        "_id": "Jen-Cummins.D.2024-11-29",
+        "full_name": "Jen Cummins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin South-Central"
+    },
+    {
+        "_id": "John-Cummins.S.2020-03-30",
+        "full_name": "John Cummins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Waterford"
+    },
+    {
+        "_id": "Emer-Currie.S.2020-06-29",
+        "full_name": "Emer Currie",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin West"
+    },
+    {
+        "_id": "Martin-Daly.D.2024-11-29",
+        "full_name": "Martin Daly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Roscommon-Galway"
+    },
+    {
+        "_id": "Pa-Daly.D.2020-02-08",
+        "full_name": "Pa Daly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Kerry"
+    },
+    {
+        "_id": "Aisling-Dempsey.D.2024-11-29",
+        "full_name": "Aisling Dempsey",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Meath West"
+    },
+    {
+        "_id": "M\u00e1ire-Devine.S.2016-04-25",
+        "full_name": "M\u00e1ire Devine",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin South-Central"
+    },
+    {
+        "_id": "Cormac-Devlin.D.2020-02-08",
+        "full_name": "Cormac Devlin",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "D\u00fan Laoghaire"
+    },
+    {
+        "_id": "Alan-Dillon.D.2020-02-08",
+        "full_name": "Alan Dillon",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Mayo"
+    },
+    {
+        "_id": "Pearse-Doherty.S.2007-07-23",
+        "full_name": "Pearse Doherty",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Donegal"
+    },
+    {
+        "_id": "Albert-Dolan.D.2024-11-29",
+        "full_name": "Albert Dolan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Galway East"
+    },
+    {
+        "_id": "Paul-Donnelly.D.2020-02-08",
+        "full_name": "Paul Donnelly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin West"
+    },
+    {
+        "_id": "Paschal-Donohoe.S.2007-07-23",
+        "full_name": "Paschal Donohoe",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": "2025-11-21",
+        "party": "Fine Gael",
+        "constituency": "Dublin Central"
+    },
+    {
+        "_id": "Timmy-Dooley.S.2002-09-12",
+        "full_name": "Timmy Dooley",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Clare"
+    },
+    {
+        "_id": "Dessie-Ellis.D.2011-03-09",
+        "full_name": "Dessie Ellis",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin North-West"
+    },
+    {
+        "_id": "Mair\u00e9ad-Farrell.D.2020-02-08",
+        "full_name": "Mair\u00e9ad Farrell",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Aidan-Farrelly.D.2024-11-29",
+        "full_name": "Aidan Farrelly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Kildare North"
+    },
+    {
+        "_id": "Frank-Feighan.S.2002-09-12",
+        "full_name": "Frankie Feighan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Sligo-Leitrim"
+    },
+    {
+        "_id": "Michael-Fitzmaurice.D.2014-10-10",
+        "full_name": "Michael Fitzmaurice",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent Ireland",
+        "constituency": "Roscommon-Galway"
+    },
+    {
+        "_id": "Se\u00e1n-Fleming.D.1997-06-26",
+        "full_name": "Sean Fleming",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Laois"
+    },
+    {
+        "_id": "Norma-Foley.D.2020-02-08",
+        "full_name": "Norma Foley",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Kerry"
+    },
+    {
+        "_id": "Pat-the-Cope-Gallagher.D.1981-06-30",
+        "full_name": "Pat the Cope Gallagher",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Donegal"
+    },
+    {
+        "_id": "Gary-Gannon.D.2020-02-08",
+        "full_name": "Gary Gannon",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin Central"
+    },
+    {
+        "_id": "James-Geoghegan.D.2024-11-29",
+        "full_name": "James Geoghegan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Bay South"
+    },
+    {
+        "_id": "Sin\u00e9ad-Gibney.D.2024-11-29",
+        "full_name": "Sin\u00e9ad Gibney",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin Rathdown"
+    },
+    {
+        "_id": "Paul-Nicholas-Gogarty.D.2002-06-06",
+        "full_name": "Paul Nicholas Gogarty",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Dublin Mid-West"
+    },
+    {
+        "_id": "Thomas-Gould.D.2020-02-08",
+        "full_name": "Thomas Gould",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cork North-Central"
+    },
+    {
+        "_id": "Ann-Graves.D.2024-11-29",
+        "full_name": "Ann Graves",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Fingal East"
+    },
+    {
+        "_id": "Noel-Grealish.D.2002-06-06",
+        "full_name": "Noel Grealish",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Johnny-Guirke.D.2020-02-08",
+        "full_name": "Johnny Guirke",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Meath West"
+    },
+    {
+        "_id": "Marian-Harkin.D.2002-06-06",
+        "full_name": "Marian Harkin",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Sligo-Leitrim"
+    },
+    {
+        "_id": "Simon-Harris.D.2011-03-09",
+        "full_name": "Simon Harris",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Wicklow"
+    },
+    {
+        "_id": "Eoin-Hayes.D.2024-11-29",
+        "full_name": "Eoin Hayes",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin Bay South"
+    },
+    {
+        "_id": "Seamus-Healy.D.2000-06-22",
+        "full_name": "Seamus Healy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Tipperary South"
+    },
+    {
+        "_id": "Danny-Healy-Rae.D.2016-10-03",
+        "full_name": "Danny Healy-Rae",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Kerry"
+    },
+    {
+        "_id": "Michael-Healy-Rae.D.2011-03-09",
+        "full_name": "Michael Healy-Rae",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Kerry"
+    },
+    {
+        "_id": "Rory-Hearne.D.2024-11-29",
+        "full_name": "Rory Hearne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin North-West"
+    },
+    {
+        "_id": "Barry-Heneghan.D.2024-11-29",
+        "full_name": "Barry Heneghan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Dublin Bay North"
+    },
+    {
+        "_id": "Martin-Heydon.D.2011-03-09",
+        "full_name": "Martin Heydon",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Kildare South"
+    },
+    {
+        "_id": "Emer-Higgins.D.2020-02-08",
+        "full_name": "Emer Higgins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Mid-West"
+    },
+    {
+        "_id": "Alan-Kelly.S.2007-07-23",
+        "full_name": "Alan Kelly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Tipperary North"
+    },
+    {
+        "_id": "Eoghan-Kenny.D.2024-11-29",
+        "full_name": "Eoghan Kenny",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Cork North-Central"
+    },
+    {
+        "_id": "Martin-Kenny.D.2016-10-03",
+        "full_name": "Martin Kenny",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Sligo-Leitrim"
+    },
+    {
+        "_id": "Keira-Keogh.D.2024-11-29",
+        "full_name": "Keira Keogh",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Mayo"
+    },
+    {
+        "_id": "Claire-Kerrane.D.2020-02-08",
+        "full_name": "Claire Kerrane",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Roscommon-Galway"
+    },
+    {
+        "_id": "John-Lahart.D.2016-10-03",
+        "full_name": "John Lahart",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin South-West"
+    },
+    {
+        "_id": "James-Lawless.D.2016-10-03",
+        "full_name": "James Lawless",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Kildare North"
+    },
+    {
+        "_id": "Paul-Lawless.D.2024-11-29",
+        "full_name": "Paul Lawless",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Aont\u00fa",
+        "constituency": "Mayo"
+    },
+    {
+        "_id": "George-Lawlor.D.2024-11-29",
+        "full_name": "George Lawlor",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Wexford"
+    },
+    {
+        "_id": "Michael-Lowry.D.1987-03-10",
+        "full_name": "Michael Lowry",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Tipperary North"
+    },
+    {
+        "_id": "P\u00e1draig-MacLochlainn.D.2011-03-09",
+        "full_name": "P\u00e1draig Mac Lochlainn",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Donegal"
+    },
+    {
+        "_id": "Miche\u00e1l-Martin.D.1989-06-29",
+        "full_name": "Miche\u00e1l Martin",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork South-Central"
+    },
+    {
+        "_id": "David-Maxwell.D.2024-11-29",
+        "full_name": "David Maxwell",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cavan-Monaghan"
+    },
+    {
+        "_id": "Paul-McAuliffe.D.2020-02-08",
+        "full_name": "Paul McAuliffe",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin North-West"
+    },
+    {
+        "_id": "Noel-McCarthy.D.2024-11-29",
+        "full_name": "Noel McCarthy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cork East"
+    },
+    {
+        "_id": "Charlie-McConalogue.D.2011-03-09",
+        "full_name": "Charlie McConalogue",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Donegal"
+    },
+    {
+        "_id": "Tony-McCormack.D.2024-11-29",
+        "full_name": "Tony McCormack",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Offaly"
+    },
+    {
+        "_id": "Mary-Lou-McDonald.D.2011-03-09",
+        "full_name": "Mary Lou McDonald",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Central"
+    },
+    {
+        "_id": "Helen-McEntee.D.2013-03-27",
+        "full_name": "Helen McEntee",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Meath East"
+    },
+    {
+        "_id": "Donna-McGettigan.D.2024-11-29",
+        "full_name": "Donna McGettigan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Clare"
+    },
+    {
+        "_id": "Mattie-McGrath.D.2007-06-14",
+        "full_name": "Mattie McGrath",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Tipperary South"
+    },
+    {
+        "_id": "S\u00e9amus-McGrath.D.2024-11-29",
+        "full_name": "S\u00e9amus McGrath",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork South-Central"
+    },
+    {
+        "_id": "Erin-McGreehan.S.2020-06-29",
+        "full_name": "Erin McGreehan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Louth"
+    },
+    {
+        "_id": "Conor-D-McGuinness.D.2024-11-29",
+        "full_name": "Conor D. McGuinness",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Waterford"
+    },
+    {
+        "_id": "John-McGuinness.D.1997-06-26",
+        "full_name": "John McGuinness",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Carlow-Kilkenny"
+    },
+    {
+        "_id": "Denise-Mitchell.D.2016-10-03",
+        "full_name": "Denise Mitchell",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Bay North"
+    },
+    {
+        "_id": "Kevin-Boxer-Moran.D.2016-10-03",
+        "full_name": "Kevin Boxer Moran",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Longford-Westmeath"
+    },
+    {
+        "_id": "Aindrias-Moynihan.D.2016-10-03",
+        "full_name": "Aindrias Moynihan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork North-West"
+    },
+    {
+        "_id": "Michael-Moynihan.D.1997-06-26",
+        "full_name": "Michael Moynihan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork North-West"
+    },
+    {
+        "_id": "Shane-Moynihan.D.2024-11-29",
+        "full_name": "Shane Moynihan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin Mid-West"
+    },
+    {
+        "_id": "Jennifer-Murnane-O'Connor.S.2016-04-25",
+        "full_name": "Jennifer Murnane O'Connor",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Carlow-Kilkenny"
+    },
+    {
+        "_id": "Michael-Murphy.D.2024-11-29",
+        "full_name": "Michael Murphy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Tipperary South"
+    },
+    {
+        "_id": "Paul-Murphy.D.2014-10-10",
+        "full_name": "Paul Murphy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "People Before Profit-Solidarity",
+        "constituency": "Dublin South-West"
+    },
+    {
+        "_id": "Verona-Murphy.D.2020-02-08",
+        "full_name": "Verona Murphy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Wexford"
+    },
+    {
+        "_id": "Johnny-Mythen.D.2020-02-08",
+        "full_name": "Johnny Mythen",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Wexford"
+    },
+    {
+        "_id": "Gerald-Nash.D.2011-03-09",
+        "full_name": "Ged Nash",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Louth"
+    },
+    {
+        "_id": "Hildegarde-Naughton.S.2013-07-19",
+        "full_name": "Hildegarde Naughton",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Joe-Neville.D.2024-11-29",
+        "full_name": "Joe Neville",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Kildare North"
+    },
+    {
+        "_id": "Natasha-Newsome-Drennan.D.2024-11-29",
+        "full_name": "Natasha Newsome Drennan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Carlow-Kilkenny"
+    },
+    {
+        "_id": "Carol-Nolan.D.2016-10-03",
+        "full_name": "Carol Nolan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Offaly"
+    },
+    {
+        "_id": "Sh\u00f3nagh-N\u00ed-Raghallaigh.D.2024-11-29",
+        "full_name": "Sh\u00f3nagh N\u00ed Raghallaigh",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Kildare South"
+    },
+    {
+        "_id": "Darragh-O'Brien.D.2007-06-14",
+        "full_name": "Darragh O'Brien",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin Fingal East"
+    },
+    {
+        "_id": "Cian-O'Callaghan.D.2020-02-08",
+        "full_name": "Cian O'Callaghan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin Bay North"
+    },
+    {
+        "_id": "Jim-O'Callaghan.D.2016-10-03",
+        "full_name": "Jim O'Callaghan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Dublin Bay South"
+    },
+    {
+        "_id": "Maeve-O'Connell.D.2024-11-29",
+        "full_name": "Maeve O'Connell",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Rathdown"
+    },
+    {
+        "_id": "James-O'Connor.D.2020-02-08",
+        "full_name": "James O'Connor",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork East"
+    },
+    {
+        "_id": "Willie-O'Dea.D.1982-03-09",
+        "full_name": "Willie O'Dea",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Limerick City"
+    },
+    {
+        "_id": "Kieran-O'Donnell.D.2007-06-14",
+        "full_name": "Kieran O'Donnell",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Limerick City"
+    },
+    {
+        "_id": "Richard-O'Donoghue.D.2020-02-08",
+        "full_name": "Richard O'Donoghue",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent Ireland",
+        "constituency": "Limerick County"
+    },
+    {
+        "_id": "Robert-O'Donoghue.D.2024-11-29",
+        "full_name": "Robert O'Donoghue",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Dublin Fingal West"
+    },
+    {
+        "_id": "Patrick-O'Donovan.D.2011-03-09",
+        "full_name": "Patrick O'Donovan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Limerick County"
+    },
+    {
+        "_id": "Ken-O'Flynn.D.2024-11-29",
+        "full_name": "Ken O'Flynn",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent Ireland",
+        "constituency": "Cork North-Central"
+    },
+    {
+        "_id": "Roderic-O'Gorman.D.2020-02-08",
+        "full_name": "Roderic O'Gorman",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Green Party",
+        "constituency": "Dublin West"
+    },
+    {
+        "_id": "Louis-O'Hara.D.2024-11-29",
+        "full_name": "Louis O'Hara",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Galway East"
+    },
+    {
+        "_id": "Ryan-O'Meara.D.2024-11-29",
+        "full_name": "Ryan O'Meara",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Tipperary North"
+    },
+    {
+        "_id": "Louise-O'Reilly.D.2016-10-03",
+        "full_name": "Louise O'Reilly",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Fingal West"
+    },
+    {
+        "_id": "Darren-O'Rourke.D.2020-02-08",
+        "full_name": "Darren O'Rourke",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Meath East"
+    },
+    {
+        "_id": "John-Paul-O'Shea.D.2024-11-29",
+        "full_name": "John Paul O'Shea",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cork North-West"
+    },
+    {
+        "_id": "Christopher-O'Sullivan.D.2020-02-08",
+        "full_name": "Christopher O'Sullivan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork South-West"
+    },
+    {
+        "_id": "P\u00e1draig-O'Sullivan.D.2019-11-29",
+        "full_name": "P\u00e1draig O'Sullivan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cork North-Central"
+    },
+    {
+        "_id": "Liam-Quaide.D.2024-11-29",
+        "full_name": "Liam Quaide",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Cork East"
+    },
+    {
+        "_id": "Maurice-Quinlivan.D.2016-10-03",
+        "full_name": "Maurice Quinlivan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Limerick City"
+    },
+    {
+        "_id": "P\u00e1draig-Rice.D.2024-11-29",
+        "full_name": "P\u00e1draig Rice",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Cork South-Central"
+    },
+    {
+        "_id": "Neale-Richmond.S.2016-04-25",
+        "full_name": "Neale Richmond",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Rathdown"
+    },
+    {
+        "_id": "Peter-Roche.D.2024-11-29",
+        "full_name": "Peter Roche",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Galway East"
+    },
+    {
+        "_id": "Eamon-Scanlon.S.2002-09-12",
+        "full_name": "Eamon Scanlon",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Sligo-Leitrim"
+    },
+    {
+        "_id": "Conor-Sheehan.D.2024-11-29",
+        "full_name": "Conor Sheehan",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Limerick City"
+    },
+    {
+        "_id": "Marie-Sherlock.S.2020-03-30",
+        "full_name": "Marie Sherlock",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Dublin Central"
+    },
+    {
+        "_id": "Brendan-Smith.D.1992-12-14",
+        "full_name": "Brendan Smith",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cavan-Monaghan"
+    },
+    {
+        "_id": "Duncan-Smith.D.2020-02-08",
+        "full_name": "Duncan Smith",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Dublin Fingal East"
+    },
+    {
+        "_id": "Niamh-Smyth.D.2016-10-03",
+        "full_name": "Niamh Smyth",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cavan-Monaghan"
+    },
+    {
+        "_id": "Brian-Stanley.D.2011-03-09",
+        "full_name": "Brian Stanley",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Laois"
+    },
+    {
+        "_id": "Edward-Timmins.D.2024-11-29",
+        "full_name": "Edward Timmins",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Wicklow"
+    },
+    {
+        "_id": "Gillian-Toole.D.2024-11-29",
+        "full_name": "Gillian Toole",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Meath East"
+    },
+    {
+        "_id": "Robert-Troy.D.2011-03-09",
+        "full_name": "Robert Troy",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Longford-Westmeath"
+    },
+    {
+        "_id": "Peadar-T\u00f3ib\u00edn.D.2011-03-09",
+        "full_name": "Peadar T\u00f3ib\u00edn",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Aont\u00fa",
+        "constituency": "Meath West"
+    },
+    {
+        "_id": "Mark-Wall.S.2020-03-30",
+        "full_name": "Mark Wall",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Kildare South"
+    },
+    {
+        "_id": "Barry-Ward.S.2020-03-30",
+        "full_name": "Barry Ward",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "D\u00fan Laoghaire"
+    },
+    {
+        "_id": "Charles-Ward.D.2024-11-29",
+        "full_name": "Charles Ward",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "100% RDR",
+        "constituency": "Donegal"
+    },
+    {
+        "_id": "Mark-Ward.D.2019-11-29",
+        "full_name": "Mark Ward",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Mid-West"
+    },
+    {
+        "_id": "Jennifer-Whitmore.D.2020-02-08",
+        "full_name": "Jennifer Whitmore",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Wicklow"
+    },
+    {
+        "_id": "Eoin-\u00d3-Broin.D.2016-10-03",
+        "full_name": "Eoin \u00d3 Broin",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin Mid-West"
+    },
+    {
+        "_id": "Naoise-\u00d3-Cear\u00fail.D.2024-11-29",
+        "full_name": "Naoise \u00d3 Cear\u00fail",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Kildare North"
+    },
+    {
+        "_id": "Se\u00e1n-\u00d3-Feargha\u00edl.S.2000-06-09",
+        "full_name": "Se\u00e1n \u00d3 Feargha\u00edl",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Kildare South"
+    },
+    {
+        "_id": "Donnchadh-\u00d3-Laoghaire.D.2016-10-03",
+        "full_name": "Donnchadh \u00d3 Laoghaire",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cork South-Central"
+    },
+    {
+        "_id": "Naoise-\u00d3-Muir\u00ed.D.2024-11-29",
+        "full_name": "Naoise \u00d3 Muir\u00ed",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Dublin Bay North"
+    },
+    {
+        "_id": "Ruair\u00ed-\u00d3-Murch\u00fa.D.2020-02-08",
+        "full_name": "Ruair\u00ed \u00d3 Murch\u00fa",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Louth"
+    },
+    {
+        "_id": "Aengus-\u00d3-Snodaigh.D.2002-06-06",
+        "full_name": "Aengus \u00d3 Snodaigh",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Dublin South-Central"
+    },
+    {
+        "_id": "Fionnt\u00e1n-\u00d3-S\u00failleabh\u00e1in.D.2024-11-29",
+        "full_name": "Fionnt\u00e1n \u00d3 S\u00failleabh\u00e1in",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2024-11-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Wicklow-Wexford"
+    },
+    {
+        "_id": "Alan-Farrell.D.2011-03-09",
+        "full_name": "Alan Farrell",
+        "house": "seanad",
+        "house_number": "26",
+        "start_date": "2024-12-10",
+        "end_date": "2025-01-29",
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Joe-Flaherty.D.2020-02-08",
+        "full_name": "Joe Flaherty",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Anne-Rabbitte.D.2016-10-03",
+        "full_name": "Anne Rabbitte",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Garret-Ahearn.S.2020-03-30",
+        "full_name": "Garret Ahearn",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Chris-Andrews.D.2007-06-14",
+        "full_name": "Chris Andrews",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Frances-Black.S.2016-04-25",
+        "full_name": "Frances Black",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Niall-Blaney.D.2002-06-06",
+        "full_name": "Niall Blaney",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Victor-Boyhan.S.2016-04-25",
+        "full_name": "Victor Boyhan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Manus-Boyle.S.2025-01-29",
+        "full_name": "Manus Boyle",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Nikki-Bradley.S.2024-07-10",
+        "full_name": "Nikki Bradley",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Paraic-Brady.S.2025-01-29",
+        "full_name": "Paraic Brady",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Cathal-Byrne.S.2025-01-29",
+        "full_name": "Cathal Byrne",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cultural and Educational Panel"
+    },
+    {
+        "_id": "Maria-Byrne.S.2016-04-25",
+        "full_name": "Maria Byrne",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Pat-Casey.D.2016-10-03",
+        "full_name": "Pat Casey",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Lorraine-Clifford-Lee.S.2016-04-25",
+        "full_name": "Lorraine Clifford-Lee",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Tom-Clonan.S.2022-04-04",
+        "full_name": "Tom Clonan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "University of Dublin"
+    },
+    {
+        "_id": "Joanne-Collins.S.2025-01-29",
+        "full_name": "Joanne Collins",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Alison-Comyn.S.2025-01-29",
+        "full_name": "Alison Comyn",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Joe-Conway.S.2025-01-29",
+        "full_name": "Joe Conway",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Cultural and Educational Panel"
+    },
+    {
+        "_id": "Martin-Conway.S.2011-05-25",
+        "full_name": "Martin Conway",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Nessa-Cosgrove.S.2025-01-29",
+        "full_name": "Nessa Cosgrove",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Teresa-Costello.S.2025-01-29",
+        "full_name": "Teresa Costello",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Gerard-P-Craughwell.S.2014-10-10",
+        "full_name": "Gerard P. Craughwell",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Ollie-Crowe.S.2020-03-30",
+        "full_name": "Ollie Crowe",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Shane-Curley.S.2025-01-29",
+        "full_name": "Shane Curley",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Cultural and Educational Panel"
+    },
+    {
+        "_id": "Mark-Daly.S.2007-07-23",
+        "full_name": "Mark Daly",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Paul-Daly.S.2016-04-25",
+        "full_name": "Paul Daly",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Aidan-Davitt.S.2016-04-25",
+        "full_name": "Aidan Davitt",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Mark-Duffy.S.2025-01-29",
+        "full_name": "Mark Duffy",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Mary-Fitzpatrick.S.2020-06-29",
+        "full_name": "Mary Fitzpatrick",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Joe-Flaherty.D.2020-02-08",
+        "full_name": "Joe Flaherty",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Eileen-Flynn.S.2020-06-29",
+        "full_name": "Eileen Flynn",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Robbie-Gallagher.S.2016-04-25",
+        "full_name": "Robbie Gallagher",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Imelda-Goldsboro.S.2025-01-29",
+        "full_name": "Imelda Goldsboro",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Laura-Harmon.S.2025-01-29",
+        "full_name": "Laura Harmon",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Labour Party",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Alice-Mary-Higgins.S.2016-04-25",
+        "full_name": "Alice-Mary Higgins",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "National University of Ireland"
+    },
+    {
+        "_id": "Garret-Kelleher.S.2025-01-29",
+        "full_name": "Garret Kelleher",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Mike-Kennelly.S.2025-01-29",
+        "full_name": "Mike Kennelly",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Sharon-Keogan.S.2020-03-30",
+        "full_name": "Sharon Keogan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Se\u00e1n-Kyne.D.2011-03-09",
+        "full_name": "Se\u00e1n Kyne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2026-05-25",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Eileen-Lynch.S.2025-01-29",
+        "full_name": "Eileen Lynch",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Aubrey-McCarthy.S.2025-01-29",
+        "full_name": "Aubrey McCarthy",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "University of Dublin"
+    },
+    {
+        "_id": "Maria-McCormack.S.2025-01-29",
+        "full_name": "Maria McCormack",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Michael-McDowell.D.1987-03-10",
+        "full_name": "Michael McDowell",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "National University of Ireland"
+    },
+    {
+        "_id": "R\u00f3n\u00e1n-Mullen.S.2007-07-23",
+        "full_name": "R\u00f3n\u00e1n Mullen",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "National University of Ireland"
+    },
+    {
+        "_id": "Conor-Murphy.S.2025-01-29",
+        "full_name": "Conor Murphy",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "PJ-Murphy.S.2025-01-29",
+        "full_name": "PJ Murphy",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Margaret-Murphy-O'Mahony.D.2016-10-03",
+        "full_name": "Margaret Murphy O'Mahony",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Linda-Nelson-Murray.S.2025-01-29",
+        "full_name": "Linda Nelson Murray",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Industrial and Commercial Panel"
+    },
+    {
+        "_id": "Malcolm-Noonan.D.2020-02-08",
+        "full_name": "Malcolm Noonan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Green Party",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Evanne-N\u00ed-Chuilinn.S.2025-01-29",
+        "full_name": "Evanne N\u00ed Chuilinn",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Noel-O'Donovan.S.2025-01-29",
+        "full_name": "Noel O'Donovan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Fiona-O'Loughlin.D.2016-10-03",
+        "full_name": "Fiona O'Loughlin",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Joe-O'Reilly.S.1989-10-01",
+        "full_name": "Joe O'Reilly",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Sarah-O'Reilly.S.2025-01-29",
+        "full_name": "Sarah O'Reilly",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Aont\u00fa",
+        "constituency": "Agricultural Panel"
+    },
+    {
+        "_id": "Anne-Rabbitte.D.2016-10-03",
+        "full_name": "Anne Rabbitte",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Lynn-Ruane.S.2016-04-25",
+        "full_name": "Lynn Ruane",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Independent",
+        "constituency": "University of Dublin"
+    },
+    {
+        "_id": "Dee-Ryan.S.2025-01-29",
+        "full_name": "Dee Ryan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Nicole-Ryan.S.2025-01-29",
+        "full_name": "Nicole Ryan",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Gareth-Scahill.S.2025-01-29",
+        "full_name": "Gareth Scahill",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Nominated by the Taoiseach"
+    },
+    {
+        "_id": "Patricia-Stephenson.S.2025-01-29",
+        "full_name": "Patricia Stephenson",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Labour Panel"
+    },
+    {
+        "_id": "Pauline-Tully.D.2020-02-08",
+        "full_name": "Pauline Tully",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Sinn F\u00e9in",
+        "constituency": "Cultural and Educational Panel"
+    },
+    {
+        "_id": "Diarmuid-Wilson.S.2002-09-12",
+        "full_name": "Diarmuid Wilson",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2025-01-29",
+        "end_date": null,
+        "party": "Fianna F\u00e1il",
+        "constituency": "Administrative Panel"
+    },
+    {
+        "_id": "Daniel-Ennis.D.2026-05-25",
+        "full_name": "Daniel Ennis",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2026-05-25",
+        "end_date": null,
+        "party": "Social Democrats",
+        "constituency": "Dublin Central"
+    },
+    {
+        "_id": "Se\u00e1n-Kyne.D.2011-03-09",
+        "full_name": "Se\u00e1n Kyne",
+        "house": "dail",
+        "house_number": "34",
+        "start_date": "2026-05-25",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Galway West"
+    },
+    {
+        "_id": "Ray-McAdam.S.2026-11-06",
+        "full_name": "Ray McAdam",
+        "house": "seanad",
+        "house_number": "27",
+        "start_date": "2026-11-06",
+        "end_date": null,
+        "party": "Fine Gael",
+        "constituency": "Cultural and Educational Panel"
+    }
+]
