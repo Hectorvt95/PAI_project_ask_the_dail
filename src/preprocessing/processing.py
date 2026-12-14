@@ -74,7 +74,9 @@ def storage_bills_unified_collection():
                 [debate.get("title") for debate in debates])  ##TODO: check if this is not redundant
 
         merged_record = {
+            "_id": _id,
             "title": record.get("title"),
+            "type": "Bill",
             "text": text
         }
 

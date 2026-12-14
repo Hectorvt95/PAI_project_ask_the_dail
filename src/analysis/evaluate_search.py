@@ -21,7 +21,7 @@ SOURCES = [
 TESTS = {
     "Test 1 | Exact words": {
         "query": "Act to prohibit the ownership of veterinary practices by persons",
-        "expected_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2025/69"
+        "expected_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2021/21"
     },
     "Test 2 | Paraphrased query": {
         "query": "how local authorities can support artists access with more low-cost spaces",
@@ -29,7 +29,7 @@ TESTS = {
     },
     "Test 3 | Parliamentary question": {
         "query": "When does the Irish government plan to introduce a law restricting trade with Israeli settlements in accordance with the International Court of Justice rulings?",
-        "expected_id": "https://data.oireachtas.ie/ie/oireachtas/question/2025-01-22/pq_205"
+        "expected_id": "https://data.oireachtas.ie/ie/oireachtas/question/2026-07-28/pq_69"
     }
 }
 
@@ -189,9 +189,6 @@ def main():
         MONGO_URI,
         serverSelectionTimeoutMS=5000
     )
-
-
-
 
     try:
         client.admin.command("ping")

@@ -29608,6 +29608,18 @@
         ]
     },
     {
+        "_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122",
+        "bill_number": "122",
+        "year": "2026",
+        "type": "Public",
+        "title": "Bill entitled an Act to make provision in relation to the acquisition and loss of Irish nationality and citizenship, including for the purpose of making provision for additional conditions for naturalisation and, for those and other purposes, to amend the Irish Nationality and Citizenship Act 1956; and to provide for related matters.",
+        "primary_sponsor": {
+            "member_code": ""
+        },
+        "sponsors": [],
+        "debates": []
+    },
+    {
         "_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121",
         "bill_number": "121",
         "year": "2026",
@@ -29808,6 +29820,49 @@
                 "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-09-17/debate/main",
                 "section_id": "dbsect_36",
                 "title": "National Vehicle and Driver File, Road Traffic and Roads Bill 2026: Referral to Select Committee"
+            }
+        ]
+    },
+    {
+        "_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
+        "bill_number": "76",
+        "year": "2026",
+        "type": "Public",
+        "title": "Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.",
+        "primary_sponsor": {
+            "member_code": ""
+        },
+        "sponsors": [],
+        "debates": [
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-12-01/debate/main",
+                "section_id": "dbsect_12",
+                "title": "Strategic Lawsuits against Public Participation Bill 2026: Report and Final Stages"
+            },
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-11-17/debate/main",
+                "section_id": "dbsect_11",
+                "title": "Strategic Lawsuits against Public Participation Bill 2026: Committee Stage"
+            },
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-11-10/debate/main",
+                "section_id": "dbsect_12",
+                "title": "Strategic Lawsuits Against Public Participation Bill 2026: Second Stage"
+            },
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-11-04/debate/main",
+                "section_id": "dbsect_18",
+                "title": "Strategic Lawsuits against Public Participation Bill 2026: Report and Final Stages"
+            },
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/select_committee_on_justice_home_affairs_and_migration/2026-10-13/debate/main",
+                "section_id": "dbsect_2",
+                "title": "Strategic Lawsuits against Public Participation Bill 2026: Committee Stage"
+            },
+            {
+                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-09-29/debate/main",
+                "section_id": "dbsect_15",
+                "title": "Strategic Lawsuits Against Public Participation Bill 2026: Referral to Select Committee"
             }
         ]
     },
