@@ -1,6 +1,9 @@
 from src.ingestion import ingestion
 from src.storage import storage
 from src.preprocessing import preprocessing
+from src.preprocessing import processing
+from src.services import ai_component
+
 
 def main ():
     #** ACQUIRE DATASETS **# -  Fetch from API and save the response as a JSON
@@ -8,10 +11,8 @@ def main ():
     ingestion.execute_ingestion_questions()
     # - Bills
     ingestion.execute_ingestion_bills()
-
     # - Debates
     ingestion.execute_ingestion_debates()
-
     # - Members
     ingestion.execute_ingestion_members()
     # - Votes
@@ -19,7 +20,7 @@ def main ():
 
 
     # Store raw records in MongoDB
-    ## - Questions
+    # - Questions
     storage.storage_raw_questions()
     # - Bills
     storage.storage_raw_bills()
@@ -33,13 +34,14 @@ def main ():
 
 
     # Retrieve and process records
-    ## - Questions
-    cleaned_questions_df = preprocessing.process_questions()
+    # - Questions
+    cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
     # - Debates
     preprocessing.process_debates()
 
+
     # Store processed records
-    ## - Questions
+    # - Questions
     preprocessing.store_processed_questions(cleaned_questions_df)
     # - Debates
     preprocessing.store_processed_debates()
@@ -51,7 +53,17 @@ def main ():
     preprocessing.store_processed_votes()
 
 
-    #run the AI feature
+    # Merge Tables
+    # - Question
+    processing.storage_questions_unified_collection()
+    # - Debates
+    # - Bills
+    processing.storage_bills_unified_collection()
+
+
+
+    #run the AI feature - Embeddings and index
+    ai_component.prepare_vector_search()
 
 
 

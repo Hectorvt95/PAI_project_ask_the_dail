@@ -153,7 +153,6 @@ def execute_ingestion_questions():
                 return
     print("Total questions collected:", len(all_questions))
 
-
 # members (extra)
 members_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "members.json"
 all_members = []

@@ -2,14 +2,14 @@ import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
 from pathlib import Path
-from ..services.search_service import search, enrich_results
+from ..services import search_service
 from ..utils.validations import QueryValidationError
 
 # ==============================================================
 # =======  window settings =====================================
 # ==============================================================
-PATH_DIR= Path(__file__).resolve().parent.parent
-# LOGO_URL= f"{PATH_DIR}/assets/images/logo.png"
+PATH_DIR= Path(__file__).resolve().parents[0]
+LOGO_URL= f"{PATH_DIR}/images/logo.png"
 FONT= "Segoe UI"
 WINDOW_SIZE= "1100x700"
 TITLE= "Houses of the Oireachtas - Semantic Search"
@@ -33,11 +33,11 @@ TABLE_HEADER_BG= "#545557"
 TABLE_HEADER_FG= "#EFECE1"
 TABLE_ZEBRA_BG= "#F2F2F2"
 
-SIMILARITY_HIGH= 0.96
+SIMILARITY_HIGH= 0.90
 SIMILARITY_HIGH_FG= "#1B912F"
-SIMILARITY_MED= 0.90
+SIMILARITY_MED= 0.80
 SIMILARITY_MED_FG= "#BCB808"
-SIMILARITY_LOW= 0.85
+SIMILARITY_LOW= 0.601
 SIMILARITY_LOW_FG= "#DC700E"
 SIMILARITY_NONE= "#7B7B7B"
 
@@ -118,12 +118,16 @@ def display_member_labels(parent, title, members, color, row_bg):
             bg=row_bg
         ).grid(row=_row + 1, column=0, sticky="w")
 
+def clean_results():
+    for content in table_frame.winfo_children():
+        content.destroy()
+    results_count.config(text="")
+    
 
 def display_results(results):
 
     # Clear table before display results
-    for content in table_frame.winfo_children():
-        content.destroy()
+    clean_results()
 
     # Update text in result count label
     if len(results) == 0:
@@ -180,9 +184,26 @@ def display_results(results):
             sticky="nsew"
         )
 
-        section = result.get("section") or {}
+        document_title = result.get("title") or {}
+        document_type =  result.get("data_type") or {}
+        document_data =  result.get("data") or {}
+        document_content = ""
 
-        document_title = section.get("showAs") or f"Document {index + 1}"
+        if document_type == "bills":
+
+            primary_sponsor = document_data.get("primary_sponsor") or {}
+            member = primary_sponsor.get("member") or {}
+            full_name = member.get("full_name", "")
+
+            document_content = f"""
+            Bill Number : {document_data.get("bill_number")} - {document_data.get("type")} - {document_data.get("year")} 
+            {"Primary sponsor: {full_name}" if full_name else ""}
+            """
+
+        elif document_type == "questions":
+            document_content = result.get("text") #TODO
+        elif document_type == "debates":
+            document_content = result.get("text")#TODO
 
         tk.Label(
             content,
@@ -190,13 +211,12 @@ def display_results(results):
             font=(FONT, 11, "bold"),
             bg=row_bg,
             anchor="w",
-            justify="left"
+            justify="left",
+            wraplength=800
         ).pack(fill="x", padx=10, pady=(10, 3))
 
-        document = result["document"]
-
-        document_text = document[:DOCUMENT_MAX_LENGTH] + (
-            "..." if len(document) > DOCUMENT_MAX_LENGTH else ""
+        document_text = document_content[:DOCUMENT_MAX_LENGTH] + (
+            "..." if len(document_content) > DOCUMENT_MAX_LENGTH else ""
         )
 
         tk.Label(
@@ -208,133 +228,19 @@ def display_results(results):
             justify="left",
             anchor="w"
         ).pack(fill="x", padx=10, pady=(0, 10))
-
-        #============================================
-        #===== Debate section information ===========
-        #============================================
-
-        if section:
-
-            section_type = section.get("debateType", "")
-
-            tk.Label(
-                content,
-                text=f"Type: {section_type}",
-                font=(FONT, 10),
-                bg=row_bg,
-                fg=TABLE_FG,
-                anchor="w"
-            ).pack(fill="x", padx=10, pady=(5, 5))
-
-            #========================================
-            #===== Voting information ===============
-            #========================================
-
-            for voting in section.get("votes") or []:
-
-                # Voting subject
-                tk.Label(
-                    content,
-                    text=voting.get("subject", ""),
-                    font=(FONT, 10),
-                    bg=row_bg,
-                    fg=TABLE_FG,
-                    justify="left",
-                    anchor="w"
-                ).pack(fill="x", padx=10, pady=(10, 5))
-
-                # Votes count
-                votes_no = voting.get("vote_count_no", 0)
-                votes_yes = voting.get("vote_count_yes", 0)
-                votes_abstain = voting.get("vote_count_abstain", 0)
-
-                votes_frame = tk.Frame(content, bg=row_bg)
-                votes_frame.pack(fill="x", padx=10, pady=(0, 5))
-
-                # # Votes No
-                # tk.Label(
-                #     votes_frame,
-                #     text=f"Votes No: {votes_no}",
-                #     font=(FONT, 10, ),
-                #     fg=MEMBERS_NO_BG,
-                #     bg=row_bg
-                # ).pack(side="left", padx=(0, 15))
-
-                # # Votes Yes
-                # tk.Label(
-                #     votes_frame,
-                #     text=f"Votes Yes: {votes_yes}",
-                #     font=(FONT, 10),
-                #     fg=MEMBERS_YES_BG,
-                #     bg=row_bg
-                # ).pack(side="left", padx=(0, 15))
-
-                # # Votes Abstain
-                # tk.Label(
-                #     votes_frame,
-                #     text=f"Votes Abstain: {votes_abstain}",
-                #     font=(FONT, 10),
-                #     fg=MEMBERS_ABS_BG,
-                #     bg=row_bg
-                # ).pack(side="left")
-
-                #====================================
-                #===== Group members by vote ========
-                #====================================
-
-                members = {
-                        "Yes": [],
-                        "No": [],
-                        "Abstain": []
-                    }
-
-                for vote in voting.get("votes") or []:
-                    member = vote.get("member") or {}
-                    member_name = member.get("full_name") or vote.get("member_code")
-                    vote_type = vote.get("vote")
-
-                    if vote_type in members:
-                        members[vote_type].append(member_name)
-
-                #====================================
-                #===== Display members ==============
-                #====================================
-
-                display_member_labels(
-                    content,
-                    f"Members voted Yes: {votes_yes}",
-                    members["Yes"],
-                    MEMBERS_YES_BG,
-                    row_bg
-                )
-
-                display_member_labels(
-                    content,
-                    f"Members voted No: {votes_no}",
-                    members["No"],
-                    MEMBERS_NO_BG,
-                    row_bg
-                )
-
-                display_member_labels(
-                    content,
-                    f"Members voted Abstain: {votes_abstain}",
-                    members["Abstain"],
-                    MEMBERS_ABS_BG,
-                    row_bg
-                )
-
-                
+                                             
 
         #============================================
         #===== Third column | % Similarity ==========
         #============================================
 
-        similarity_fg = get_similarity_color(result["similarity"])
+        score = result["score"]
+
+        similarity_fg = get_similarity_color(score)
 
         tk.Label(
             table_frame,
-            text=f"{result['similarity']:.0%}",
+            text=f"{score:.0%}",
             font=(FONT, 12),
             fg=similarity_fg,
             bg=row_bg
@@ -354,10 +260,12 @@ def get_similarity_color(similarity):
 
 def search_click():
     hide_error()
+    clean_results()
 
     try:
         query = query_input.get().strip()
-        results = enrich_results(query) # search(query)
+        results = search_service.enrich_results(query) # search(query)
+        # print(results)
         display_results(results)
 
     except QueryValidationError as err: #/*TODO: Control validation message and syst errors -> log*/
@@ -403,13 +311,13 @@ header_frame.pack(fill="x", padx=0, pady=0)
 title_frame = tk.Frame(header_frame, bg=TITLE_BG)
 title_frame.pack(fill="x", padx=0, pady=0)
 
-# logo = Image.open(LOGO_URL)
-# logo = logo.resize((200, 80))
-# photo = ImageTk.PhotoImage(logo)
+logo = Image.open(LOGO_URL)
+logo = logo.resize((200, 80))
+photo = ImageTk.PhotoImage(logo)
 
-# label_logo = tk.Label(title_frame, image=photo, bg=TITLE_BG)
-# label_logo.image = photo
-# label_logo.pack(side="left", padx=(20, 30), pady=5)
+label_logo = tk.Label(title_frame, image=photo, bg=TITLE_BG)
+label_logo.image = photo
+label_logo.pack(side="left", padx=(20, 30), pady=5)
 
 tk.Label(
     title_frame,

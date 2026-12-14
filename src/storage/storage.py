@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import numpy as np
 from pymongo import MongoClient
 from src.ingestion import fetch_api_debates
 
@@ -12,7 +13,7 @@ raw_questions = db["raw_questions"]
 raw_members = db["raw_members"]
 raw_votes = db["raw_votes"]
 
-cleaned_questions = db["clean_questions"]
+cleaned_questions = db["questions"]
 bills = db["bills"]
 members = db["members"]
 votes = db["votes"]
@@ -34,8 +35,6 @@ def storage_raw_debates():
     sections = fetch_api_debates.split_into_sections(records)
     print(f"Split {len(records)} debate days into {len(sections)} debate sections")
     fetch_api_debates.save_sections_to_mongo(sections)
-
-
 
 
 ## - BILLS STORAGE -##
@@ -242,15 +241,15 @@ def insert_cleaned_questions_mdb(df):
         debateSectionUri = df.at[i,"debateSectionUri"]
         questionNumber = df.at[i,"questionNumber"]
         dail_number = df.at[i,"dail_number"]
-        debateId = df.at[i,"debateId"]
+        debateId = df.at[i,"debate_id"]
         topic = df.at[i,"topic"]
-        departmentMinister = df.at[i,"departmentMinister"]
+        departmentMinister = df.at[i,"department_minister"]
         deputy = df.at[i,"deputy"]
-        deputyCode = df.at[i,"deputyCode"]
+        deputyCode = df.at[i,"deputy_code"]
         house = df.at[i,"house"]
-        questionText = df.at[i,"questionText"]
-        answerText = df.at[i,"answerText"]
-        answerBy = df.at[i,"answerBy"]
+        questionText = df.at[i,"question_text"]
+        answerText = df.at[i,"answer_text"]
+        answerBy = df.at[i,"answer_by"]
 
         question = {
             "_id": _id,

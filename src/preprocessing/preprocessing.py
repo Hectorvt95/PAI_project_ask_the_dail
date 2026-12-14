@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 import json
 from src.preprocessing import clean_debates, transform_debates
 from src.storage import store_debates_mongo
+from src.utils.helpers import remove_html
+
 
 #mongo database connection
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
@@ -25,8 +27,6 @@ def process_debates():
 
 def store_processed_debates():
     store_debates_mongo.main()
-
-
 
 
 ## - BILLS PRE PROCESSING -##
@@ -76,7 +76,7 @@ def save_cleaned_bills_json():
             "bill_number": bill_number,
             "year": year,
             "type": type,
-            "title": title,
+            "title": remove_html(title),
             "primary_sponsor": primary_sponsor,
             "sponsors": sponsors,
             "debates": debates
@@ -96,7 +96,7 @@ def store_processed_bills():
 def retrieve_preprocessed_questions():
 
     raw_records_questions = list(raw_questions.find({}, {})) #to get all the records inside a list from the first record, no filters and no exclusions
-    len(raw_records_questions) #this is a list of dictionaries with all the raw questions
+    #len(raw_records_questions) #this is a list of dictionaries with all the raw questions
 
     df = pd.json_normalize(raw_records_questions, sep="_") #this will flatten the whole nested elements
     df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
@@ -198,7 +198,12 @@ def clean_answers(df):
 
     # this will replace every single empty space " " with a Null (None) value
     df = df.replace(r"^\s*$", None, regex=True)
+    len_before = len(df)
+
+    df = df.dropna().copy()
     print("QUESTIONS CLEANING -> Empty strings replaced with NULL (None)")
+    print("QUESTIONS CLEANING -> NULL cols dropped")
+    print(f"Length before: {len_before}, Length after: {len(df)}")
 
     print("QUESTIONS CLEANING -> Process finished")
     return df
@@ -255,7 +260,6 @@ def process_questions():
 def store_processed_questions(df):
     save_cleaned_questions_json(df)
     insert_cleaned_questions_mdb(df)
-
 
 ## - MEMBERS PRE PROCESSING -##
 def save_cleaned_members_json():

@@ -1,102 +1,102 @@
+from pymongo import MongoClient, errors
+from sentence_transformers import SentenceTransformer
 from pathlib import Path
 from ..utils.validations import validate_query
-from sentence_transformers import SentenceTransformer
-import chromadb
-
-
+from src.storage import searchMongo
+import re
 import sys
-from pathlib import Path
 
 sys.path.append(str(Path.cwd().parent))
-
-from src.storage.searchMongo import get_votes_by_id, get_votes_by_section_id, get_debate_section, get_debates_by_id,  get_debates
-
-
-
-
-
-
 PATH_DIR= Path(__file__).resolve().parent.parent
+TOP_K = 10
 
-# # Load pretrained model and collection
-# model = SentenceTransformer(
-#     "sentence-transformers/all-MiniLM-L6-v2"
-# )
-# client = chromadb.PersistentClient(
-#     path=str(f"{PATH_DIR}/chroma_db")
-# )
-# collection = client.get_collection(
-#     name="oireachtas_debate"
-# )
+client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
+db = client["ask_the_dail"]
+COLLECTION_NAME = "ask_the_dail"
+COLLECTION = db[COLLECTION_NAME]
+INDEX_NAME = "ask_the_dail_vector_index"
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
-# print(f"Collection: {collection.name}")
-# print(f"Stored documents: {collection.count()}")
-# print(f"Database path: {PATH_DIR / 'chroma_db'}")
-# document = collection.get(
-#     limit=1,
-#     include=["documents", "metadatas", "embeddings"]
-# )
+# Load pretrained model and collection
+model = SentenceTransformer(
+    "sentence-transformers/all-MiniLM-L6-v2"
+)
 
-# print("Embedding dimensions:", len(document["embeddings"][0]))
-# print("Doc:", document)
+def keyword_search(collection, query):
+    results = collection.find(
+        {"$text": {"$search": query}},
+        {"_id": 0, "title": 1, "text": 1, "score": {"$meta": "textScore"}}
+    ).sort([("score", {"$meta": "textScore"})]).limit(TOP_K)
+    return list(results)
 
 
-def search(query):
-    return []
+def semantic_search(query):
 
-#     validate_query(query)
+    validate_query(query)
 
-#     query_embedding = model.encode(
-#         query,
-#         normalize_embeddings=True
-#     )
+    query_embedding = model.encode(
+                        query,
+                        normalize_embeddings=True
+                        ).tolist()
 
-#     results = collection.query(
-#         query_embeddings=[query_embedding.tolist()],
-#         n_results=10,
-#         include=["documents", "distances"]
-#     )
+    results = COLLECTION.aggregate([
+            {
+                "$vectorSearch": {
+                    "index": INDEX_NAME,
+                    "path": "embedding",
+                    "queryVector": query_embedding,
+                    "numCandidates": 100,
+                    "limit": TOP_K
+                }
+            },
+            {
+                "$project": {
+                    "_id": 1,
+                    "title": 1,
+                    "text": 1,                   
+                    "score": {"$meta": "vectorSearchScore"}
+                }
+            }
+        ])
+    
+    return list(results)
 
-#     search_results = []
 
-#     for i in range(len(results["ids"][0])):
+def get_collection_name_by_uri(_id):
+    collection_patterns = {
+        "bills": r"/oireachtas/bill/\d{4}/\d+$",
+        "questions": r"/oireachtas/question/\d{4}-\d{2}-\d{2}/pq_\d+$",
+        "debates": r"/debateRecord/dail/\d{4}-\d{2}-\d{2}/debate/main$"
+    }
 
-#         document = results["documents"][0][i]
-#         distance = results["distances"][0][i]
-#         similarity = 1 - distance
+    for collection, pattern in collection_patterns.items():
+        if re.search(pattern, _id):
+            return collection
 
-#         search_results.append({
-#             "document": document,
-#             "distance": round(distance, 4),
-#             "similarity": round(similarity, 4)
-#         })
-#     # print(search_results)
-#     return search_results
+    return None
+
 
 def enrich_results(query):
-    # results = search(query)
-    results = [{
-                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-02-19/debate/main",
-                "section_id": "dbsect_14",
-                "document": "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text text",
-                "similarity": 0.89,
-                },
-                {
-                "debate_id": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2024-12-18/debate/main",
-                "document": "text text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text texttext text text text text text text text text text text text text text text text",
-                "section_id": "dbsect_14",
-                "similarity": 0.40,
-                },
-            ]
-
+    results = semantic_search(query)
 
     if results:
-        includeMembers = True
-        includeQuestions = True
-        includeVotes = True
 
         for res in results:
-            res["section"] = get_debate_section(res["debate_id"], res["section_id"], includeQuestions, includeMembers, includeVotes)
+            _id = res.get("_id")
+            collection = get_collection_name_by_uri(_id)
+            data = {}
+
+            if collection == "bills":
+                data = searchMongo.get_bill_by_id(_id)
+            elif collection == "questions":
+                data = searchMongo.get_question_by_id(_id)
+            elif collection == "debates":
+                data = searchMongo.get_debate_by_id(_id)
+
+            res["data_type"] = collection
+            res["data"] = data
+
+        # print(f"results: {results}")
 
     return results
 
