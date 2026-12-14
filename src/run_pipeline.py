@@ -57,6 +57,7 @@ def main ():
     # - Question
     processing.storage_questions_unified_collection()
     # - Debates
+    processing.storage_debates_unified_collection()
     # - Bills
     processing.storage_bills_unified_collection()
 
