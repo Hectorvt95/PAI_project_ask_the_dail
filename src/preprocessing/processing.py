@@ -11,6 +11,40 @@ merged = db["ask_the_dail"]
 
 
 ## - DEBATES STORAGE - ##
+def storage_debates_unified_collection():
+    print("--------saving debate chunks to unified collection in Mongo--------")
+
+    clean_debates = db["clean_debates"]
+    chunks = clean_debates.find({})
+    print(f"{clean_debates.count_documents({})} chunks have been collected from MongoDB")
+
+    inserted_count = 0
+    updated_count = 0
+    unchanged_count = 0
+
+    for chunk in chunks:
+        merged_record = {
+            "title": chunk.get("title"),
+            "type": "Debate",
+            "text": chunk.get("text"),
+            "embedding": chunk.get("embedding")
+        }
+
+        result = merged.update_one(
+            {"_id": chunk["_id"]},
+            {"$set": merged_record},
+            upsert=True
+        )
+
+        if result.upserted_id:
+            inserted_count = inserted_count + 1
+        elif result.modified_count > 0:
+            updated_count = updated_count + 1
+        else:
+            unchanged_count = unchanged_count + 1
+
+    print(f"Summary: {inserted_count} debate chunks inserted, "
+          f"{updated_count} updated and {unchanged_count} without changes")
 
 ## - BILLS STORAGE - ##
 def storage_bills_unified_collection():
