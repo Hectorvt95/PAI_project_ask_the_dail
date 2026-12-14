@@ -8,8 +8,8 @@ from pymongo import MongoClient, errors
 MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
 DATABASE_NAME = "ask_the_dail"
 
-#CHUNKS_FILE = "data/processed/debates_chunks.json"
-CHUNKS_FILE = Path(__file__).resolve().parents[2]/ "data" / "processed" / "debates_chunks.json"
+ROOT_FOLDER = Path(__file__).resolve().parents[2]
+CHUNKS_FILE = ROOT_FOLDER / "data" / "processed" / "debates_chunks.json"
 
 
 def load_chunks():

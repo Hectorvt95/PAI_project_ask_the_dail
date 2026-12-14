@@ -56,7 +56,8 @@ def create_vector_index(db):
             }
         }]
     })
-    print(f"Created the vector index {INDEX_NAME}. It can take a minute before searches find results.")
+    print(f"Created the vector index {INDEX_NAME}.")
+    print("It can take a minute before searches find results.")
 
 
 def semantic_search(collection, model, question):

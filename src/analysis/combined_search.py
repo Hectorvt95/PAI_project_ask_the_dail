@@ -25,7 +25,7 @@ SOURCES = [
         "member": "deputy",
         "text": ["questionText", "answerText"]
     }
-    # Third dataset (bills or votes): add one entry here when its collection and vector index are ready, e.g.
+    # Third dataset: add its entry here when it is ready, for example:
     # {
     #     "name": "bill",
     #     "collection": "clean_bills",
@@ -112,7 +112,9 @@ def get_score(result):
 
 
 def combined_search(db, model, question, method):
-    query_vector = model.encode(question, normalize_embeddings=True).tolist()
+    query_vector = None
+    if method == "semantic":
+        query_vector = model.encode(question, normalize_embeddings=True).tolist()
 
     all_results = []
     for source in SOURCES:
@@ -135,7 +137,8 @@ def print_results(heading, results):
         return
 
     for result in results:
-        print(f"  {result['score']} | {result['source']} | {result['date']} | {result['title']} | {result['member']}")
+        print(f"  {result['score']} | {result['source']} | {result['date']} | {result['title']}")
+        print(f"     by {result['member']}")
         print(f"     {result['text'][:150]}...")
 
 
@@ -151,8 +154,11 @@ def main():
             print("Please type a question.")
             return
 
-        print_results("Semantic search (by meaning)", combined_search(db, model, question, "semantic"))
-        print_results("Keyword search (by exact words)", combined_search(db, model, question, "keyword"))
+        semantic_results = combined_search(db, model, question, "semantic")
+        keyword_results = combined_search(db, model, question, "keyword")
+
+        print_results("Semantic search (by meaning)", semantic_results)
+        print_results("Keyword search (by exact words)", keyword_results)
     except errors.ServerSelectionTimeoutError:
         print(f"Error: cannot reach MongoDB at {MONGO_URI}. Is the Docker container running?")
     finally:

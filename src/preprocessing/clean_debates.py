@@ -12,8 +12,9 @@ START_DATE = "2024-12-18"
 
 MIN_WORDS = 8
 
-SPEECHES_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_speeches.json"
-QUALITY_FILE = Path(__file__).resolve().parents[2] / "results" / "outputs" / "debates_data_quality.csv"
+ROOT_FOLDER = Path(__file__).resolve().parents[2]
+SPEECHES_FILE = ROOT_FOLDER / "data" / "processed" / "debates_speeches.json"
+QUALITY_FILE = ROOT_FOLDER / "results" / "outputs" / "debates_data_quality.csv"
 
 CHAIR_LABELS = [
     "An Ceann Comhairle",

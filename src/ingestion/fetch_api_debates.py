@@ -4,7 +4,7 @@ from pathlib import Path
 import time #This is to pause between requests for dates, requests for the API, and MongoClient for the database.
 from datetime import datetime, timezone
 
-import requests 
+import requests
 from pymongo import MongoClient, errors
 
 API_URL = "https://api.oireachtas.ie/v1/debates"
@@ -71,20 +71,20 @@ def save_raw_file(records):
 
 def split_into_sections(records):
     sections = []
-    fetched_at = datetime.now(timezone.utc).isoformat() 
+    fetched_at = datetime.now(timezone.utc).isoformat()
 
     for record in records:
         xml = record.get("formats", {}).get("xml")
         xml_uri = None
         if xml is not None:
-            xml_uri = xml.get("uri")  
+            xml_uri = xml.get("uri")
 
         for item in record.get("debateSections", []):
             section = item.get("debateSection")
             if section is None or section.get("uri") is None:
-                continue 
+                continue
 
-            sections.append({ 
+            sections.append({
                 "_id": section.get("uri"),
                 "date": record.get("date"),
                 "house": record.get("house", {}).get("showAs"),

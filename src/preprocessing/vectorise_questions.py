@@ -7,7 +7,6 @@ def vectorise():
     #model to use from hugging face
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-    #this to get the cleaned questions from the db
     client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true", serverSelectionTimeoutMS=5000)
     db = client["ask_the_dail"]
     questions = db["questions"]
@@ -15,7 +14,7 @@ def vectorise():
     #this will include questions and answers fieds from the mongo db
     questions_records = list(questions.find({}, {"questionText":1,"answerText":1}))
 
-    #we have to extract the text for each question retrieved
+    
     text = []
 
     #This will ensure that if a question has a None, it doesnt brake/cause noise, but
