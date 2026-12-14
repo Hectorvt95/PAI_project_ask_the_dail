@@ -5,10 +5,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CHUNK_WORDS = 200
+MIN_WORDS = 50
 
-SPEECHES_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_speeches.json"
-CHUNKS_FILE = Path(__file__).resolve().parents[2] / "data" / "processed" / "debates_chunks.json"
-QUALITY_FILE = Path(__file__).resolve().parents[2] / "results" / "outputs" / "debates_data_quality.csv"
+ROOT_FOLDER = Path(__file__).resolve().parents[2]
+SPEECHES_FILE = ROOT_FOLDER / "data" / "processed" / "debates_speeches.json"
+CHUNKS_FILE = ROOT_FOLDER / "data" / "processed" / "debates_chunks.json"
+QUALITY_FILE = ROOT_FOLDER / "results" / "outputs" / "debates_data_quality.csv"
 
 
 def load_speeches():
@@ -58,12 +60,19 @@ def chunk_section(section_speeches, cleaned_at):
                 speakers.append(speech["speaker"])
 
             if len(words) == CHUNK_WORDS:
-                chunks.append(build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at))
+                chunk_no = len(chunks) + 1
+                chunks.append(build_chunk(first_speech, words, speakers, chunk_no, cleaned_at))
                 words = []
                 speakers = []
 
     if len(words) > 0:
-        chunks.append(build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at))
+        if len(words) < MIN_WORDS and len(chunks) > 0:
+            last_chunk = chunks[-1]
+            last_chunk["text"] = last_chunk["text"] + " " + " ".join(words)
+            last_chunk["word_count"] = last_chunk["word_count"] + len(words)
+        else:
+            new_chunk = build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at)
+            chunks.append(new_chunk)
     return chunks
 
 
@@ -88,7 +97,8 @@ def add_to_quality_report(speech_count, chunk_count):
     os.makedirs(QUALITY_FILE.parent, exist_ok=True)
     with open(QUALITY_FILE, "a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"])
+        row = ["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"]
+        writer.writerow(row)
 
 
 def main():
