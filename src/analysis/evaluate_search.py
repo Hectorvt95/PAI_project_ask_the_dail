@@ -1,24 +1,22 @@
 from pymongo import MongoClient, errors
 from sentence_transformers import SentenceTransformer
 
+#mongo database connection
 MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
-DATABASE_NAME = "ask_the_dail"
-MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+db = client["ask_the_dail"]
+merged_collection = db["ask_the_dail"]
+
+# Load pretrained model and collection
+model_name = "sentence-transformers/all-MiniLM-L6-v2"
+index_name = "ask_the_dail_vector_index"
+model = SentenceTransformer(model_name)
+
+# Testing parameters
 TOP_K = 5
 
-
-
-SOURCES = [
-    {
-        "name": "ask_the_dail",
-        "collection": "ask_the_dail",
-        "vector_index": "ask_the_dail_vector_index",
-        "title": "title",
-        "text": ["text"]
-    }
-]
-
-TESTS = {
+#TODO update/add cases by document type
+TESTS_CASES = {
     "Test 1 | Exact words": {
         "query": "Act to prohibit the ownership of veterinary practices by persons",
         "expected_id": "https://data.oireachtas.ie/ie/oireachtas/bill/2021/21"
@@ -33,80 +31,47 @@ TESTS = {
     }
 }
 
-
-def as_date(value):
-    text = str(value)
-
-    if len(text) == 8 and text.isdigit():
-        return f"{text[:4]}-{text[4:6]}-{text[6:]}"
-
-    return text
-
-
-def to_common_format(record, source, score):
-    parts = []
-
-    for field in source["text"]:
-        value = record.get(field)
-
-        if isinstance(value, str):
-            parts.append(value)
-
-    return {
-        "_id": str(record["_id"]),
-        "source": source["name"],
-        "title": record.get(source["title"]),
-        "text": " ".join(parts),
-        "score": round(score, 3)
-    }
-
-
-def fields_to_return(source):
-    fields = {
-        "_id": 1,
-        source["title"]: 1
-    }
-
-    for field in source["text"]:
-        fields[field] = 1
-
-    return fields
-
-
-def semantic_search_source(db, source, query_vector):
-    fields = fields_to_return(source)
-    fields["score"] = {"$meta": "vectorSearchScore"}
-
-    results = db[source["collection"]].aggregate([
+def semantic_search(query_vector):
+    results = merged_collection.aggregate([
         {
             "$vectorSearch": {
-                "index": source["vector_index"],
+                "index": index_name,
                 "path": "embedding",
                 "queryVector": query_vector,
                 "numCandidates": 100,
                 "limit": TOP_K
             }
         },
-        {"$project": fields}
+        {"$project": {
+                "_id": 1,
+                "title": 1,
+                "text": 1,
+                "score": {"$meta": "vectorSearchScore"}
+            }}
     ])
 
     found = []
 
     for record in results:
-        found.append(
-            to_common_format(record, source, record["score"])
-        )
+        found.append({
+           "_id": record["_id"],
+            "title": record.get("title",""),
+            "text": record.get("text",""),
+            "score": round(record.get("score",0), 3)
+        })
 
     return found
 
 
-def keyword_search_source(db, source, question):
-    fields = fields_to_return(source)
-    fields["score"] = {"$meta": "textScore"}
-
-    results = db[source["collection"]].find(
-        {"$text": {"$search": question}},
-        fields
+def keyword_search(query):
+    results = merged_collection.find(
+        {"$text": {"$search": query}},
+        {
+            "_id": 1,
+            "title": 1,
+            "text": 1,
+            "score": {"$meta": "textScore"}
+        }
     ).sort([
         ("score", {"$meta": "textScore"})
     ]).limit(TOP_K)
@@ -114,9 +79,12 @@ def keyword_search_source(db, source, question):
     found = []
 
     for record in results:
-        found.append(
-            to_common_format(record, source, record["score"])
-        )
+        found.append({
+            "_id": record["_id"],
+            "title": record.get("title",""),
+            "text": record.get("text",""),
+            "score": round(record.get("score",0), 3)
+        })
 
     return found
 
@@ -125,29 +93,26 @@ def get_score(result):
     return result["score"]
 
 
-def combined_search(db, model, question, method):
-
-    if method == "semantic":
-        query_vector = model.encode(
-            question,
-            normalize_embeddings=True
-        ).tolist()
-
+def combined_search(query, method):
     all_results = []
 
-    for source in SOURCES:
-        try:
-            if method == "semantic":
-                all_results.extend(
-                    semantic_search_source(db, source, query_vector)
-                )
-            else:
-                all_results.extend(
-                    keyword_search_source(db, source, question)
-                )
+    try:
+        if method == "semantic":
+            query_vector = model.encode(
+                        query,
+                        normalize_embeddings=True
+                    ).tolist()
+            
+            all_results.extend(
+                semantic_search(query_vector)
+            )
+        else:
+            all_results.extend(
+                keyword_search(query)
+            )
 
-        except errors.OperationFailure as error:
-            print(f"  Skipped {source['name']}: {error}")
+    except errors.OperationFailure as error:
+        print(f"An unexpected error occurred in {method}: {error}")
 
     all_results.sort(key=get_score, reverse=True)
 
@@ -159,90 +124,85 @@ def print_results(heading, results, expected_id):
     print("-" * 80)
 
     found = False
+    found_index = -1
 
     if len(results) == 0:
         print("  No results found")
 
     for i, result in enumerate(results, start=1):
 
-        print(
-            f"  {i}. {result['score']} | "
-            f"{result['source']} | "
-            f"{result['title']} | "
-        )
-
+        print(f"  {i}. Score: {result['score']} | Title: {result['title'][:100]}... ")
         print(f"     ID: {result['_id']}")
-        print(f"     {result['text'][:150]}...")
+        print(f"     Content: {result['text'][:100]}...")
 
         if result["_id"] == str(expected_id):
-            found = True
-            print(f"     >>> Expected document found at position {i}")
+            found= True
+            found_index= i
+        
+        print(f"\n")
 
-    print(f"\nExpected ID: {expected_id}")
+    print(f"Expected ID: {expected_id}")
     print(f"Test result: {'SUCCESS' if found else 'FAIL'}")
+
+    if found_index >= 0:
+        print(f"Expected document found at position: {found_index}")
 
     return found
 
+def create_keyword_index():
+    try:
+        if "keyword_search_index" not in merged_collection.index_information():
+            merged_collection.create_index([
+                ("title", "text"),
+                ("text", "text")
+            ], name="keyword_search_index")
+
+            print("Keyword search index created successfully.")
+        else:
+            print("Keyword search index already exists.")
+
+    except errors.OperationFailure as error:
+        print(f"An unexpected error occurred while trying to create the keyword search index: {error}")
+
 
 def main():
-    client = MongoClient(
-        MONGO_URI,
-        serverSelectionTimeoutMS=5000
-    )
-
+    
     try:
         client.admin.command("ping")
 
-        db = client[DATABASE_NAME]
-        # db[DATABASE_NAME].create_index([
-        #     ("title", "text"),
-        #     ("text", "text")
-        # ])
-
-        model = SentenceTransformer(MODEL_NAME)
+        create_keyword_index()
 
         semantic_success = 0
         keyword_success = 0
 
-        for test_name, test in TESTS.items():
+        for test_name, test in TESTS_CASES.items():
 
-            question = test["query"]
+            query = test["query"]
             expected_id = test["expected_id"]
 
             print("\n" + "=" * 80)
             print(f"TEST: {test_name}")
-            print(f"Query: {question}")
+            print(f"Query: {query}")
             print(f"Expected ID: {expected_id}")
             print("=" * 80)
 
             # Semantic search
-            semantic_results = combined_search(
-                db, model, question, "semantic"
-            )
+            semantic_results = combined_search(query, "semantic")
 
-            if print_results(
-                "Semantic search",
-                semantic_results,
-                expected_id
-            ):
+            if print_results("[Semantic search]", semantic_results, expected_id):
                 semantic_success += 1
 
             # Keyword search
-            keyword_results = combined_search(
-                db, model, question, "keyword"
-            )
+            keyword_results = combined_search(query, "keyword")
 
-            if print_results(
-                "Keyword search",
-                keyword_results,
-                expected_id
-            ):
+            if print_results("[Keyword search]", keyword_results, expected_id):
                 keyword_success += 1
 
         # Evaluation summary
-        total_tests = len(TESTS)
+        total_tests = len(TESTS_CASES)
 
-        print("\n" + "=" * 80)
+        print("\n")
+        print("=" * 80)
         print("TEST SUMMARY")
         print("=" * 80)
 
