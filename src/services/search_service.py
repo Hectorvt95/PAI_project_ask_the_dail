@@ -66,7 +66,7 @@ def get_collection_name_by_uri(_id):
     collection_patterns = {
         "bills": r"/oireachtas/bill/\d{4}/\d+$",
         "questions": r"/oireachtas/question/\d{4}-\d{2}-\d{2}/pq_\d+$",
-        "debates": r"/debateRecord/dail/\d{4}-\d{2}-\d{2}/debate/main$"
+        "debates": r"/debateRecord/(dail|seanad)/\d{4}-\d{2}-\d{2}/debate/"
     }
 
     for collection, pattern in collection_patterns.items():
