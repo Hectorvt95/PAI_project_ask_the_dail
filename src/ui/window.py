@@ -201,7 +201,18 @@ def display_results(results):
             """
 
         elif document_type == "questions":
-            document_content = result.get("text") #TODO
+            question_by = document_data.get("deputy") or {}
+            question_to = document_data.get("answer_by") or {}
+            question_text = document_data.get("question_text") or {}
+            question_answer = document_data.get("answer_text") or {}
+            topic = document_data.get("topic") or {}
+
+            document_content = f"""
+            Question number : {document_data.get("question_number")} related to the debate with id {document_data.get("debate_id")} \n
+            Question made by {question_by} to {question_to} related to {topic}\n
+            Question: {question_text} \n
+            Answer: {question_answer}
+            """
         elif document_type == "debates":
             document_content = result.get("text")#TODO
 
