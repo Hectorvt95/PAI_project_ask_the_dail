@@ -6,7 +6,7 @@ import json
 import time
 
 from src.utils import config
-from src.utils.helpers import get_with_retry
+from src.utils.helpers import get_with_retry, ApiError
 import os
 from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
@@ -274,7 +274,14 @@ def execute_ingestion_bills():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_bills(start_date, end_date, session=session)
+                try:
+                    fetch_bills(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(bills_all_records)} bills collected")
 
@@ -406,7 +413,14 @@ def execute_ingestion_members():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_members(start_date, end_date, session=session)
+                try:
+                    fetch_members(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(all_members)} members collected")
 
@@ -478,7 +492,14 @@ def execute_ingestion_votes():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_votes(start_date, end_date, session=session)
+                try:
+                    fetch_votes(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(all_votes)} votes collected")
 
