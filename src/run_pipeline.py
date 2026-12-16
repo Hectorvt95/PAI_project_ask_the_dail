@@ -10,7 +10,7 @@ def main ():
     #** ACQUIRE DATASETS **# -  Fetch from API and save the response as a JSON
     # print("ACQUIRING DATASETS STARTED ****************** --------------------")
     # ## - Questions
-    # #ingestion.execute_ingestion_questions()
+    #ingestion.execute_ingestion_questions()
     # # - Bills
     # ingestion.execute_ingestion_bills()
     # # - Debates
@@ -24,7 +24,7 @@ def main ():
     # #** STORE RAW RECORDS IN MONGO DB *##
     # print("STORING RAW RECORDS IN MONGO STARTED ****************** --------------------")
     # # - Questions
-    # storage.storage_raw_questions()
+    storage.storage_raw_questions()
     # # - Bills
     # storage.storage_raw_bills()
     # # - Debates (the XML step fills missing speech text, so it runs after the raw sections are in MongoDB)
@@ -40,7 +40,7 @@ def main ():
     # #** RETRIEVE AND PROCESS RECORDS **#
     # print("RETRIEVE AND PROCESS RECORDS STARTED ****************** --------------------")
     # # - Questions
-    # cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
+    #cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
     # # - Debates
     # preprocessing.process_debates()
     # print("RETRIEVE AND PROCESS RECORDS ENDED ****************** --------------------\n\n")
@@ -49,7 +49,7 @@ def main ():
     # #** STORE PROCESSED RECORDS *##
     # print("STORE PROCESSED RECORDS STARTED ****************** --------------------")
     # # - Questions
-    # preprocessing.store_processed_questions(cleaned_questions_df)
+    #preprocessing.store_processed_questions(cleaned_questions_df)
     # # - Debates
     # preprocessing.store_processed_debates()
     # # - Bills
@@ -67,7 +67,7 @@ def main ():
     # # - Debates
     # processing.storage_debates_unified_collection()
     # # - Bills
-     processing.storage_bills_unified_collection()
+    # processing.storage_bills_unified_collection()
     # print("RETRIEVE AND PROCESS RECORDS ENDED ****************** --------------------\n\n")
 
     #run the AI model - Embeddings and index

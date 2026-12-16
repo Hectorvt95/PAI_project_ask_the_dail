@@ -434,40 +434,46 @@ def retrieve_preprocessed_questions():
     #len(raw_records_questions) #this is a list of dictionaries with all the raw questions
 
     df = pd.json_normalize(raw_records_questions, sep="_") #this will flatten the whole nested elements
+    print(f"Raw records questions: {len(raw_records_questions)}")
+    duplicated = df["question_uri"].duplicated().sum()
+    if duplicated > 0:
+        print(f"A count of {duplicated} duplicates were extracted from the raw questions")
+        df = df.drop_duplicates(subset="question_uri")
+
     df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
-    df["showAs"] = df["showAs"].str.strip() #to remove the extra spaces before and after the
+    df["question_showAs"] = df["question_showAs"].str.strip() #to remove the extra spaces before and after the
 
     #selection of the columns we want to drop as we dont need them to be in the database
-    cols_drop = ["questionType", "to_roleType", "to_uri","to_roleCode", "house_showAs", "house_committeeCode", "house_chamberType",  "house_uri","by_uri"]
+    cols_drop = [
+        "question_questionType","question_to_roleType","question_to_uri","question_to_roleCode",
+        "question_house_showAs","question_house_committeeCode","question_house_chamberType",
+        "question_house_uri","question_by_uri"]
     df_selected = df.drop(columns=cols_drop).copy()
 
     #re ordering of all the cols to have a better structure
-    cols_order = ["_id","date", "uri", "debateSection_uri","questionNumber",
-                  "house_houseNo","debateSection_debateSectionId","debateSection_showAs",
-                  "to_showAs","by_showAs","by_memberCode","house_houseCode","showAs",
-                  "debateSection_formats_xml_uri"]
-    df_selected = df_selected[cols_order]
+    cols_order = [
+        "_id","question_date","question_uri", "question_debateSection_uri","question_questionNumber","question_house_houseNo",
+        "question_debateSection_debateSectionId","question_debateSection_showAs","question_to_showAs",
+        "question_by_showAs", "question_by_memberCode","question_house_houseCode","question_showAs",
+        "question_debateSection_formats_xml_uri"]
+    df_selected = df_selected[cols_order].copy()
 
     #re naming the cols to better understand what they contain
     df_selected = df_selected.rename(columns={
-        "house_houseNo" : "dail_number",
-        "uri" : "uri",
-        "debateSection_uri" : "debateSectionUri",
-        "debateSection_debateSectionId": "debate_id",
-        "debateSection_showAs": "topic",
-        "to_showAs": "department_minister",
-        "by_showAs": "deputy",
-        "by_memberCode": "deputy_code",
-        "house_houseCode": "house",
-        "showAs": "question_text",
-        "debateSection_formats_xml_uri" : "answer_xml_url"
+        "question_date": "date",
+        "question_uri": "uri",
+        "question_questionNumber": "question_number",
+        "question_house_houseNo": "dail_number",
+        "question_debateSection_uri": "debate_section_uri",
+        "question_debateSection_debateSectionId": "debate_id",
+        "question_debateSection_showAs": "topic",
+        "question_to_showAs": "department_minister",
+        "question_by_showAs": "deputy",
+        "question_by_memberCode": "deputy_code",
+        "question_house_houseCode": "house",
+        "question_showAs": "question_text",
+        "question_debateSection_formats_xml_uri": "answer_xml_url"
     })
-
-    #fast checkup if there is any duplicated item
-    duplicated = df_selected["uri"].duplicated().sum()
-    if duplicated > 0:
-        print(f"A count of {duplicated} duplicates were extracted from the cleaned questions")
-        df_selected = df_selected.drop_duplicates(subset="uri")
 
     print(f"A random subset of {len(df_selected)} questions has been created")
     return df_selected
@@ -545,13 +551,14 @@ def clean_answers(df):
 
 def save_cleaned_questions_json(df):
     cleaned_questions = []
+    cleaned_at = datetime.now(timezone.utc).isoformat()
     for i, record in df.iterrows():
         _id = df.at[i, "_id"]
         date = df.at[i, "date"]
         uri = df.at[i, "uri"]
-        debateSectionUri = df.at[i, "debateSectionUri"]
+        debateSectionUri = df.at[i, "debate_section_uri"]
         debateId = df.at[i, "debate_id"]
-        questionNumber = df.at[i, "questionNumber"]
+        questionNumber = df.at[i, "question_number"]
         dail_number = df.at[i, "dail_number"]
         topic = df.at[i, "topic"]
         departmentMinister = df.at[i, "department_minister"]
@@ -564,20 +571,21 @@ def save_cleaned_questions_json(df):
 
         question = {
             "_id": int(_id),
+            "cleaned_at": cleaned_at,
             "date": date,
             "uri": uri,
-            "debateSectionUri": debateSectionUri,
-            "questionNumber": questionNumber,
-            "debateId": debateId,
+            "debate_section_uri": debateSectionUri,
+            "question_number": questionNumber,
+            "debate_id": debateId,
             "dail_number": dail_number,
             "topic": topic,
-            "departmentMinister": departmentMinister,
+            "department_minister": departmentMinister,
             "deputy": deputy,
-            "deputyCode": deputyCode,
+            "deputy_code": deputyCode,
             "house": house,
-            "questionText": questionText,
-            "answerText": answerText,
-            "answerBy": answerBy
+            "question_text": questionText,
+            "answer_text": answerText,
+            "answer_by": answerBy
         }
         cleaned_questions.append(question)
     questions_cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "questions_cleaned.json"
