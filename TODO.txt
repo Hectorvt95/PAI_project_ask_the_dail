@@ -1,0 +1,25 @@
+- Finish the cleaning of any other extra .py script by tuesday **
+- notebooks per collection,  x123124 student number
+- write the report, here fara shared the https://teams.microsoft.com/l/message/19:f46ca7ec83664490b4761815a1a3e78b@thread.v2/1796827917772?context=%7B%22contextType%22%3A%22chat%22%7D
+  where the structure of the report is defined and each structe is liked to a participant,
+  so each of us know which part belong to **
+- write individual reports **
+- correctly run the windows.py to show relevant text info
+
+- video creation Wednesday - we all have to have all the code running and the app ready
+    Fara - 1) problem, objectives and team contributions, 2) datasets and architecture.
+
+    Hector - 3) A real NoSQL operation and least one processing step 4) the AI functionality working
+                on application data
+
+    Fer - 5) Test, evaluation results and any baseline comparison 6) limitations and conclusions
+
+    bring your drafts, and notes on wednesday **
+
+- README DOCUMENT - Hector
+- Test correctness and evaluation usefulness - Fara
+-
+-
+-
+-
+-

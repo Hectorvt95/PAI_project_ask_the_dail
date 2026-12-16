@@ -14,8 +14,8 @@ def vectorise():
     #model to use from hugging face
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-    #this will include merged collections from mongo db
-    records = list(COLLECTION.find({}, {"text":1,"title":1}))
+    #this will include merged collections from mongo db - this part filters the embedding col and it retrieves then text and title
+    records = list(COLLECTION.find({"embedding":{"$exists":False}}, {"text":1,"title":1}))
 
     #we have to extract the text for each record
     text = []
@@ -42,7 +42,7 @@ def vectorise():
         else:
             print(f"Record with id {_id} already exists without changes")
 
-    client.close()
+    #client.close()
 
 
 

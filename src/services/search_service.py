@@ -1,7 +1,7 @@
 from pymongo import MongoClient, errors
 from sentence_transformers import SentenceTransformer
 from pathlib import Path
-from ..utils.validations import validate_query
+from src.utils.validations import validate_query
 from src.storage import searchMongo
 import re
 import sys

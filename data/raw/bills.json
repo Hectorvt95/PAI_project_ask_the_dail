@@ -186171,7 +186171,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:31:43.036108+00:00",
+        "create_doc": "2026-12-14T09:12:21.982078+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -188690,7 +188690,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:32.231911+00:00",
+        "create_doc": "2026-12-14T14:36:46.027259+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -198875,7 +198875,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:31:43.036108+00:00",
+        "create_doc": "2026-12-14T09:12:21.982078+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -221613,7 +221613,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:05.896993+00:00",
+        "create_doc": "2026-12-14T11:26:46.244326+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -237422,9 +237422,19 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:10.796842+00:00",
+        "create_doc": "2026-12-14T13:19:16.858465+00:00",
         "bill": {
-            "act": null,
+            "act": {
+                "actNo": "42",
+                "actYear": "2026",
+                "dateSigned": "2026-12-08",
+                "longTitleEn": "<p>Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+                "longTitleGa": "<p>Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+                "shortTitleEn": "Strategic Lawsuits against Public Participation Act 2026",
+                "shortTitleGa": "An tAcht um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+                "statutebookURI": "http://www.irishstatutebook.ie/eli/2026/act/42",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42"
+            },
             "amendmentLists": [
                 {
                     "amendmentList": {
@@ -237558,39 +237568,41 @@
                         "showAs": "Published",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/published"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/enacted",
+                        "showAs": "Enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/enacted"
+                    }
                 }
             ],
-            "lastUpdated": "2026-12-03T10:22:35.520000+00:00",
+            "lastUpdated": "2026-12-14T13:14:20.200000+00:00",
             "longTitleEn": "<p>Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
             "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
             "method": "Presented",
             "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
             "mostRecentStage": {
                 "event": {
-                    "chamber": {
-                        "chamberCode": "seanad",
-                        "showAs": "Seanad \u00c9ireann",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
-                    },
+                    "chamber": null,
                     "dates": [
                         {
-                            "date": "2026-12-01"
+                            "date": "2026-12-08"
                         }
                     ],
-                    "house": {
-                        "chamberCode": "seanad",
-                        "chamberType": "house",
-                        "houseCode": "seanad",
-                        "houseNo": "27",
-                        "showAs": "27th Seanad",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
-                    },
-                    "progressStage": "9",
-                    "showAs": "Fifth Stage",
+                    "house": null,
+                    "progressStage": 10,
+                    "showAs": "Enacted",
                     "stageCompleted": true,
-                    "stageOutcome": null,
-                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
-                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
+                    "stageOutcome": "Enacted",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
                 }
             },
             "originHouse": {
@@ -237904,10 +237916,27 @@
                         "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "house": null,
+                        "progressStage": 10,
+                        "showAs": "Enacted",
+                        "stageCompleted": true,
+                        "stageOutcome": "Enacted",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                    }
                 }
             ],
-            "status": "Current",
-            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/published",
+            "status": "Enacted",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/enacted",
             "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
             "versions": [
                 {
@@ -237939,15 +237968,30 @@
                         },
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a"
                     }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "act",
+                        "showAs": "Strategic Lawsuits against Public Participation Act 2026",
+                        "date": "2026-12-08",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted/a4226.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted"
+                    }
                 }
             ]
         },
-        "contextDate": "2026-12-01",
+        "contextDate": "2026-12-08",
         "billSort": {
-            "actNoSort": null,
-            "actShortTitleEnSort": null,
-            "actShortTitleGaSort": null,
-            "actYearSort": null,
+            "actNoSort": 42,
+            "actShortTitleEnSort": "strategic-lawsuits-against-public-participation-act-2026",
+            "actShortTitleGaSort": "an-tacht-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "actYearSort": 2026,
             "billNoSort": 76,
             "billShortTitleEnSort": "strategic-lawsuits-against-public-participation-bill-2026",
             "billShortTitleGaSort": "an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
@@ -242584,7 +242628,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:31.215695+00:00",
+        "create_doc": "2026-12-14T14:36:47.474657+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -247912,7 +247956,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:05.896993+00:00",
+        "create_doc": "2026-12-14T11:26:46.244326+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -260964,7 +261008,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:31:41.948264+00:00",
+        "create_doc": "2026-12-14T09:12:22.839747+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -275786,7 +275830,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:31:40.764726+00:00",
+        "create_doc": "2026-12-14T09:12:20.097778+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -279352,10 +279396,34 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:07.997489+00:00",
+        "create_doc": "2026-12-14T16:19:01.131076+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Dail",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/dail"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/83/dail/3/amendment/numberedList/eng/b83a26d-scnl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/83/dail/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
                 {
                     "amendmentList": {
                         "amendmentTypeUri": {
@@ -279673,7 +279741,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:31:41.948264+00:00",
+        "create_doc": "2026-12-14T09:12:22.839747+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -279906,9 +279974,19 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:10.796842+00:00",
+        "create_doc": "2026-12-14T13:19:16.858465+00:00",
         "bill": {
-            "act": null,
+            "act": {
+                "actNo": "42",
+                "actYear": "2026",
+                "dateSigned": "2026-12-08",
+                "longTitleEn": "<p>Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+                "longTitleGa": "<p>Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+                "shortTitleEn": "Strategic Lawsuits against Public Participation Act 2026",
+                "shortTitleGa": "An tAcht um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+                "statutebookURI": "http://www.irishstatutebook.ie/eli/2026/act/42",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42"
+            },
             "amendmentLists": [
                 {
                     "amendmentList": {
@@ -280042,39 +280120,41 @@
                         "showAs": "Published",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/published"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/enacted",
+                        "showAs": "Enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/enacted"
+                    }
                 }
             ],
-            "lastUpdated": "2026-12-03T10:22:35.520000+00:00",
+            "lastUpdated": "2026-12-14T13:14:20.200000+00:00",
             "longTitleEn": "<p>Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
             "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
             "method": "Presented",
             "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
             "mostRecentStage": {
                 "event": {
-                    "chamber": {
-                        "chamberCode": "seanad",
-                        "showAs": "Seanad \u00c9ireann",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
-                    },
+                    "chamber": null,
                     "dates": [
                         {
-                            "date": "2026-12-01"
+                            "date": "2026-12-08"
                         }
                     ],
-                    "house": {
-                        "chamberCode": "seanad",
-                        "chamberType": "house",
-                        "houseCode": "seanad",
-                        "houseNo": "27",
-                        "showAs": "27th Seanad",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
-                    },
-                    "progressStage": "9",
-                    "showAs": "Fifth Stage",
+                    "house": null,
+                    "progressStage": 10,
+                    "showAs": "Enacted",
                     "stageCompleted": true,
-                    "stageOutcome": null,
-                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
-                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
+                    "stageOutcome": "Enacted",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
                 }
             },
             "originHouse": {
@@ -280388,10 +280468,27 @@
                         "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "house": null,
+                        "progressStage": 10,
+                        "showAs": "Enacted",
+                        "stageCompleted": true,
+                        "stageOutcome": "Enacted",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                    }
                 }
             ],
-            "status": "Current",
-            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/published",
+            "status": "Enacted",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/enacted",
             "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
             "versions": [
                 {
@@ -280423,15 +280520,30 @@
                         },
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a"
                     }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "act",
+                        "showAs": "Strategic Lawsuits against Public Participation Act 2026",
+                        "date": "2026-12-08",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted/a4226.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted"
+                    }
                 }
             ]
         },
-        "contextDate": "2026-12-01",
+        "contextDate": "2026-12-08",
         "billSort": {
-            "actNoSort": null,
-            "actShortTitleEnSort": null,
-            "actShortTitleGaSort": null,
-            "actYearSort": null,
+            "actNoSort": 42,
+            "actShortTitleEnSort": "strategic-lawsuits-against-public-participation-act-2026",
+            "actShortTitleGaSort": "an-tacht-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "actYearSort": 2026,
             "billNoSort": 76,
             "billShortTitleEnSort": "strategic-lawsuits-against-public-participation-bill-2026",
             "billShortTitleGaSort": "an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
@@ -287594,9 +287706,19 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:10.796842+00:00",
+        "create_doc": "2026-12-14T13:19:16.858465+00:00",
         "bill": {
-            "act": null,
+            "act": {
+                "actNo": "42",
+                "actYear": "2026",
+                "dateSigned": "2026-12-08",
+                "longTitleEn": "<p>Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+                "longTitleGa": "<p>Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+                "shortTitleEn": "Strategic Lawsuits against Public Participation Act 2026",
+                "shortTitleGa": "An tAcht um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+                "statutebookURI": "http://www.irishstatutebook.ie/eli/2026/act/42",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42"
+            },
             "amendmentLists": [
                 {
                     "amendmentList": {
@@ -287730,39 +287852,41 @@
                         "showAs": "Published",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/published"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/enacted",
+                        "showAs": "Enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/enacted"
+                    }
                 }
             ],
-            "lastUpdated": "2026-12-03T10:22:35.520000+00:00",
+            "lastUpdated": "2026-12-14T13:14:20.200000+00:00",
             "longTitleEn": "<p>Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
             "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
             "method": "Presented",
             "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
             "mostRecentStage": {
                 "event": {
-                    "chamber": {
-                        "chamberCode": "seanad",
-                        "showAs": "Seanad \u00c9ireann",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
-                    },
+                    "chamber": null,
                     "dates": [
                         {
-                            "date": "2026-12-01"
+                            "date": "2026-12-08"
                         }
                     ],
-                    "house": {
-                        "chamberCode": "seanad",
-                        "chamberType": "house",
-                        "houseCode": "seanad",
-                        "houseNo": "27",
-                        "showAs": "27th Seanad",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
-                    },
-                    "progressStage": "9",
-                    "showAs": "Fifth Stage",
+                    "house": null,
+                    "progressStage": 10,
+                    "showAs": "Enacted",
                     "stageCompleted": true,
-                    "stageOutcome": null,
-                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
-                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
+                    "stageOutcome": "Enacted",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
                 }
             },
             "originHouse": {
@@ -288076,10 +288200,27 @@
                         "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "house": null,
+                        "progressStage": 10,
+                        "showAs": "Enacted",
+                        "stageCompleted": true,
+                        "stageOutcome": "Enacted",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                    }
                 }
             ],
-            "status": "Current",
-            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/published",
+            "status": "Enacted",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/enacted",
             "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
             "versions": [
                 {
@@ -288111,15 +288252,30 @@
                         },
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a"
                     }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "act",
+                        "showAs": "Strategic Lawsuits against Public Participation Act 2026",
+                        "date": "2026-12-08",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted/a4226.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted"
+                    }
                 }
             ]
         },
-        "contextDate": "2026-12-01",
+        "contextDate": "2026-12-08",
         "billSort": {
-            "actNoSort": null,
-            "actShortTitleEnSort": null,
-            "actShortTitleGaSort": null,
-            "actYearSort": null,
+            "actNoSort": 42,
+            "actShortTitleEnSort": "strategic-lawsuits-against-public-participation-act-2026",
+            "actShortTitleGaSort": "an-tacht-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "actYearSort": 2026,
             "billNoSort": 76,
             "billShortTitleEnSort": "strategic-lawsuits-against-public-participation-bill-2026",
             "billShortTitleGaSort": "an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
@@ -288127,7 +288283,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:31.215695+00:00",
+        "create_doc": "2026-12-14T14:36:47.474657+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -291349,7 +291505,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:28.926157+00:00",
+        "create_doc": "2026-12-14T14:36:44.002161+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -291972,7 +292128,7 @@
         }
     },
     {
-        "create_doc": "2026-12-11T03:32:13.732418+00:00",
+        "create_doc": "2026-12-14T17:36:46.693533+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -294750,7 +294906,7 @@
         }
     },
     {
-        "create_doc": "2026-12-11T03:32:16.638047+00:00",
+        "create_doc": "2026-12-14T17:36:49.210557+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -297554,9 +297710,19 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:10.796842+00:00",
+        "create_doc": "2026-12-14T13:19:16.858465+00:00",
         "bill": {
-            "act": null,
+            "act": {
+                "actNo": "42",
+                "actYear": "2026",
+                "dateSigned": "2026-12-08",
+                "longTitleEn": "<p>Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+                "longTitleGa": "<p>Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+                "shortTitleEn": "Strategic Lawsuits against Public Participation Act 2026",
+                "shortTitleGa": "An tAcht um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+                "statutebookURI": "http://www.irishstatutebook.ie/eli/2026/act/42",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42"
+            },
             "amendmentLists": [
                 {
                     "amendmentList": {
@@ -297690,39 +297856,41 @@
                         "showAs": "Published",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/published"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/enacted",
+                        "showAs": "Enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/enacted"
+                    }
                 }
             ],
-            "lastUpdated": "2026-12-03T10:22:35.520000+00:00",
+            "lastUpdated": "2026-12-14T13:14:20.200000+00:00",
             "longTitleEn": "<p>Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
             "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
             "method": "Presented",
             "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
             "mostRecentStage": {
                 "event": {
-                    "chamber": {
-                        "chamberCode": "seanad",
-                        "showAs": "Seanad \u00c9ireann",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
-                    },
+                    "chamber": null,
                     "dates": [
                         {
-                            "date": "2026-12-01"
+                            "date": "2026-12-08"
                         }
                     ],
-                    "house": {
-                        "chamberCode": "seanad",
-                        "chamberType": "house",
-                        "houseCode": "seanad",
-                        "houseNo": "27",
-                        "showAs": "27th Seanad",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
-                    },
-                    "progressStage": "9",
-                    "showAs": "Fifth Stage",
+                    "house": null,
+                    "progressStage": 10,
+                    "showAs": "Enacted",
                     "stageCompleted": true,
-                    "stageOutcome": null,
-                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
-                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
+                    "stageOutcome": "Enacted",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
                 }
             },
             "originHouse": {
@@ -298036,10 +298204,27 @@
                         "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "house": null,
+                        "progressStage": 10,
+                        "showAs": "Enacted",
+                        "stageCompleted": true,
+                        "stageOutcome": "Enacted",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                    }
                 }
             ],
-            "status": "Current",
-            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/published",
+            "status": "Enacted",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/enacted",
             "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
             "versions": [
                 {
@@ -298071,15 +298256,30 @@
                         },
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a"
                     }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "act",
+                        "showAs": "Strategic Lawsuits against Public Participation Act 2026",
+                        "date": "2026-12-08",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted/a4226.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted"
+                    }
                 }
             ]
         },
-        "contextDate": "2026-12-01",
+        "contextDate": "2026-12-08",
         "billSort": {
-            "actNoSort": null,
-            "actShortTitleEnSort": null,
-            "actShortTitleGaSort": null,
-            "actYearSort": null,
+            "actNoSort": 42,
+            "actShortTitleEnSort": "strategic-lawsuits-against-public-participation-act-2026",
+            "actShortTitleGaSort": "an-tacht-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "actYearSort": 2026,
             "billNoSort": 76,
             "billShortTitleEnSort": "strategic-lawsuits-against-public-participation-bill-2026",
             "billShortTitleGaSort": "an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
@@ -299080,7 +299280,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:05.896993+00:00",
+        "create_doc": "2026-12-14T11:26:46.244326+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -303834,10 +304034,201 @@
         }
     },
     {
-        "create_doc": "2026-12-11T10:04:17.672631+00:00",
+        "create_doc": "2026-12-14T10:04:14.498967+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
+            "billNo": "122",
+            "billType": "Public",
+            "billTypeURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-type/public",
+            "billYear": "2026",
+            "debates": [],
+            "events": [
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-12-14"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/published",
+                        "showAs": "Published",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/published"
+                    }
+                }
+            ],
+            "lastUpdated": "2026-12-14T09:55:48.960000+00:00",
+            "longTitleEn": "<p>Bill entitled an Act to make provision in relation to the acquisition and loss of Irish nationality and citizenship, including for the purpose of making provision for additional conditions for naturalisation and, for those and other purposes, to amend the Irish Nationality and Citizenship Act 1956; and to provide for related matters.</p>",
+            "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do dh\u00e9anamh socr\u00fa i nd\u00e1il le n\u00e1isi\u00fantacht agus saor\u00e1nacht \u00c9ireann a fh\u00e1il agus a chailli\u00faint, lena n-\u00e1ir\u00edtear chun socr\u00fa a dh\u00e9anamh maidir le coinn\u00edollacha breise le haghaidh ead\u00f3irsi\u00fa agus, chun na gcr\u00edoch sin agus chun cr\u00edoch eile, do leas\u00fa an Achta N\u00e1isi\u00fantachta agus Saor\u00e1nachta \u00c9ireann, 1956; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+            "method": "Presented",
+            "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
+            "mostRecentStage": {
+                "event": {
+                    "chamber": {
+                        "chamberCode": "dail",
+                        "showAs": "D\u00e1il \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                    },
+                    "dates": [
+                        {
+                            "date": "2026-12-14"
+                        }
+                    ],
+                    "house": {
+                        "chamberCode": "dail",
+                        "chamberType": "house",
+                        "houseCode": "dail",
+                        "houseNo": "34",
+                        "showAs": "34th D\u00e1il",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                    },
+                    "progressStage": "1",
+                    "showAs": "First Stage",
+                    "stageCompleted": false,
+                    "stageOutcome": "Current",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/1",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/stage/dail/1"
+                }
+            },
+            "originHouse": {
+                "showAs": "D\u00e1il \u00c9ireann",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+            },
+            "originHouseURI": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail",
+            "relatedDocs": [
+                {
+                    "relatedDoc": {
+                        "date": "2026-12-14",
+                        "docType": "memo",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/eng/memo/b12226d-memo.pdf"
+                            },
+                            "xml": null
+                        },
+                        "lang": "eng",
+                        "showAs": "Explanatory Memorandum",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/eng/memo"
+                    }
+                }
+            ],
+            "shortTitleEn": "Irish Nationality and Citizenship (Amendment) Bill 2026",
+            "shortTitleGa": "Bille N\u00e1isi\u00fantachta agus Saor\u00e1nachta \u00c9ireann (Leas\u00fa), 2026",
+            "source": "Government",
+            "sourceURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-source/government",
+            "sponsors": [
+                {
+                    "sponsor": {
+                        "isPrimary": true,
+                        "as": {
+                            "showAs": "Minister for Justice, Home Affairs and Migration",
+                            "uri": null
+                        },
+                        "by": {
+                            "showAs": null,
+                            "uri": null
+                        }
+                    }
+                }
+            ],
+            "stages": [
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-12-14"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "1",
+                        "showAs": "First Stage",
+                        "stageCompleted": false,
+                        "stageOutcome": "Current",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/1",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/stage/dail/1"
+                    }
+                }
+            ],
+            "status": "Current",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/published",
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122",
+            "versions": [
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "bill",
+                        "showAs": "As Initiated",
+                        "date": "2026-12-14",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/eng/initiated/b12226d.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/122/eng/initiated"
+                    }
+                }
+            ]
+        },
+        "contextDate": "2026-12-14",
+        "billSort": {
+            "actNoSort": null,
+            "actShortTitleEnSort": null,
+            "actShortTitleGaSort": null,
+            "actYearSort": null,
+            "billNoSort": 122,
+            "billShortTitleEnSort": "irish-nationality-and-citizenship-amendment-bill-2026",
+            "billShortTitleGaSort": "bille-naisiuntachta-agus-saoranachta-eireann-leasu-2026",
+            "billYearSort": 2026
+        }
+    },
+    {
+        "create_doc": "2026-12-14T15:09:11.537021+00:00",
+        "bill": {
+            "act": null,
+            "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Dail",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/dail"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/dail/3/amendment/numberedList/eng/b12126d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [D\u00e1il]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/dail/3"
+                        },
+                        "stageNo": "3"
+                    }
+                }
+            ],
             "billNo": "121",
             "billType": "Public",
             "billTypeURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-type/public",
@@ -303862,7 +304253,7 @@
                     }
                 }
             ],
-            "lastUpdated": "2026-12-11T09:56:03.410000+00:00",
+            "lastUpdated": "2026-12-14T15:00:08.910000+00:00",
             "longTitleEn": "<p><span style=\"color:hsl(0,0%,0%);\">Bill entitled an Act to appropriate to the proper supply services and purposes sums granted by the Central Fund (Permanent Provisions) Act 1965, to make provision in relation to deferred surrender to the Central Fund of certain undischarged appropriations by reference to the capital supply services and purposes as provided for by section 91 of the Finance Act 2004, to make provision in relation to deferred surrender to the Central Fund of certain undischarged appropriations relating to the Strengthening Public Services \u2013 Public Service Agreement 2026-2029&nbsp;and, for the purpose of maintaining a sufficient amount of moneys in the Paymaster General\u2019s Supply Account so as to enable the discharge of particular liabilities, to make provision for repayable advances from the Central Fund.</span></p>",
             "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do leithreas\u00fa suimeanna a deona\u00edodh leis an Acht Pr\u00edomh-Chiste (For\u00e1lacha Buana), 1965 chun na seirbh\u00eds\u00ed sol\u00e1thair agus na gcr\u00edoch cu\u00ed, do dh\u00e9anamh for\u00e1il i nd\u00e1il le g\u00e9illeadh iarchurtha leithreasuithe \u00e1irithe neamhurscaoilte don Phr\u00edomh-Chiste faoi threoir na seirbh\u00eds\u00ed sol\u00e1thair chaipiti\u00fail agus na gcr\u00edoch d\u00e1 bhfor\u00e1iltear le halt 91 den Acht Airgeadais, 2004, do dh\u00e9anamh for\u00e1il i nd\u00e1il le g\u00e9illeadh iarchurtha leithreasuithe \u00e1irithe neamhurscaoilte<span style=\"color:blue;\">&nbsp;</span>don Phr\u00edomh-Chiste a bhaineann leis an gcomhaont\u00fa dar teideal Neart\u00fa na Seirbh\u00eds\u00ed Poibl\u00ed - Comhaont\u00fa na Seirbh\u00edse Poibl\u00ed, 2026-2029<span style=\"color:red;\">&nbsp;</span>agus, chun m\u00e9id leordh\u00f3thanach airgid a choime\u00e1d i gcuntas sol\u00e1thair an Ph\u00e1mh\u00e1istir Ghinear\u00e1lta d\u2019fhonn a chumas\u00fa dliteanais \u00e1irithe a urscaoileadh, do dh\u00e9anamh for\u00e1il maidir le hairleacain inais\u00edoctha as an bPr\u00edomh-Chiste.</p>",
             "method": "Presented",
@@ -303870,32 +304261,29 @@
             "mostRecentStage": {
                 "event": {
                     "chamber": {
-                        "chamberCode": "dail",
-                        "showAs": "D\u00e1il \u00c9ireann",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        "chamberCode": "seanad",
+                        "showAs": "Seanad \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
                     },
                     "dates": [
                         {
-                            "date": "2026-12-11"
-                        },
-                        {
-                            "date": "2026-12-11"
+                            "date": "2026-12-17"
                         }
                     ],
                     "house": {
-                        "chamberCode": "dail",
+                        "chamberCode": "seanad",
                         "chamberType": "house",
-                        "houseCode": "dail",
-                        "houseNo": "34",
-                        "showAs": "34th D\u00e1il",
-                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        "houseCode": "seanad",
+                        "houseNo": "27",
+                        "showAs": "27th Seanad",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
                     },
-                    "progressStage": "1",
-                    "showAs": "First Stage",
-                    "stageCompleted": true,
+                    "progressStage": "2",
+                    "showAs": "Committee Stage",
+                    "stageCompleted": false,
                     "stageOutcome": null,
-                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/1",
-                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/stage/dail/1"
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/3",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/stage/seanad/3"
                 }
             },
             "originHouse": {
@@ -303970,6 +304358,34 @@
                         "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/1",
                         "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/stage/dail/1"
                     }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "seanad",
+                            "showAs": "Seanad \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-12-17"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "seanad",
+                            "chamberType": "house",
+                            "houseCode": "seanad",
+                            "houseNo": "27",
+                            "showAs": "27th Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
+                        },
+                        "progressStage": "2",
+                        "showAs": "Committee Stage",
+                        "stageCompleted": false,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/3",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/stage/seanad/3"
+                    }
                 }
             ],
             "status": "Current",
@@ -303993,7 +304409,7 @@
                 }
             ]
         },
-        "contextDate": "2026-12-11",
+        "contextDate": "2026-12-17",
         "billSort": {
             "actNoSort": null,
             "actShortTitleEnSort": null,
@@ -304178,7 +304594,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:28.926157+00:00",
+        "create_doc": "2026-12-14T14:36:44.002161+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -304392,7 +304808,7 @@
         }
     },
     {
-        "create_doc": "2026-12-11T03:32:13.732418+00:00",
+        "create_doc": "2026-12-14T17:36:46.693533+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -304851,7 +305267,7 @@
         }
     },
     {
-        "create_doc": "2026-12-11T03:32:16.638047+00:00",
+        "create_doc": "2026-12-14T17:36:49.210557+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -305875,10 +306291,34 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:07.997489+00:00",
+        "create_doc": "2026-12-14T16:19:01.131076+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Dail",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/dail"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/83/dail/3/amendment/numberedList/eng/b83a26d-scnl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/83/dail/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
                 {
                     "amendmentList": {
                         "amendmentTypeUri": {
@@ -306196,7 +306636,584 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:31.215695+00:00",
+        "create_doc": "2026-12-14T13:19:16.858465+00:00",
+        "bill": {
+            "act": {
+                "actNo": "42",
+                "actYear": "2026",
+                "dateSigned": "2026-12-08",
+                "longTitleEn": "<p>Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+                "longTitleGa": "<p>Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+                "shortTitleEn": "Strategic Lawsuits against Public Participation Act 2026",
+                "shortTitleGa": "An tAcht um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+                "statutebookURI": "http://www.irishstatutebook.ie/eli/2026/act/42",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42"
+            },
+            "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/seanad"
+                        },
+                        "date": "2026-11-17",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/seanad/3/amendment/numberedList/eng/b76a26d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/seanad/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Dail",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/dail"
+                        },
+                        "date": "2026-11-03",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/dail/4/amendment/numberedList/eng/b7626d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [D\u00e1il]",
+                        "stage": {
+                            "showAs": "Report Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/dail/4"
+                        },
+                        "stageNo": "4"
+                    }
+                }
+            ],
+            "billNo": "76",
+            "billType": "Public",
+            "billTypeURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-type/public",
+            "billYear": "2026",
+            "debates": [
+                {
+                    "chamber": {
+                        "showAs": "Seanad \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                    },
+                    "date": "2026-12-01",
+                    "debateSectionId": "dbsect_12",
+                    "showAs": "Strategic Lawsuits against Public Participation Bill 2026: Report and Final Stages",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-12-01/debate/main"
+                },
+                {
+                    "chamber": {
+                        "showAs": "Seanad \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                    },
+                    "date": "2026-11-17",
+                    "debateSectionId": "dbsect_11",
+                    "showAs": "Strategic Lawsuits against Public Participation Bill 2026: Committee Stage",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-11-17/debate/main"
+                },
+                {
+                    "chamber": {
+                        "showAs": "Seanad \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                    },
+                    "date": "2026-11-10",
+                    "debateSectionId": "dbsect_12",
+                    "showAs": "Strategic Lawsuits Against Public Participation Bill 2026: Second Stage",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/seanad/2026-11-10/debate/main"
+                },
+                {
+                    "chamber": {
+                        "showAs": "D\u00e1il \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                    },
+                    "date": "2026-11-04",
+                    "debateSectionId": "dbsect_18",
+                    "showAs": "Strategic Lawsuits against Public Participation Bill 2026: Report and Final Stages",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-11-04/debate/main"
+                },
+                {
+                    "chamber": {
+                        "showAs": "Select Committee on Justice, Home Affairs and Migration",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/committee"
+                    },
+                    "date": "2026-10-13",
+                    "debateSectionId": "dbsect_2",
+                    "showAs": "Strategic Lawsuits against Public Participation Bill 2026: Committee Stage",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/select_committee_on_justice_home_affairs_and_migration/2026-10-13/debate/main"
+                },
+                {
+                    "chamber": {
+                        "showAs": "D\u00e1il \u00c9ireann",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                    },
+                    "date": "2026-09-29",
+                    "debateSectionId": "dbsect_15",
+                    "showAs": "Strategic Lawsuits Against Public Participation Bill 2026: Referral to Select Committee",
+                    "uri": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-09-29/debate/main"
+                }
+            ],
+            "events": [
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-07-01"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/published",
+                        "showAs": "Published",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/published"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "eventURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-event/enacted",
+                        "showAs": "Enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/enacted"
+                    }
+                }
+            ],
+            "lastUpdated": "2026-12-14T13:14:20.200000+00:00",
+            "longTitleEn": "<p>Bill entitled an Act to give further effect to Directive (EU) 2024/1069 of the European Parliament and of the Council of 11 April 2024 on protecting persons who engage in public participation from manifestly unfounded claims or abusive court proceedings (\u2018Strategic lawsuits against public participation\u2019); to apply the provisions to domestic cases; for those purposes to amend the Defamation Act 2009; to repeal sections 19 and 20 of the Defamation (Amendment) Act 2026; and to provide for related matters.</p>",
+            "longTitleGa": "<p>Bille d\u00e1 ngairtear Acht do thabhairt tuilleadh \u00e9ifeachta do Threoir (AE) 2024/1069 \u00f3 Pharlaimint na hEorpa agus \u00f3n gComhairle an 11 Aibre\u00e1n 2024 maidir le daoine a bh\u00edonn ag gabh\u00e1il do rannph\u00e1irt\u00edocht phoibl\u00ed a chosaint ar \u00e9ilimh at\u00e1 go follasach gan bhun\u00fas n\u00f3 ar imeachta\u00ed c\u00fairte m\u00ed-\u00fas\u00e1ideacha (\u2018C\u00e1sanna dl\u00ed strait\u00e9iseacha i gcoinne na rannph\u00e1irt\u00edochta poibl\u00ed\u2019); do chur na bhfor\u00e1lacha chun feidhme maidir le c\u00e1sanna int\u00edre; chun na gcr\u00edoch sin, do leas\u00fa an Achta um Chl\u00famhilleadh, 2009; d\u2019aisghairm ailt 19 agus 20 den Acht um Chl\u00famhilleadh (Leas\u00fa), 2026; agus do dh\u00e9anamh socr\u00fa i dtaobh nithe gaolmhara.</p>",
+            "method": "Presented",
+            "methodURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-method/presented",
+            "mostRecentStage": {
+                "event": {
+                    "chamber": null,
+                    "dates": [
+                        {
+                            "date": "2026-12-08"
+                        }
+                    ],
+                    "house": null,
+                    "progressStage": 10,
+                    "showAs": "Enacted",
+                    "stageCompleted": true,
+                    "stageOutcome": "Enacted",
+                    "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                    "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                }
+            },
+            "originHouse": {
+                "showAs": "D\u00e1il \u00c9ireann",
+                "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+            },
+            "originHouseURI": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail",
+            "relatedDocs": [
+                {
+                    "relatedDoc": {
+                        "date": "2026-09-28",
+                        "docType": "gluais",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/mul/gluais/gluais-34-2026-an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026.pdf"
+                            },
+                            "xml": null
+                        },
+                        "lang": "mul",
+                        "showAs": "Glossary/Gluais",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/mul/gluais"
+                    }
+                },
+                {
+                    "relatedDoc": {
+                        "date": "2026-07-01",
+                        "docType": "memo",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/memo/b7626d-memo.pdf"
+                            },
+                            "xml": null
+                        },
+                        "lang": "eng",
+                        "showAs": "Explanatory Memorandum",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/memo"
+                    }
+                }
+            ],
+            "shortTitleEn": "Strategic Lawsuits against Public Participation Bill 2026",
+            "shortTitleGa": "An Bille um Ch\u00e1sanna Dl\u00ed Strait\u00e9iseacha i gcoinne na Rannph\u00e1irt\u00edochta Poibl\u00ed, 2026",
+            "source": "Government",
+            "sourceURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-source/government",
+            "sponsors": [
+                {
+                    "sponsor": {
+                        "isPrimary": true,
+                        "as": {
+                            "showAs": "Minister for Justice, Home Affairs and Migration",
+                            "uri": null
+                        },
+                        "by": {
+                            "showAs": null,
+                            "uri": null
+                        }
+                    }
+                }
+            ],
+            "stages": [
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-07-01"
+                            },
+                            {
+                                "date": "2026-07-01"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "1",
+                        "showAs": "First Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/1",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/dail/1"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-09-29"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "2",
+                        "showAs": "Second Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/2",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/dail/2"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-11-13"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "3",
+                        "showAs": "Committee Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/3",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/dail/3"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-10-21"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "4",
+                        "showAs": "Report Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/4",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/dail/4"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "dail",
+                            "showAs": "D\u00e1il \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/dail"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-11-04"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "dail",
+                            "chamberType": "house",
+                            "houseCode": "dail",
+                            "houseNo": "34",
+                            "showAs": "34th D\u00e1il",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/dail/34"
+                        },
+                        "progressStage": "5",
+                        "showAs": "Fifth Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/dail/5"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "seanad",
+                            "showAs": "Seanad \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-11-10"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "seanad",
+                            "chamberType": "house",
+                            "houseCode": "seanad",
+                            "houseNo": "27",
+                            "showAs": "27th Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
+                        },
+                        "progressStage": "6",
+                        "showAs": "Second Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/2",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/2"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "seanad",
+                            "showAs": "Seanad \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-11-17"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "seanad",
+                            "chamberType": "house",
+                            "houseCode": "seanad",
+                            "houseNo": "27",
+                            "showAs": "27th Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
+                        },
+                        "progressStage": "7",
+                        "showAs": "Committee Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/3",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/3"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "seanad",
+                            "showAs": "Seanad \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-12-01"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "seanad",
+                            "chamberType": "house",
+                            "houseCode": "seanad",
+                            "houseNo": "27",
+                            "showAs": "27th Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
+                        },
+                        "progressStage": "8",
+                        "showAs": "Report Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/4",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/4"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": {
+                            "chamberCode": "seanad",
+                            "showAs": "Seanad \u00c9ireann",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/house/seanad"
+                        },
+                        "dates": [
+                            {
+                                "date": "2026-12-01"
+                            }
+                        ],
+                        "house": {
+                            "chamberCode": "seanad",
+                            "chamberType": "house",
+                            "houseCode": "seanad",
+                            "houseNo": "27",
+                            "showAs": "27th Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/house/seanad/27"
+                        },
+                        "progressStage": "9",
+                        "showAs": "Fifth Stage",
+                        "stageCompleted": true,
+                        "stageOutcome": null,
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/5",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/seanad/5"
+                    }
+                },
+                {
+                    "event": {
+                        "chamber": null,
+                        "dates": [
+                            {
+                                "date": "2026-12-08"
+                            }
+                        ],
+                        "house": null,
+                        "progressStage": 10,
+                        "showAs": "Enacted",
+                        "stageCompleted": true,
+                        "stageOutcome": "Enacted",
+                        "stageURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-stage/enacted",
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/stage/oireachtas/enacted"
+                    }
+                }
+            ],
+            "status": "Enacted",
+            "statusURI": "https://data.oireachtas.ie/ie/oireachtas/def/bill-status/enacted",
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76",
+            "versions": [
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "bill",
+                        "showAs": "As Initiated",
+                        "date": "2026-07-01",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/initiated/b7626d.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/initiated"
+                    }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "bill",
+                        "showAs": "As passed by D\u00e1il \u00c9ireann",
+                        "date": "2026-11-05",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a/b76a26d.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/76/eng/ver_a"
+                    }
+                },
+                {
+                    "version": {
+                        "lang": "eng",
+                        "docType": "act",
+                        "showAs": "Strategic Lawsuits against Public Participation Act 2026",
+                        "date": "2026-12-08",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted/a4226.pdf"
+                            },
+                            "xml": null
+                        },
+                        "uri": "https://data.oireachtas.ie/ie/oireachtas/act/2026/42/eng/enacted"
+                    }
+                }
+            ]
+        },
+        "contextDate": "2026-12-08",
+        "billSort": {
+            "actNoSort": 42,
+            "actShortTitleEnSort": "strategic-lawsuits-against-public-participation-act-2026",
+            "actShortTitleGaSort": "an-tacht-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "actYearSort": 2026,
+            "billNoSort": 76,
+            "billShortTitleEnSort": "strategic-lawsuits-against-public-participation-bill-2026",
+            "billShortTitleGaSort": "an-bille-um-chasanna-dli-straiteiseacha-i-gcoinne-na-rannphairtiochta-poibli-2026",
+            "billYearSort": 2026
+        }
+    },
+    {
+        "create_doc": "2026-12-14T14:36:47.474657+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -307436,7 +308453,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:28:05.896993+00:00",
+        "create_doc": "2026-12-14T11:26:46.244326+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -307958,7 +308975,7 @@
         }
     },
     {
-        "create_doc": "2026-12-12T03:27:32.231911+00:00",
+        "create_doc": "2026-12-14T14:36:46.027259+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
