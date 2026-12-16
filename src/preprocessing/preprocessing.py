@@ -8,6 +8,7 @@ import requests
 import pandas as pd
 import xml.etree.ElementTree as ET
 import json
+from datetime import datetime, timezone
 from src.utils.helpers import remove_html
 
 
@@ -356,13 +357,13 @@ def transform_debates():
 
 
 def process_debates():
+
     clean_debates()
     transform_debates()
 
 
 def store_processed_debates():
     store_clean_debates()
-
 
 ## - BILLS PRE PROCESSING -##
 def save_cleaned_bills_json():
@@ -421,20 +422,21 @@ def save_cleaned_bills_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{len(cleaned_records)} bills have been saved at {cleaned_file}")
-    
 def store_processed_bills():
     save_cleaned_bills_json()
     storage_bills()
-
 
 ## - QUESTIONS PRE PROCESSING - ##
 def retrieve_preprocessed_questions():
 
     raw_records_questions = list(raw_questions.find({}, {})) #to get all the records inside a list from the first record, no filters and no exclusions
     #len(raw_records_questions) #this is a list of dictionaries with all the raw questions
+    print(f"Raw records questions: {len(raw_records_questions)}")
 
     df = pd.json_normalize(raw_records_questions, sep="_") #this will flatten the whole nested elements
-    print(f"Raw records questions: {len(raw_records_questions)}")
+
+    #print(df.columns.tolist())
+    #fast checkup if there is any duplicated item - uri as its the primary key
     duplicated = df["question_uri"].duplicated().sum()
     if duplicated > 0:
         print(f"A count of {duplicated} duplicates were extracted from the raw questions")
@@ -456,6 +458,7 @@ def retrieve_preprocessed_questions():
         "question_debateSection_debateSectionId","question_debateSection_showAs","question_to_showAs",
         "question_by_showAs", "question_by_memberCode","question_house_houseCode","question_showAs",
         "question_debateSection_formats_xml_uri"]
+
     df_selected = df_selected[cols_order].copy()
 
     #re naming the cols to better understand what they contain
@@ -604,6 +607,7 @@ def store_processed_questions(df):
     save_cleaned_questions_json(df)
     insert_cleaned_questions_mdb(df)
 
+
 ## - MEMBERS PRE PROCESSING -##
 def save_cleaned_members_json():
     cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "members_cleaned.json"
@@ -644,7 +648,6 @@ def save_cleaned_members_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{len(cleaned_records)} members have been saved at {cleaned_file}")
-    
 def store_processed_members():
     save_cleaned_members_json()
     storage_members()
@@ -726,7 +729,6 @@ def save_cleaned_votes_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{len(cleaned_records)} votes have been saved at {cleaned_file}")
-    
 def store_processed_votes():
     save_cleaned_votes_json()
-    storage_votes()
+    storage_votes()

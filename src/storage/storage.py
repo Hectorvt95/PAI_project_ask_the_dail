@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import json
 import numpy as np
@@ -231,7 +232,7 @@ def storage_bills():
 
     for raw in cleaned_data_records:
         _id = raw.get("_id")
-       
+
         result = bills.update_one(
             {"_id": _id},
             {"$set": raw},
@@ -249,7 +250,7 @@ def storage_bills():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-        
+
 
 ## - QUESTIONS STORAGE - ##
 questions_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "questions.json"
@@ -281,15 +282,17 @@ def storage_raw_questions():
         number_id += 1
 
         if result.upserted_id:
+            # print(result.acknowledged)
             print(f"New question inserted, id: {number_id} - {result.acknowledged}")
         elif result.modified_count:
             print(f"Existing question updated, id: {number_id}")
         else:
             print(f"Question id-{number_id} already exists without changes")
 
+
 def insert_cleaned_questions_mdb(df):
     cleaned_at = datetime.now(timezone.utc).isoformat()
-    for i,record in df.iterrows():
+    for i, record in df.iterrows():
         _id = df.at[i,"_id"]
         date = df.at[i,"date"]
         uri = df.at[i,"uri"]
@@ -394,7 +397,7 @@ def storage_raw_members():
     else:
          print(f"No records have been loaded from json file")
 
-      
+
 def storage_members():
     print("--------saving  cleaned records from json to Mongo--------")
 
@@ -427,7 +430,7 @@ def storage_members():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-    
+
 
 ## - VOTES STORAGE -##
 votes_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "votes.json"
@@ -470,7 +473,7 @@ def storage_raw_votes():
     print(f"{len(raw_data_records)} records have been collected from json file")
 
     truncate_raw_votes()
-    
+
     if len(raw_data_records) > 0:
         result = raw_votes.insert_many(raw_data_records)
         print(f"Summary: {len(result.inserted_ids)} records have been inserted")
@@ -511,4 +514,5 @@ def storage_votes():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-    
+
+

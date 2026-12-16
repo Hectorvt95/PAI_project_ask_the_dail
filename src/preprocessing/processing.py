@@ -105,8 +105,8 @@ def storage_questions_unified_collection():
     for i, record in records_questions_df.iterrows():
         uri = records_questions_df.at[i, "uri"]
         title = records_questions_df.at[i, "topic"]
-        question_text = records_questions_df.at[i, "questionText"]
-        answer_text = records_questions_df.at[i, "answerText"]
+        question_text = records_questions_df.at[i, "question_text"]
+        answer_text = records_questions_df.at[i, "answer_text"]
 
         question = {
             "_id": uri,

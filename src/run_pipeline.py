@@ -24,7 +24,7 @@ def main ():
     # #** STORE RAW RECORDS IN MONGO DB *##
     # print("STORING RAW RECORDS IN MONGO STARTED ****************** --------------------")
     # # - Questions
-    storage.storage_raw_questions()
+    #storage.storage_raw_questions()
     # # - Bills
     # storage.storage_raw_bills()
     # # - Debates (the XML step fills missing speech text, so it runs after the raw sections are in MongoDB)
@@ -40,7 +40,7 @@ def main ():
     # #** RETRIEVE AND PROCESS RECORDS **#
     # print("RETRIEVE AND PROCESS RECORDS STARTED ****************** --------------------")
     # # - Questions
-    #cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
+    cleaned_questions_df = preprocessing.process_questions() #retreived and processing of cleaning the questions from mongoDB
     # # - Debates
     # preprocessing.process_debates()
     # print("RETRIEVE AND PROCESS RECORDS ENDED ****************** --------------------\n\n")
@@ -49,7 +49,7 @@ def main ():
     # #** STORE PROCESSED RECORDS *##
     # print("STORE PROCESSED RECORDS STARTED ****************** --------------------")
     # # - Questions
-    #preprocessing.store_processed_questions(cleaned_questions_df)
+    preprocessing.store_processed_questions(cleaned_questions_df)
     # # - Debates
     # preprocessing.store_processed_debates()
     # # - Bills
@@ -63,7 +63,7 @@ def main ():
     # #** MERGE TABLES **#
     # print("MERGING TABLES STARTED ****************** --------------------")
     # # - Question
-    # processing.storage_questions_unified_collection()
+    processing.storage_questions_unified_collection()
     # # - Debates
     # processing.storage_debates_unified_collection()
     # # - Bills
