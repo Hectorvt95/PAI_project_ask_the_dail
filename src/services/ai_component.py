@@ -32,7 +32,7 @@ def vectorise():
 
         result = COLLECTION.update_one(
             {"_id": _id},
-            {"$set": {"embedding": vectors}},
+            {"$set": {"embedding": vectors[0]}},
             upsert=True)
 
         if result.upserted_id:
