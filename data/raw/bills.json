@@ -14912,7 +14912,7 @@
         }
     },
     {
-        "create_doc": "2026-12-08T14:21:32.630631+00:00",
+        "create_doc": "2026-12-14T18:21:36.581221+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -15783,7 +15783,7 @@
         }
     },
     {
-        "create_doc": "2026-12-08T14:21:37.130128+00:00",
+        "create_doc": "2026-12-14T18:11:36.806042+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -57882,7 +57882,7 @@
         }
     },
     {
-        "create_doc": "2026-12-08T14:21:32.630631+00:00",
+        "create_doc": "2026-12-14T18:21:36.581221+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -90123,7 +90123,7 @@
         }
     },
     {
-        "create_doc": "2026-12-08T14:21:32.863589+00:00",
+        "create_doc": "2026-12-14T18:21:41.004780+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [],
@@ -242628,10 +242628,34 @@
         }
     },
     {
-        "create_doc": "2026-12-14T14:36:47.474657+00:00",
+        "create_doc": "2026-12-14T18:04:02.891027+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/seanad"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3/amendment/numberedList/eng/b63b26d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
                 {
                     "amendmentList": {
                         "amendmentTypeUri": {
@@ -279396,7 +279420,7 @@
         }
     },
     {
-        "create_doc": "2026-12-14T16:19:01.131076+00:00",
+        "create_doc": "2026-12-14T18:01:57.297086+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -288283,10 +288307,34 @@
         }
     },
     {
-        "create_doc": "2026-12-14T14:36:47.474657+00:00",
+        "create_doc": "2026-12-14T18:04:02.891027+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/seanad"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3/amendment/numberedList/eng/b63b26d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
                 {
                     "amendmentList": {
                         "amendmentTypeUri": {
@@ -306291,7 +306339,7 @@
         }
     },
     {
-        "create_doc": "2026-12-14T16:19:01.131076+00:00",
+        "create_doc": "2026-12-14T18:01:57.297086+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
@@ -307213,10 +307261,34 @@
         }
     },
     {
-        "create_doc": "2026-12-14T14:36:47.474657+00:00",
+        "create_doc": "2026-12-14T18:04:02.891027+00:00",
         "bill": {
             "act": null,
             "amendmentLists": [
+                {
+                    "amendmentList": {
+                        "amendmentTypeUri": {
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/amendment-type/numberedList"
+                        },
+                        "chamber": {
+                            "showAs": "Seanad",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/def/seanad"
+                        },
+                        "date": "2026-12-15",
+                        "formats": {
+                            "pdf": {
+                                "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3/amendment/numberedList/eng/b63b26d-nl.pdf"
+                            },
+                            "xml": null
+                        },
+                        "showAs": "Numbered List [Seanad]",
+                        "stage": {
+                            "showAs": "Committee Stage",
+                            "uri": "https://data.oireachtas.ie/ie/oireachtas/bill/2026/63/seanad/3"
+                        },
+                        "stageNo": "3"
+                    }
+                },
                 {
                     "amendmentList": {
                         "amendmentTypeUri": {
