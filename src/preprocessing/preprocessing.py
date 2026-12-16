@@ -1,12 +1,13 @@
-from src.storage.storage import insert_cleaned_questions_mdb, storage_bills, storage_members, storage_votes
+from src.storage.storage import insert_cleaned_questions_mdb, storage_bills, storage_members, storage_votes, store_clean_debates
 from pathlib import Path
-from pymongo import MongoClient
+import csv
+import os
+from datetime import datetime, timezone
+from pymongo import MongoClient, errors
 import requests
 import pandas as pd
 import xml.etree.ElementTree as ET
 import json
-from src.preprocessing import clean_debates, transform_debates
-from src.storage import store_debates_mongo
 from src.utils.helpers import remove_html
 
 
@@ -21,12 +22,346 @@ raw_members = db["raw_members"]
 raw_votes = db["raw_votes"]
 
 ## - DEBATES PRE PROCESSING -##
+DEBATES_MONGO_URI = "mongodb://127.0.0.1:27018/?directConnection=true"
+DEBATES_DATABASE = "ask_the_dail"
+DEBATES_START_DATE = "2024-12-18"
+MIN_SPEECH_WORDS = 8
+DEBATES_ROOT_FOLDER = Path(__file__).resolve().parents[2]
+DEBATES_SPEECHES_FILE = DEBATES_ROOT_FOLDER / "data" / "processed" / "debates_speeches.json"
+DEBATES_QUALITY_FILE = DEBATES_ROOT_FOLDER / "results" / "outputs" / "debates_data_quality.csv"
+CHUNK_WORDS = 200
+MIN_CHUNK_WORDS = 50
+DEBATES_CHUNKS_FILE = DEBATES_ROOT_FOLDER / "data" / "processed" / "debates_chunks.json"
+
+CHAIR_LABELS = [
+    "An Ceann Comhairle",
+    "An Leas-Cheann Comhairle",
+    "An Cathaoirleach Gníomhach",
+    "An Cathaoirleach",
+    "An Leas-Chathaoirleach",
+    "Acting Chairperson"
+]
+
+
+def read_raw_sections():
+    client = MongoClient(DEBATES_MONGO_URI, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+        collection = client[DEBATES_DATABASE]["raw_debates"]
+        return list(collection.find({"date": {"$gte": DEBATES_START_DATE}}).sort("date", 1))
+    except errors.ServerSelectionTimeoutError:
+        print(f"Error: cannot reach MongoDB at {DEBATES_MONGO_URI}. Is the Docker container running?")
+        return []
+    finally:
+        client.close()
+
+
+def is_valid_date(text):
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def get_speeches(raw):
+    speeches = []
+    section = raw.get("section", {})
+    text_list = section.get("text")
+    if text_list is None:
+        text_list = []
+
+    for item in text_list:
+        if item.get("textType") == "speech":
+            speaker = None
+            if item.get("speaker") is not None:
+                speaker = item["speaker"].get("showAs")
+            speeches.append({"speaker": speaker, "text": item.get("text")})
+
+    if len(speeches) == 0:
+        speeches = raw.get("xml_speeches", [])
+    return speeches
+
+
+def validate_sections(raw_sections):
+    valid = []
+    rejected = 0
+    for raw in raw_sections:
+        if raw.get("_id") is None or not is_valid_date(raw.get("date")):
+            rejected += 1
+            continue
+        if len(get_speeches(raw)) == 0:
+            rejected += 1
+            continue
+        valid.append(raw)
+    return valid, rejected
+
+
+def flatten_speeches(sections):
+    speeches = []
+    for raw in sections:
+        section = raw.get("section", {})
+        position = 0
+        for speech in get_speeches(raw):
+            speeches.append({
+                "section_id": raw["_id"],
+                "date": raw["date"],
+                "house": raw.get("house"),
+                "chamber": raw.get("chamber"),
+                "title": section.get("showAs"),
+                "position": position,
+                "speaker": speech.get("speaker"),
+                "text": speech.get("text")
+            })
+            position += 1
+    return speeches
+
+
+def fix_broken_characters(text):
+    if "Ã" in text or "â€" in text:
+        try:
+            text = text.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return text
+
+
+def remove_speaker_label(text, speaker):
+    labels = list(CHAIR_LABELS)
+    if speaker:
+        labels.append(f"Deputy {speaker}")
+        labels.append(f"Senator {speaker}")
+        labels.append(speaker)
+
+    for label in labels:
+        if text.startswith(label + " "):
+            text = text[len(label) + 1:]
+            if text.startswith("("):
+                end = text.find(")")
+                if end != -1:
+                    text = text[end + 1:]
+            return text.strip()
+    return text
+
+
+def clean_text(text, speaker):
+    text = fix_broken_characters(text)
+    text = " ".join(text.split())
+    text = remove_speaker_label(text, speaker)
+    return text
+
+
+def clean_speeches(speeches):
+    cleaned = []
+    missing = 0
+    changed = 0
+    for speech in speeches:
+        text = speech.get("text")
+        if text is None or text.strip() == "":
+            missing += 1
+            continue
+
+        new_text = clean_text(text, speech.get("speaker"))
+        if new_text != text:
+            changed += 1
+
+        speech["text"] = new_text
+        cleaned.append(speech)
+    return cleaned, missing, changed
+
+
+def remove_short_speeches(speeches):
+    kept = []
+    removed = 0
+    for speech in speeches:
+        word_count = len(speech["text"].split())
+        if word_count < MIN_SPEECH_WORDS:
+            removed += 1
+            continue
+        speech["word_count"] = word_count
+        kept.append(speech)
+    return kept, removed
+
+
+def remove_duplicates(speeches):
+    kept = []
+    seen = set()
+    removed = 0
+    for speech in speeches:
+        key = (speech["section_id"], speech["speaker"], speech["text"].lower())
+        if key in seen:
+            removed += 1
+            continue
+        seen.add(key)
+        kept.append(speech)
+    return kept, removed
+
+
+def save_speeches(speeches):
+    os.makedirs(DEBATES_SPEECHES_FILE.parent, exist_ok=True)
+    with open(DEBATES_SPEECHES_FILE, "w", encoding="utf-8") as file:
+        json.dump(speeches, file, indent=4, ensure_ascii=False)
+    print(f"Saved {len(speeches)} clean speeches to {DEBATES_SPEECHES_FILE}")
+
+
+def save_quality_report(rows):
+    os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
+    with open(DEBATES_QUALITY_FILE, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["step", "records_before", "records_after", "note"])
+        for row in rows:
+            writer.writerow(row)
+    print(f"Saved the data-quality table to {DEBATES_QUALITY_FILE}")
+
+
+def clean_debates():
+    quality = []
+
+    raw_sections = read_raw_sections()
+    if len(raw_sections) == 0:
+        print("No raw debate sections found. Run the debates ingestion and storage first.")
+        return
+    print(f"Retrieved {len(raw_sections)} raw debate sections from MongoDB")
+
+    sections, rejected = validate_sections(raw_sections)
+    quality.append(["validate", len(raw_sections), len(sections),
+                    f"{rejected} sections with no ID, a bad date or no speech text"])
+
+    speeches = flatten_speeches(sections)
+    quality.append(["flatten", len(sections), len(speeches), "one record per speech"])
+
+    before = len(speeches)
+    speeches, missing, changed = clean_speeches(speeches)
+    quality.append(["clean text", before, len(speeches),
+                    f"{missing} speeches with no text; {changed} texts tidied"])
+
+    before = len(speeches)
+    speeches, removed = remove_short_speeches(speeches)
+    quality.append(["short interjections", before, len(speeches),
+                    f"{removed} speeches under {MIN_SPEECH_WORDS} words"])
+
+    before = len(speeches)
+    speeches, removed = remove_duplicates(speeches)
+    quality.append(["duplicates", before, len(speeches),
+                    f"{removed} repeated speeches"])
+
+    print()
+    for row in quality:
+        print(f"{row[0]}: {row[1]} -> {row[2]} ({row[3]})")
+    print()
+
+    save_speeches(speeches)
+    save_quality_report(quality)
+
+
+def load_speeches():
+    if not os.path.exists(DEBATES_SPEECHES_FILE):
+        print(f"Error: {DEBATES_SPEECHES_FILE} not found. Run clean_debates first.")
+        return []
+    with open(DEBATES_SPEECHES_FILE, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def group_by_section(speeches):
+    sections = {}
+    for speech in speeches:
+        section_id = speech["section_id"]
+        if section_id not in sections:
+            sections[section_id] = []
+        sections[section_id].append(speech)
+    return sections
+
+
+def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
+    return {
+        "_id": f"{first_speech['section_id']}#{chunk_no}",
+        "section_id": first_speech["section_id"],
+        "date": first_speech["date"],
+        "house": first_speech["house"],
+        "chamber": first_speech["chamber"],
+        "title": first_speech["title"],
+        "speakers": "; ".join(speakers),
+        "text": " ".join(words),
+        "chunk_no": chunk_no,
+        "word_count": len(words),
+        "cleaned_at": cleaned_at
+    }
+
+
+def chunk_section(section_speeches, cleaned_at):
+    chunks = []
+    words = []
+    speakers = []
+    first_speech = section_speeches[0]
+
+    for speech in section_speeches:
+        for word in speech["text"].split():
+            words.append(word)
+            if speech["speaker"] and speech["speaker"] not in speakers:
+                speakers.append(speech["speaker"])
+
+            if len(words) == CHUNK_WORDS:
+                chunk_no = len(chunks) + 1
+                chunks.append(build_chunk(first_speech, words, speakers, chunk_no, cleaned_at))
+                words = []
+                speakers = []
+
+    if len(words) > 0:
+        if len(words) < MIN_CHUNK_WORDS and len(chunks) > 0:
+            last_chunk = chunks[-1]
+            last_chunk["text"] = last_chunk["text"] + " " + " ".join(words)
+            last_chunk["word_count"] = last_chunk["word_count"] + len(words)
+        else:
+            new_chunk = build_chunk(first_speech, words, speakers, len(chunks) + 1, cleaned_at)
+            chunks.append(new_chunk)
+    return chunks
+
+
+def make_chunks(speeches):
+    cleaned_at = datetime.now(timezone.utc).isoformat()
+    sections = group_by_section(speeches)
+
+    all_chunks = []
+    for section_id in sections:
+        all_chunks.extend(chunk_section(sections[section_id], cleaned_at))
+    return all_chunks
+
+
+def save_debate_chunks_file(chunks):
+    os.makedirs(DEBATES_CHUNKS_FILE.parent, exist_ok=True)
+    with open(DEBATES_CHUNKS_FILE, "w", encoding="utf-8") as file:
+        json.dump(chunks, file, indent=4, ensure_ascii=False)
+    print(f"Saved {len(chunks)} chunks to {DEBATES_CHUNKS_FILE}")
+
+
+def add_to_quality_report(speech_count, chunk_count):
+    os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
+    with open(DEBATES_QUALITY_FILE, "a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        row = ["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"]
+        writer.writerow(row)
+
+
+def transform_debates():
+    speeches = load_speeches()
+    if len(speeches) == 0:
+        return
+    print(f"Loaded {len(speeches)} clean speeches")
+
+    chunks = make_chunks(speeches)
+    print(f"{len(speeches)} speeches -> {len(chunks)} chunks of up to {CHUNK_WORDS} words")
+
+    save_debate_chunks_file(chunks)
+    add_to_quality_report(len(speeches), len(chunks))
+
+
 def process_debates():
-    clean_debates.main()
-    transform_debates.main()
+    clean_debates()
+    transform_debates()
+
 
 def store_processed_debates():
-    store_debates_mongo.main()
+    store_clean_debates()
 
 
 ## - BILLS PRE PROCESSING -##
@@ -386,4 +721,4 @@ def save_cleaned_votes_json():
     
 def store_processed_votes():
     save_cleaned_votes_json()
-    storage_votes()
+    storage_votes()

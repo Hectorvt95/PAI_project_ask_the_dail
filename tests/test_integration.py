@@ -2,16 +2,16 @@ import pytest
 from pymongo import MongoClient, errors
 from sentence_transformers import SentenceTransformer
 
-from src.analysis import semantic_search
+from src.analysis import evaluate
 
 
 def get_database():
-    client = MongoClient(semantic_search.MONGO_URI, serverSelectionTimeoutMS=3000)
+    client = MongoClient(evaluate.MONGO_URI, serverSelectionTimeoutMS=3000)
     try:
         client.admin.command("ping")
     except errors.ServerSelectionTimeoutError:
         pytest.skip("MongoDB is not running, so the integration tests were skipped")
-    return client[semantic_search.DATABASE_NAME]
+    return client[evaluate.DATABASE_NAME]
 
 
 # Test 7: stored debate chunks can be read back with their embeddings
@@ -26,8 +26,8 @@ def test_chunks_are_stored_with_embeddings():
 # Test 8: semantic search uses the stored data and returns results
 def test_semantic_search_returns_results():
     db = get_database()
-    model = SentenceTransformer(semantic_search.MODEL_NAME)
-    results = semantic_search.semantic_search(db["clean_debates"], model, "rent pressure zones")
+    model = SentenceTransformer(evaluate.MODEL_NAME)
+    results = evaluate.semantic_search(db["clean_debates"], model, "rent pressure zones")
 
     assert len(results) == 5
     assert "title" in results[0]

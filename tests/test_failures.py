@@ -1,6 +1,6 @@
 import pytest
 
-from src.preprocessing import clean_debates
+from src.preprocessing import preprocessing
 from src.utils.exceptions import QueryValidationError
 from src.utils.validations import validate_query
 
@@ -13,6 +13,6 @@ def test_empty_query_is_rejected():
 
 # Test 6: bad dates are rejected and good dates pass
 def test_is_valid_date():
-    assert clean_debates.is_valid_date("2025-01-31") == True
-    assert clean_debates.is_valid_date("2025-13-45") == False
-    assert clean_debates.is_valid_date(None) == False
+    assert preprocessing.is_valid_date("2025-01-31") == True
+    assert preprocessing.is_valid_date("2025-13-45") == False
+    assert preprocessing.is_valid_date(None) == False
