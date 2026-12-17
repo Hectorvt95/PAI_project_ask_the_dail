@@ -12,4 +12,4 @@ for doc_type in ["Debate", "Q/A", "Bill"]:
         print("   no embedded record found")
     else:
         first = doc["embedding"][0]
-        print("   first item is a", type(first).__name__, "- length:", len(doc["embedding"]))
+        print("  first item is a", type(first).__name__, "- length:", len(doc["embedding"]))

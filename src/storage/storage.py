@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import json
 import numpy as np
@@ -57,7 +58,6 @@ def split_into_sections(records):
 
     return sections
 
-
 def save_sections_to_mongo(sections):
     client = MongoClient(DEBATES_MONGO_URI, serverSelectionTimeoutMS=5000)
     try:
@@ -83,7 +83,6 @@ def save_sections_to_mongo(sections):
     finally:
         client.close()
 
-
 def storage_raw_debates():
     try:
         with open(debates_raw_json, "r", encoding="utf-8") as file:
@@ -99,14 +98,12 @@ def storage_raw_debates():
     print(f"Split {len(records)} debate days into {len(sections)} debate sections")
     save_sections_to_mongo(sections)
 
-
 def load_debate_chunks():
     if not os.path.exists(DEBATES_CHUNKS_FILE):
         print(f"Error: {DEBATES_CHUNKS_FILE} not found. Run the debates preprocessing first.")
         return []
     with open(DEBATES_CHUNKS_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
-
 
 def save_debate_chunks(collection, chunks):
     deleted = collection.delete_many({})
@@ -115,13 +112,11 @@ def save_debate_chunks(collection, chunks):
     collection.insert_many(chunks)
     print(f"Inserted {collection.count_documents({})} chunks into clean_debates")
 
-
 def create_debate_indexes(collection):
     collection.create_index("date")
     collection.create_index("speakers")
     collection.create_index([("title", "text"), ("text", "text")], name="title_text")
     print("Created indexes on date, speakers, and a text index on title + text")
-
 
 def show_debate_example_queries(collection):
     print("\n1. Number of chunks from 2025 onwards:")
@@ -148,7 +143,6 @@ def show_debate_example_queries(collection):
     for chunk in results:
         pprint.pprint(chunk)
 
-
 def store_clean_debates():
     chunks = load_debate_chunks()
     if len(chunks) == 0:
@@ -165,7 +159,6 @@ def store_clean_debates():
         print(f"Error: cannot reach MongoDB at {DEBATES_MONGO_URI}. Is the Docker container running?")
     finally:
         client.close()
-
 
 ## - BILLS STORAGE -##
 bills_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "bills.json"
@@ -216,7 +209,6 @@ def storage_raw_bills():
     else:
          print(f"No records have been loaded from json file")
 
-
 def storage_bills():
     print("--------saving  cleaned records from json to Mongo--------")
 
@@ -231,7 +223,7 @@ def storage_bills():
 
     for raw in cleaned_data_records:
         _id = raw.get("_id")
-       
+
         result = bills.update_one(
             {"_id": _id},
             {"$set": raw},
@@ -249,7 +241,7 @@ def storage_bills():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-        
+
 
 ## - QUESTIONS STORAGE - ##
 questions_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "questions.json"
@@ -270,106 +262,33 @@ def storage_raw_questions():
         return
 
     number_id = 0
+    fetched_at = datetime.now(timezone.utc).isoformat()
     for question in raw_data_questions:
         _id = number_id
-        questions = question.get("question",{}) #it gives back all the dictionaries
-
-        date = questions.get("date", None)
-        uri_question = questions.get("uri", None)
-
-        debateSection = questions.get("debateSection", {}) #gives dictionary of deb section
-        formats = debateSection.get("formats", {})
-        pdf = formats.get("pdf", None)
-        formats_xml = formats.get("xml",{}).get("uri", None)
-
-        debateSectionId = debateSection.get("debateSectionId", None)
-        debateSection_uri = debateSection.get("uri", None)
-        debateSection_showAs = debateSection.get("showAs", None)
-
-        to = questions.get("to", {})
-        roleType = to.get("roleType", None)
-        to_showAs = to.get("showAs", None)
-        to_uri = to.get("uri", None)
-        roleCode = to.get("roleCode", None)
-
-        questionNumber = questions.get("questionNumber", None)
-        question_showAs = questions.get("showAs", None)
-        questionType = questions.get("questionType", None)
-
-        house= questions.get("house", {})
-        house_uri = house.get("uri", None)
-        chamberType = house.get("chamberType", None)
-        committeeCode = house.get("committeeCode", None)
-        house_showAs = house.get("showAs", None)
-        houseNo = house.get("houseNo", None)
-        houseCode = house.get("houseCode", None)
-
-        by = questions.get("by", {})
-        by_showAs = by.get("showAs", None)
-        memberCode = by.get("memberCode", None)
-        by_uri = by.get("uri", None)
-
-        #based on the original structure of the retrived API, I designed a blueprint of how the questions looks raw
-        question = {
-            "_id": _id,
-            "date": date,
-            "uri": uri_question,
-            "debateSection": {
-                "debateSectionId" : debateSectionId,
-                "showAs": debateSection_showAs,
-                "formats":{
-                    "pdf" : pdf,
-                    "xml" : {
-                        "uri": formats_xml
-                    }
-                },
-                "uri": debateSection_uri
-            },
-            "to": {
-                "roleType": roleType,
-                "showAs": to_showAs,
-                "uri": to_uri,
-                "roleCode": roleCode
-            },
-            "questionNumber": questionNumber,
-            "showAs": question_showAs,
-            "questionType": questionType,
-            "house": {
-                "showAs": house_showAs,
-                "committeeCode": committeeCode,
-                "chamberType":chamberType,
-                "houseNo": houseNo,
-                "houseCode": houseCode,
-                "uri": house_uri
-            },
-            "by": {
-                "showAs": by_showAs,
-                "memberCode": memberCode,
-                "uri": by_uri
-            }
-        }
-
+        question.update({"fetched_at": fetched_at})
         result = raw_questions.update_one(
             {"_id": _id},
             {"$set": question},
             upsert=True)
-        number_id +=1
+        number_id += 1
 
         if result.upserted_id:
-            #print(result.acknowledged)
-            print(f"New question inserted, id: {number_id} - {result.acknowledged}" )
+            # print(result.acknowledged)
+            print(f"New question inserted, id: {number_id} - {result.acknowledged}")
         elif result.modified_count:
             print(f"Existing question updated, id: {number_id}")
         else:
             print(f"Question id-{number_id} already exists without changes")
 
+
 def insert_cleaned_questions_mdb(df):
-    for i,record in df.iterrows():
+    cleaned_at = datetime.now(timezone.utc).isoformat()
+    for i, record in df.iterrows():
         _id = df.at[i,"_id"]
         date = df.at[i,"date"]
         uri = df.at[i,"uri"]
-        debateSectionUri = df.at[i,"debateSectionUri"]
-        questionNumber = df.at[i,"questionNumber"]
+        debateSectionUri = df.at[i,"debate_section_uri"]
+        questionNumber = df.at[i,"question_number"]
         dail_number = df.at[i,"dail_number"]
         debateId = df.at[i,"debate_id"]
         topic = df.at[i,"topic"]
@@ -383,20 +302,21 @@ def insert_cleaned_questions_mdb(df):
 
         question = {
             "_id": _id,
+            "cleaned_at": cleaned_at,
             "date": date,
             "uri": uri,
-            "debateSectionUri": debateSectionUri,
-            "debateId": debateId,
-            "questionNumber": questionNumber,
+            "debate_section_uri": debateSectionUri,
+            "debate_id": debateId,
+            "question_number": questionNumber,
             "dail_number": dail_number,
             "topic": topic,
-            "departmentMinister": departmentMinister,
+            "department_minister": departmentMinister,
             "deputy": deputy,
-            "deputyCode": deputyCode,
+            "deputy_code": deputyCode,
             "house": house,
-            "questionText": questionText,
-            "answerText": answerText,
-            "answerBy": answerBy
+            "question_text": questionText,
+            "answer_text": answerText,
+            "answer_by": answerBy
         }
 
         #This correct a small error handling numbers, when we transform numbers, they return np.int64 instead
@@ -468,7 +388,7 @@ def storage_raw_members():
     else:
          print(f"No records have been loaded from json file")
 
-      
+
 def storage_members():
     print("--------saving  cleaned records from json to Mongo--------")
 
@@ -501,7 +421,7 @@ def storage_members():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-    
+
 
 ## - VOTES STORAGE -##
 votes_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "votes.json"
@@ -544,7 +464,7 @@ def storage_raw_votes():
     print(f"{len(raw_data_records)} records have been collected from json file")
 
     truncate_raw_votes()
-    
+
     if len(raw_data_records) > 0:
         result = raw_votes.insert_many(raw_data_records)
         print(f"Summary: {len(result.inserted_ids)} records have been inserted")
@@ -585,4 +505,5 @@ def storage_votes():
             duplicated_count = duplicated_count + 1
 
     print(f"Summary: {inserted_count} records have been inserted, {updated_count} records have been updated and {duplicated_count} without changes")
-    
+
+

@@ -4,6 +4,7 @@ from src.preprocessing import preprocessing
 from src.preprocessing import processing
 from src.services import ai_component
 from src.services import search_service
+from src.analysis import evaluate_search
 
 
 def main ():
@@ -73,16 +74,12 @@ def main ():
     #run the AI model - Embeddings and index
     print("PREPARING THE EMBEDDINGS IN MONGO STARTED ****************** --------------------")
     ai_component.prepare_vector_search()
+    ai_component.create_vector_index()
     print("MODEL IS READY ****************** --------------------\n\n")
-
 
     #evaluate it and save results
     #evaluate_search()
 
-
-
-
-
-
 if __name__ == "__main__":
     main()
+

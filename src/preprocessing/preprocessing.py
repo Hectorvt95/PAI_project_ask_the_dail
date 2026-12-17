@@ -8,6 +8,7 @@ import requests
 import pandas as pd
 import xml.etree.ElementTree as ET
 import json
+from datetime import datetime, timezone
 from src.utils.helpers import remove_html
 
 
@@ -55,14 +56,12 @@ def read_raw_sections():
     finally:
         client.close()
 
-
 def is_valid_date(text):
     try:
         datetime.strptime(text, "%Y-%m-%d")
         return True
     except (TypeError, ValueError):
         return False
-
 
 def get_speeches(raw):
     speeches = []
@@ -82,7 +81,6 @@ def get_speeches(raw):
         speeches = raw.get("xml_speeches", [])
     return speeches
 
-
 def validate_sections(raw_sections):
     valid = []
     rejected = 0
@@ -95,7 +93,6 @@ def validate_sections(raw_sections):
             continue
         valid.append(raw)
     return valid, rejected
-
 
 def flatten_speeches(sections):
     speeches = []
@@ -116,7 +113,6 @@ def flatten_speeches(sections):
             position += 1
     return speeches
 
-
 def fix_broken_characters(text):
     if "Ã" in text or "â€" in text:
         try:
@@ -124,7 +120,6 @@ def fix_broken_characters(text):
         except (UnicodeEncodeError, UnicodeDecodeError):
             pass
     return text
-
 
 def remove_speaker_label(text, speaker):
     labels = list(CHAIR_LABELS)
@@ -143,13 +138,11 @@ def remove_speaker_label(text, speaker):
             return text.strip()
     return text
 
-
 def clean_text(text, speaker):
     text = fix_broken_characters(text)
     text = " ".join(text.split())
     text = remove_speaker_label(text, speaker)
     return text
-
 
 def clean_speeches(speeches):
     cleaned = []
@@ -169,7 +162,6 @@ def clean_speeches(speeches):
         cleaned.append(speech)
     return cleaned, missing, changed
 
-
 def remove_short_speeches(speeches):
     kept = []
     removed = 0
@@ -181,7 +173,6 @@ def remove_short_speeches(speeches):
         speech["word_count"] = word_count
         kept.append(speech)
     return kept, removed
-
 
 def remove_duplicates(speeches):
     kept = []
@@ -196,13 +187,11 @@ def remove_duplicates(speeches):
         kept.append(speech)
     return kept, removed
 
-
 def save_speeches(speeches):
     os.makedirs(DEBATES_SPEECHES_FILE.parent, exist_ok=True)
     with open(DEBATES_SPEECHES_FILE, "w", encoding="utf-8") as file:
         json.dump(speeches, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(speeches)} clean speeches to {DEBATES_SPEECHES_FILE}")
-
 
 def save_quality_report(rows):
     os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
@@ -212,7 +201,6 @@ def save_quality_report(rows):
         for row in rows:
             writer.writerow(row)
     print(f"Saved the data-quality table to {DEBATES_QUALITY_FILE}")
-
 
 def clean_debates():
     quality = []
@@ -253,14 +241,12 @@ def clean_debates():
     save_speeches(speeches)
     save_quality_report(quality)
 
-
 def load_speeches():
     if not os.path.exists(DEBATES_SPEECHES_FILE):
         print(f"Error: {DEBATES_SPEECHES_FILE} not found. Run clean_debates first.")
         return []
     with open(DEBATES_SPEECHES_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
-
 
 def group_by_section(speeches):
     sections = {}
@@ -270,7 +256,6 @@ def group_by_section(speeches):
             sections[section_id] = []
         sections[section_id].append(speech)
     return sections
-
 
 def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
     return {
@@ -286,7 +271,6 @@ def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
         "word_count": len(words),
         "cleaned_at": cleaned_at
     }
-
 
 def chunk_section(section_speeches, cleaned_at):
     chunks = []
@@ -316,7 +300,6 @@ def chunk_section(section_speeches, cleaned_at):
             chunks.append(new_chunk)
     return chunks
 
-
 def make_chunks(speeches):
     cleaned_at = datetime.now(timezone.utc).isoformat()
     sections = group_by_section(speeches)
@@ -326,13 +309,11 @@ def make_chunks(speeches):
         all_chunks.extend(chunk_section(sections[section_id], cleaned_at))
     return all_chunks
 
-
 def save_debate_chunks_file(chunks):
     os.makedirs(DEBATES_CHUNKS_FILE.parent, exist_ok=True)
     with open(DEBATES_CHUNKS_FILE, "w", encoding="utf-8") as file:
         json.dump(chunks, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(chunks)} chunks to {DEBATES_CHUNKS_FILE}")
-
 
 def add_to_quality_report(speech_count, chunk_count):
     os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
@@ -340,7 +321,6 @@ def add_to_quality_report(speech_count, chunk_count):
         writer = csv.writer(file)
         row = ["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"]
         writer.writerow(row)
-
 
 def transform_debates():
     speeches = load_speeches()
@@ -354,15 +334,13 @@ def transform_debates():
     save_debate_chunks_file(chunks)
     add_to_quality_report(len(speeches), len(chunks))
 
-
 def process_debates():
+
     clean_debates()
     transform_debates()
 
-
 def store_processed_debates():
     store_clean_debates()
-
 
 ## - BILLS PRE PROCESSING -##
 def save_cleaned_bills_json():
@@ -431,55 +409,63 @@ def save_cleaned_bills_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{len(cleaned_records)} bills have been saved at {cleaned_file}")
-    
 def store_processed_bills():
     save_cleaned_bills_json()
     storage_bills()
-
 
 ## - QUESTIONS PRE PROCESSING - ##
 def retrieve_preprocessed_questions():
 
     raw_records_questions = list(raw_questions.find({}, {})) #to get all the records inside a list from the first record, no filters and no exclusions
     #len(raw_records_questions) #this is a list of dictionaries with all the raw questions
+    print(f"Raw records questions: {len(raw_records_questions)}")
 
     df = pd.json_normalize(raw_records_questions, sep="_") #this will flatten the whole nested elements
-    df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
-    df["showAs"] = df["showAs"].str.strip() #to remove the extra spaces before and after the
+
+    #print(df.columns.tolist())
+    #fast checkup if there is any duplicated item - uri as its the primary key
+    duplicated = df["question_uri"].duplicated().sum()
+    if duplicated > 0:
+        print(f"A count of {duplicated} duplicates were extracted from the raw questions")
+        df = df.drop_duplicates(subset="question_uri")
+
+    #df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
+    df["question_showAs"] = df["question_showAs"].str.strip() #to remove the extra spaces before and after the
 
     #selection of the columns we want to drop as we dont need them to be in the database
-    cols_drop = ["questionType", "to_roleType", "to_uri","to_roleCode", "house_showAs", "house_committeeCode", "house_chamberType",  "house_uri","by_uri"]
+    cols_drop = [
+        "question_questionType","question_to_roleType","question_to_uri","question_to_roleCode",
+        "question_house_showAs","question_house_committeeCode","question_house_chamberType",
+        "question_house_uri","question_by_uri"]
     df_selected = df.drop(columns=cols_drop).copy()
 
     #re ordering of all the cols to have a better structure
-    cols_order = ["_id","date", "uri", "debateSection_uri","questionNumber",
-                  "house_houseNo","debateSection_debateSectionId","debateSection_showAs",
-                  "to_showAs","by_showAs","by_memberCode","house_houseCode","showAs",
-                  "debateSection_formats_xml_uri"]
-    df_selected = df_selected[cols_order]
+    cols_order = [
+        "_id","question_date","question_uri", "question_debateSection_uri","question_questionNumber","question_house_houseNo",
+        "question_debateSection_debateSectionId","question_debateSection_showAs","question_to_showAs",
+        "question_by_showAs", "question_by_memberCode","question_house_houseCode","question_showAs",
+        "question_debateSection_formats_xml_uri"]
+
+    df_selected = df_selected[cols_order].copy()
 
     #re naming the cols to better understand what they contain
     df_selected = df_selected.rename(columns={
-        "house_houseNo" : "dail_number",
-        "uri" : "uri",
-        "debateSection_uri" : "debateSectionUri",
-        "debateSection_debateSectionId": "debate_id",
-        "debateSection_showAs": "topic",
-        "to_showAs": "department_minister",
-        "by_showAs": "deputy",
-        "by_memberCode": "deputy_code",
-        "house_houseCode": "house",
-        "showAs": "question_text",
-        "debateSection_formats_xml_uri" : "answer_xml_url"
+        "question_date": "date",
+        "question_uri": "uri",
+        "question_questionNumber": "question_number",
+        "question_house_houseNo": "dail_number",
+        "question_debateSection_uri": "debate_section_uri",
+        "question_debateSection_debateSectionId": "debate_id",
+        "question_debateSection_showAs": "topic",
+        "question_to_showAs": "department_minister",
+        "question_by_showAs": "deputy",
+        "question_by_memberCode": "deputy_code",
+        "question_house_houseCode": "house",
+        "question_showAs": "question_text",
+        "question_debateSection_formats_xml_uri": "answer_xml_url"
     })
 
-    #fast checkup if there is any duplicated item
-    duplicated = df_selected["uri"].duplicated().sum()
-    if duplicated > 0:
-        print(f"A count of {duplicated} duplicates were extracted from the cleaned questions")
-        df_selected = df_selected.drop_duplicates(subset="uri")
-
-    print(f"A random subset of {len(df_selected)} questions has been created")
+    print(f"A Set of {len(df_selected)} questions has been created")
     return df_selected
 
 def extract_answers(df_selected):
@@ -555,13 +541,14 @@ def clean_answers(df):
 
 def save_cleaned_questions_json(df):
     cleaned_questions = []
+    cleaned_at = datetime.now(timezone.utc).isoformat()
     for i, record in df.iterrows():
         _id = df.at[i, "_id"]
         date = df.at[i, "date"]
         uri = df.at[i, "uri"]
-        debateSectionUri = df.at[i, "debateSectionUri"]
+        debateSectionUri = df.at[i, "debate_section_uri"]
         debateId = df.at[i, "debate_id"]
-        questionNumber = df.at[i, "questionNumber"]
+        questionNumber = df.at[i, "question_number"]
         dail_number = df.at[i, "dail_number"]
         topic = df.at[i, "topic"]
         departmentMinister = df.at[i, "department_minister"]
@@ -574,20 +561,21 @@ def save_cleaned_questions_json(df):
 
         question = {
             "_id": int(_id),
+            "cleaned_at": cleaned_at,
             "date": date,
             "uri": uri,
-            "debateSectionUri": debateSectionUri,
-            "questionNumber": questionNumber,
-            "debateId": debateId,
+            "debate_section_uri": debateSectionUri,
+            "question_number": questionNumber,
+            "debate_id": debateId,
             "dail_number": dail_number,
             "topic": topic,
-            "departmentMinister": departmentMinister,
+            "department_minister": departmentMinister,
             "deputy": deputy,
-            "deputyCode": deputyCode,
+            "deputy_code": deputyCode,
             "house": house,
-            "questionText": questionText,
-            "answerText": answerText,
-            "answerBy": answerBy
+            "question_text": questionText,
+            "answer_text": answerText,
+            "answer_by": answerBy
         }
         cleaned_questions.append(question)
     questions_cleaned_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "questions_cleaned.json"
@@ -605,6 +593,7 @@ def process_questions():
 def store_processed_questions(df):
     save_cleaned_questions_json(df)
     insert_cleaned_questions_mdb(df)
+
 
 ## - MEMBERS PRE PROCESSING -##
 def save_cleaned_members_json():
@@ -646,7 +635,6 @@ def save_cleaned_members_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{len(cleaned_records)} members have been saved at {cleaned_file}")
-    
 def store_processed_members():
     save_cleaned_members_json()
     storage_members()
@@ -742,7 +730,6 @@ def save_cleaned_votes_json():
         json.dump(cleaned_records, file, indent=4, default=str)
 
     print(f"{division_count} divisions flattened into {len(cleaned_records)} member votes, saved at {cleaned_file}")
-    
 def store_processed_votes():
     save_cleaned_votes_json()
-    storage_votes()
+    storage_votes()

@@ -6,11 +6,13 @@ import json
 import time
 
 from src.utils import config
-from src.utils.helpers import get_with_retry
+from src.utils.helpers import get_with_retry, ApiError
 import os
 from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 from pymongo import MongoClient, errors
+
+
 
 ## - DEBATES INGESTION -##
 DEBATES_API_URL = "https://api.oireachtas.ie/v1/debates"
@@ -212,7 +214,6 @@ def execute_ingestion_debates_xml():
     finally:
         client.close()
 
-
 ## - BILLS INGESTION -##
 bills_json_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "bills.json"
 bills_all_records = []
@@ -224,7 +225,6 @@ def fetch_bills(start_date, end_date, session=None):
         return
 
     _fetch_bills(start_date, end_date, session)
-
 
 def _fetch_bills(start_date, end_date, session):
     BASE_URL = f"{config.API_BASE}/legislation"
@@ -274,15 +274,20 @@ def execute_ingestion_bills():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_bills(start_date, end_date, session=session)
+                try:
+                    fetch_bills(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(bills_all_records)} bills collected")
 
     #save collected records
     with open(bills_json_file, "w") as file:
         json.dump(bills_all_records, file, indent=4)
-
-
 
 ## - QUESTIONS INGESTION - ##
 all_questions = []
@@ -344,6 +349,7 @@ def execute_ingestion_questions():
                 print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
                 return
     print("Total questions collected:", len(all_questions))
+
 
 # members (extra)
 members_file = Path(__file__).resolve().parents[2]/ "data" / "raw" / "members.json"
@@ -407,7 +413,14 @@ def execute_ingestion_members():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_members(start_date, end_date, session=session)
+                try:
+                    fetch_members(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(all_members)} members collected")
 
@@ -479,7 +492,14 @@ def execute_ingestion_votes():
     with requests.Session() as session:
         for date in dates.dates:
             for start_date, end_date in date:
-                fetch_votes(start_date, end_date, session=session)
+                try:
+                    fetch_votes(start_date, end_date, session=session)
+                except requests.exceptions.ConnectionError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
+                except ApiError as e:
+                    print(f"No connection with api.oireachtas.ie; stopping fetch: {e}")
+                    return
 
     print(f"Total {len(all_votes)} votes collected")
 

@@ -9,13 +9,13 @@ from src.preprocessing import processing
 
 def main():
     #Fetch from API and save the response as a JSON
-    #ingestion.execute_ingestion_questions()
+    ingestion.execute_ingestion_questions()
 
     #Check if MongoDB is running in Docker.
-    #connection_check_mongo()
+    connection_check_mongo()
 
     #Insert questions into MongoDB
-    #storage.storage_raw_questions()
+    storage.storage_raw_questions()
 
     #now we will select the information we need from each question element
     #first this following .py will create a dataframe out of the db, which will select specific cols from the entire
