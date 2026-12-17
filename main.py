@@ -1,7 +1,6 @@
 from sentence_transformers import SentenceTransformer
 from pymongo import MongoClient
 
-from analysis import debates_exploratory
 
 model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 

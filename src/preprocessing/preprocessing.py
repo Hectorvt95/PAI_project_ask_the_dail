@@ -417,6 +417,16 @@ def save_cleaned_bills_json():
             "debates": debates
         })    
         
+    #===== Remove duplicate bills (the raw download contains some bills more than once) =========
+    unique_records = {}
+    for record in cleaned_records:
+        if record["_id"] not in unique_records:
+            unique_records[record["_id"]] = record
+
+    removed = len(cleaned_records) - len(unique_records)
+    cleaned_records = list(unique_records.values())
+    print(f"{removed} duplicate bills removed, {len(cleaned_records)} unique bills kept")
+
     with open(cleaned_file, "w") as file:
         json.dump(cleaned_records, file, indent=4, default=str)
 
@@ -648,6 +658,7 @@ def save_cleaned_votes_json():
     
     raw_records = raw_votes.find({})
     cleaned_records = []
+    division_count = 0
 
     for raw in raw_records:
     
@@ -670,35 +681,41 @@ def save_cleaned_votes_json():
         #=== get members with votes = Yes
         for member in votes_yes.get("members") or []:
             memberCode = member.get("member", {}).get("memberCode")
+            memberName = member.get("member", {}).get("showAs", "").strip().rstrip(".")
 
             all_votes.append({
                 "member_code": memberCode,
+                "member_name": memberName,
                 "vote": "Yes"
             })
         
         #=== get members with votes = No
         for member in votes_no.get("members") or []:
             memberCode = member.get("member", {}).get("memberCode")
+            memberName = member.get("member", {}).get("showAs", "").strip().rstrip(".")
 
             all_votes.append({
                 "member_code": memberCode,
+                "member_name": memberName,
                 "vote": "No"
             })
 
         #=== get members with votes = Abstain
         for member in votes_abstain.get("members") or []:
             memberCode = member.get("member", {}).get("memberCode")
+            memberName = member.get("member", {}).get("showAs", "").strip().rstrip(".")
 
             all_votes.append({
                 "member_code": memberCode,
+                "member_name": memberName,
                 "vote": "Abstain"
             })
 
-        cleaned_records.append({
-                "_id": _id,
+        #=== one record per member vote (flattened): the division details are copied onto each vote
+        division_details = {
                 "vote_id": division.get("voteId"),
                 "isBill": division.get("isBill"),
-                "uri": division.get("uri"),
+                "division_uri": division.get("uri"),
                 "date": division.get("date"),
                 "house": house.get("houseCode"),
                 "house_number": house.get("houseNo"),
@@ -707,17 +724,24 @@ def save_cleaned_votes_json():
                 "debate_id": debate.get("uri"),
                 "debate_section": debate.get("debateSection"),
                 "debate_title": debate.get("showAs"),
-                "tallies_count": len(tallies),
                 "vote_count_yes": votes_yes.get("tally", 0),
                 "vote_count_no": votes_no.get("tally", 0),
-                "vote_count_abstain": votes_abstain.get("tally", 0),
-                "votes": all_votes
-            })    
+                "vote_count_abstain": votes_abstain.get("tally", 0)
+            }
+
+        for member_vote in all_votes:
+            record = {"_id": f"{_id}_{member_vote['member_code']}"}
+            record.update(division_details)
+            record["member_code"] = member_vote["member_code"]
+            record["member_name"] = member_vote["member_name"]
+            record["vote"] = member_vote["vote"]
+            cleaned_records.append(record)
+        division_count = division_count + 1    
     
     with open(cleaned_file, "w") as file:
         json.dump(cleaned_records, file, indent=4, default=str)
 
-    print(f"{len(cleaned_records)} votes have been saved at {cleaned_file}")
+    print(f"{division_count} divisions flattened into {len(cleaned_records)} member votes, saved at {cleaned_file}")
     
 def store_processed_votes():
     save_cleaned_votes_json()

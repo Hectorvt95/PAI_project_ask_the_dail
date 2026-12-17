@@ -47,23 +47,39 @@ def get_vote_by_id(id):
     return votes.find_one({"_id": id})
 
 def get_votes_by_section_id(debate_id, section_id, includeMembers=False):
-
-    records = list(votes.find({
+    # votes are stored one record per member vote (flattened);
+    # group them back into one record per division
+    rows = list(votes.find({
         "debate_id": debate_id,
         "debate_section": section_id
     }))
 
-    print(f'records: {records}')
+    divisions = {}
+    for row in rows:
+        vote_id = row.get("vote_id")
+        if vote_id not in divisions:
+            divisions[vote_id] = {
+                "vote_id": vote_id,
+                "date": row.get("date"),
+                "subject": row.get("subject"),
+                "outcome": row.get("outcome"),
+                "vote_count_yes": row.get("vote_count_yes"),
+                "vote_count_no": row.get("vote_count_no"),
+                "vote_count_abstain": row.get("vote_count_abstain"),
+                "votes": []
+            }
 
-    if includeMembers:
-        for record in records:
-            for v in record.get("votes") or []:
-                member_code = v.get("member_code")
+        vote = {
+            "member_code": row.get("member_code"),
+            "member_name": row.get("member_name"),
+            "vote": row.get("vote")
+        }
+        if includeMembers:
+            vote["member"] = get_member_by_id(row.get("member_code"))
 
-                if member_code:
-                    v["member"] = get_member_by_id(member_code)
+        divisions[vote_id]["votes"].append(vote)
 
-    return records
+    return list(divisions.values())
 
 def get_members():
     return list(members.find({}))

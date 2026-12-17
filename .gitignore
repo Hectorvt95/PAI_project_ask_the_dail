@@ -8,3 +8,4 @@ data/processed/debates_chunks.json
 
 # Python cache files
 __pycache__/
+data/processed/votes_cleaned.json
