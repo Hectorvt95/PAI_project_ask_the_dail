@@ -40,6 +40,9 @@ def get_questions():
 def get_question_by_id(id):
     return questions.find_one({"_id": id})
 
+def get_question_by_uri(uri):
+    return questions.find_one({"uri": uri})
+
 def get_votes():
     return list(votes.find({}))
 

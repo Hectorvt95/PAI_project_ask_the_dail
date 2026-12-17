@@ -58,7 +58,6 @@ def split_into_sections(records):
 
     return sections
 
-
 def save_sections_to_mongo(sections):
     client = MongoClient(DEBATES_MONGO_URI, serverSelectionTimeoutMS=5000)
     try:
@@ -84,7 +83,6 @@ def save_sections_to_mongo(sections):
     finally:
         client.close()
 
-
 def storage_raw_debates():
     try:
         with open(debates_raw_json, "r", encoding="utf-8") as file:
@@ -100,14 +98,12 @@ def storage_raw_debates():
     print(f"Split {len(records)} debate days into {len(sections)} debate sections")
     save_sections_to_mongo(sections)
 
-
 def load_debate_chunks():
     if not os.path.exists(DEBATES_CHUNKS_FILE):
         print(f"Error: {DEBATES_CHUNKS_FILE} not found. Run the debates preprocessing first.")
         return []
     with open(DEBATES_CHUNKS_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
-
 
 def save_debate_chunks(collection, chunks):
     deleted = collection.delete_many({})
@@ -116,13 +112,11 @@ def save_debate_chunks(collection, chunks):
     collection.insert_many(chunks)
     print(f"Inserted {collection.count_documents({})} chunks into clean_debates")
 
-
 def create_debate_indexes(collection):
     collection.create_index("date")
     collection.create_index("speakers")
     collection.create_index([("title", "text"), ("text", "text")], name="title_text")
     print("Created indexes on date, speakers, and a text index on title + text")
-
 
 def show_debate_example_queries(collection):
     print("\n1. Number of chunks from 2025 onwards:")
@@ -149,7 +143,6 @@ def show_debate_example_queries(collection):
     for chunk in results:
         pprint.pprint(chunk)
 
-
 def store_clean_debates():
     chunks = load_debate_chunks()
     if len(chunks) == 0:
@@ -166,7 +159,6 @@ def store_clean_debates():
         print(f"Error: cannot reach MongoDB at {DEBATES_MONGO_URI}. Is the Docker container running?")
     finally:
         client.close()
-
 
 ## - BILLS STORAGE -##
 bills_raw_json = Path(__file__).resolve().parents[2] / "data" / "raw" / "bills.json"
@@ -216,7 +208,6 @@ def storage_raw_bills():
 
     else:
          print(f"No records have been loaded from json file")
-
 
 def storage_bills():
     print("--------saving  cleaned records from json to Mongo--------")

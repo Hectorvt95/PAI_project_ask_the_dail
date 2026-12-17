@@ -56,14 +56,12 @@ def read_raw_sections():
     finally:
         client.close()
 
-
 def is_valid_date(text):
     try:
         datetime.strptime(text, "%Y-%m-%d")
         return True
     except (TypeError, ValueError):
         return False
-
 
 def get_speeches(raw):
     speeches = []
@@ -83,7 +81,6 @@ def get_speeches(raw):
         speeches = raw.get("xml_speeches", [])
     return speeches
 
-
 def validate_sections(raw_sections):
     valid = []
     rejected = 0
@@ -96,7 +93,6 @@ def validate_sections(raw_sections):
             continue
         valid.append(raw)
     return valid, rejected
-
 
 def flatten_speeches(sections):
     speeches = []
@@ -117,7 +113,6 @@ def flatten_speeches(sections):
             position += 1
     return speeches
 
-
 def fix_broken_characters(text):
     if "Ã" in text or "â€" in text:
         try:
@@ -125,7 +120,6 @@ def fix_broken_characters(text):
         except (UnicodeEncodeError, UnicodeDecodeError):
             pass
     return text
-
 
 def remove_speaker_label(text, speaker):
     labels = list(CHAIR_LABELS)
@@ -144,13 +138,11 @@ def remove_speaker_label(text, speaker):
             return text.strip()
     return text
 
-
 def clean_text(text, speaker):
     text = fix_broken_characters(text)
     text = " ".join(text.split())
     text = remove_speaker_label(text, speaker)
     return text
-
 
 def clean_speeches(speeches):
     cleaned = []
@@ -170,7 +162,6 @@ def clean_speeches(speeches):
         cleaned.append(speech)
     return cleaned, missing, changed
 
-
 def remove_short_speeches(speeches):
     kept = []
     removed = 0
@@ -182,7 +173,6 @@ def remove_short_speeches(speeches):
         speech["word_count"] = word_count
         kept.append(speech)
     return kept, removed
-
 
 def remove_duplicates(speeches):
     kept = []
@@ -197,13 +187,11 @@ def remove_duplicates(speeches):
         kept.append(speech)
     return kept, removed
 
-
 def save_speeches(speeches):
     os.makedirs(DEBATES_SPEECHES_FILE.parent, exist_ok=True)
     with open(DEBATES_SPEECHES_FILE, "w", encoding="utf-8") as file:
         json.dump(speeches, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(speeches)} clean speeches to {DEBATES_SPEECHES_FILE}")
-
 
 def save_quality_report(rows):
     os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
@@ -213,7 +201,6 @@ def save_quality_report(rows):
         for row in rows:
             writer.writerow(row)
     print(f"Saved the data-quality table to {DEBATES_QUALITY_FILE}")
-
 
 def clean_debates():
     quality = []
@@ -254,14 +241,12 @@ def clean_debates():
     save_speeches(speeches)
     save_quality_report(quality)
 
-
 def load_speeches():
     if not os.path.exists(DEBATES_SPEECHES_FILE):
         print(f"Error: {DEBATES_SPEECHES_FILE} not found. Run clean_debates first.")
         return []
     with open(DEBATES_SPEECHES_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
-
 
 def group_by_section(speeches):
     sections = {}
@@ -271,7 +256,6 @@ def group_by_section(speeches):
             sections[section_id] = []
         sections[section_id].append(speech)
     return sections
-
 
 def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
     return {
@@ -287,7 +271,6 @@ def build_chunk(first_speech, words, speakers, chunk_no, cleaned_at):
         "word_count": len(words),
         "cleaned_at": cleaned_at
     }
-
 
 def chunk_section(section_speeches, cleaned_at):
     chunks = []
@@ -317,7 +300,6 @@ def chunk_section(section_speeches, cleaned_at):
             chunks.append(new_chunk)
     return chunks
 
-
 def make_chunks(speeches):
     cleaned_at = datetime.now(timezone.utc).isoformat()
     sections = group_by_section(speeches)
@@ -327,13 +309,11 @@ def make_chunks(speeches):
         all_chunks.extend(chunk_section(sections[section_id], cleaned_at))
     return all_chunks
 
-
 def save_debate_chunks_file(chunks):
     os.makedirs(DEBATES_CHUNKS_FILE.parent, exist_ok=True)
     with open(DEBATES_CHUNKS_FILE, "w", encoding="utf-8") as file:
         json.dump(chunks, file, indent=4, ensure_ascii=False)
     print(f"Saved {len(chunks)} chunks to {DEBATES_CHUNKS_FILE}")
-
 
 def add_to_quality_report(speech_count, chunk_count):
     os.makedirs(DEBATES_QUALITY_FILE.parent, exist_ok=True)
@@ -341,7 +321,6 @@ def add_to_quality_report(speech_count, chunk_count):
         writer = csv.writer(file)
         row = ["chunking", speech_count, chunk_count, f"chunks of up to {CHUNK_WORDS} words"]
         writer.writerow(row)
-
 
 def transform_debates():
     speeches = load_speeches()
@@ -355,12 +334,10 @@ def transform_debates():
     save_debate_chunks_file(chunks)
     add_to_quality_report(len(speeches), len(chunks))
 
-
 def process_debates():
 
     clean_debates()
     transform_debates()
-
 
 def store_processed_debates():
     store_clean_debates()
@@ -442,7 +419,7 @@ def retrieve_preprocessed_questions():
         print(f"A count of {duplicated} duplicates were extracted from the raw questions")
         df = df.drop_duplicates(subset="question_uri")
 
-    df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
+    #df = df.sample(n=min(2000, len(df)), random_state=42).copy() #reproducibly select up to 2000 random questions
     df["question_showAs"] = df["question_showAs"].str.strip() #to remove the extra spaces before and after the
 
     #selection of the columns we want to drop as we dont need them to be in the database
@@ -478,7 +455,7 @@ def retrieve_preprocessed_questions():
         "question_debateSection_formats_xml_uri": "answer_xml_url"
     })
 
-    print(f"A random subset of {len(df_selected)} questions has been created")
+    print(f"A Set of {len(df_selected)} questions has been created")
     return df_selected
 
 def extract_answers(df_selected):

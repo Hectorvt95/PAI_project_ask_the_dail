@@ -83,13 +83,14 @@ def enrich_results(query):
 
         for res in results:
             _id = res.get("_id")
+            uri = res.get("uri")
             collection = get_collection_name_by_uri(_id)
             data = {}
 
             if collection == "bills":
                 data = searchMongo.get_bill_by_id(_id)
             elif collection == "questions":
-                data = searchMongo.get_question_by_id(_id)
+                data = searchMongo.get_question_by_uri(_id)
             elif collection == "debates":
                 data = searchMongo.get_debate_by_id(_id)
 
