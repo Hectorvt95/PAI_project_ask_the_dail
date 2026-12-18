@@ -11,15 +11,15 @@ def main ():
     #** ACQUIRE DATASETS **# -  Fetch from API and save the response as a JSON
     print("ACQUIRING DATASETS STARTED ****************** --------------------")
     ## - Questions
-    ingestion.execute_ingestion_questions()
+    #ingestion.execute_ingestion_questions()
     # - Bills
-    ingestion.execute_ingestion_bills()
+    #ingestion.execute_ingestion_bills()
     # - Debates
-    ingestion.execute_ingestion_debates()
+    #ingestion.execute_ingestion_debates()
     # - Members
-    ingestion.execute_ingestion_members()
+    #ingestion.execute_ingestion_members()
     # - Votes
-    ingestion.execute_ingestion_votes()
+    #ingestion.execute_ingestion_votes()
     print("ACQUIRING DATASETS ENDED ****************** --------------------\n\n")
     #
     #** STORE RAW RECORDS IN MONGO DB *##

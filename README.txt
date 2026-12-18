@@ -1,63 +1,61 @@
 ASK THE DAIL
-Semantic search over Irish parliamentary debates, questions and bills.
-H9PAI Programming for AI, National College of Ireland, December 2026.
 
 PREREQUISITES
-- Python 3.13
-- Docker Desktop (runs MongoDB Atlas Local 8.3, which supports $vectorSearch)
-- Internet access for the Oireachtas API and the first model download
-  (sentence-transformers/all-MiniLM-L6-v2, about 90 MB, from Hugging Face)
+- Python 3.13 (or a compatible Python version)
+- Docker Desktop with Docker Compose
+- Internet access
 
-SETUP (run from the project folder)
-1. Start MongoDB:
-     docker compose -f database/nosql/compose.yaml up -d
-   It listens on 127.0.0.1:27018.
-2. Create and activate a virtual environment, then install the packages:
-     python -m venv venv
-     venv\Scripts\Activate.ps1          (Windows)
-     source venv/bin/activate           (macOS/Linux)
-     pip install -r requirements.txt
-3. Copy .env.example to .env. The defaults work with step 1.
+1. CREATE A PYTHON ENVIRONMENT
 
-RUN THE PIPELINE
-     python -m src.run_pipeline
-It runs every stage in order:
-  1. Acquire   - fetch questions, bills, debates, members and votes from the API
-  2. Store raw - save the raw records in MongoDB (then fill debate text from XML)
-  3. Process   - validate, clean and chunk the records
-  4. Store     - save the processed records in MongoDB
-  5. Merge     - copy debates, questions and bills into the ask_the_dail collection
-  6. Embed     - add 384-number embeddings and create ask_the_dail_vector_index
-A full run takes a long time, mainly the debate download and the embeddings.
-Large debate files are not in the repository; the pipeline rebuilds them.
-Note: after the index is created, MongoDB may need a few minutes to build it
-before searches return results.
+Windows PowerShell:
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
 
-USE THE APPLICATION
-     python -m src.ui.window
-Type a question in your own words. Results show the title, source link and
-% similarity. Example: "the army and navy do not have enough staff".
+macOS / Linux:
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
 
-RUN THE TESTS
-     python -m pytest tests -v
-Expected: 13 passed. MongoDB must be running, or the 3 integration tests are skipped.
+2. START THE MONGODB CONTAINER
 
-REPRODUCE THE EVALUATION
-     python -m src.analysis.evaluate
-Choose 4 to score the evaluation. Expected output (results/outputs/evaluation_scores.csv):
-  semantic exact      P@5 0.96  MRR 1.0
-  semantic paraphrase P@5 0.90  MRR 0.95
-  keyword  exact      P@5 0.94  MRR 1.0
-  keyword  paraphrase P@5 0.70  MRR 0.95
-Do not choose 3 unless you want a new judging sheet: it replaces the marked one.
+From the project root:
+    docker compose -f database/nosql/compose.yaml up -d
+
+The compose file starts MongoDB Atlas Local 8.3 as the container ask_the_dail and maps it to 127.0.0.1:27018. Check that it is running:
+    docker compose -f database/nosql/compose.yaml ps
+
+To follow startup logs:
+    docker logs -f ask_the_dail
+
+Wait until MongoDB is ready before running the pipeline. The database and configuration are kept in Docker volumes
+
+3. RUN THE DATA PIPELINE
+
+With the virtual environment active and MongoDB running:
+    python -m src.run_pipeline
+
+The pipeline acquires questions, bills, debates, members and votes from the Oireachtas API, writes raw JSON under data/raw, loads raw records into MongoDB, processes and saves cleaned data under data/processed, and merges searchable questions and debate chunks into the unified ask_the_dail collection. It then creates document embeddings and the ask_the_dail_vector_index used by semantic search.
+
+The intended data scope starts on 18 December 2024 (the beginning of the 34th Dáil) and runs to the current date. Some bills carried over from the 33rd Dáil may also be included where they continued in the 34th. Ingestion behavior is implemented per source, so check the corresponding ingestion module if changing or verifying the date scope.
+
+4. OPEN THE SEARCH WINDOW
+
+After the pipeline has completed and the vector index is ready, run from the project root:
+    python -m src.ui.window
+
+Enter a natural-language query in the search box and select Search (or press Enter). The window displays the most relevant records found in MongoDB. Search results are retrieved from the indexed application data; they are not generated answers.
+
 
 PROJECT LAYOUT
-  src/ingestion       acquisition from the API (JSON and XML)
-  src/storage         raw and processed storage in MongoDB
-  src/preprocessing   cleaning, chunking and merging
-  src/services        embeddings, vector index and search
-  src/ui              Tkinter search window
-  src/analysis        search evaluation
-  src/utils           validation, exceptions, retry helper, config
-  tests               pytest tests (unit, failure, integration)
-  results/outputs     evaluation scores, judging sheet, charts
+    database/nosql/compose.yaml   MongoDB Atlas Local container definition
+    src/ingestion/               Oireachtas API and XML acquisition
+    src/storage/                 MongoDB read/write operations
+    src/preprocessing/           cleaning, chunking and unified collections
+    src/services/                embeddings and semantic search
+    src/ui/                      Tkinter client window
+    data/raw/                    acquired JSON source data
+    data/processed/              cleaned and transformed JSON data
+    results/                     evaluation outputs and figures

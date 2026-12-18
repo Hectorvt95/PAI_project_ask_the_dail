@@ -1,7 +1,7 @@
 step,records_before,records_after,note
-validate,8036,7226,"810 sections with no ID, a bad date or no speech text"
-flatten,7226,102633,one record per speech
-clean text,102633,102633,0 speeches with no text; 82313 texts tidied
-short interjections,102633,83223,19410 speeches under 8 words
-duplicates,83223,83144,79 repeated speeches
-chunking,83144,116336,chunks of up to 200 words
+validate,8103,7283,"820 sections with no ID, a bad date or no speech text"
+flatten,7283,103447,one record per speech
+clean text,103447,103447,0 speeches with no text; 83094 texts tidied
+short interjections,103447,83852,19595 speeches under 8 words
+duplicates,83852,83773,79 repeated speeches
+chunking,83773,117217,chunks of up to 200 words
