@@ -8,7 +8,7 @@ db = client["ask_the_dail"]
 votes = db["votes"]
 questions= db["questions"]
 members = db["members"]
-debates = db["debates"] 
+debates = db["clean_debates"] 
 bills = db["bills"] 
 
 def get_bills():
@@ -40,14 +40,56 @@ def get_questions():
 def get_question_by_id(id):
     return questions.find_one({"_id": id})
 
-def get_question_by_uri(uri):
-    return questions.find_one({"uri": uri})
+def get_question_by_uri(uri, includeMembers=False, includeVotes=False):
+    question = questions.find_one({"uri": uri})
+
+    if includeVotes and question:
+        question["votes"] = get_votes_by_date(question.get('date', ''), question.get('debate_id', ''), includeMembers)
+
+    return question
 
 def get_votes():
     return list(votes.find({}))
 
 def get_vote_by_id(id):
     return votes.find_one({"_id": id})
+    
+
+def get_votes_by_date(date, section_id, includeMembers=False):
+    # votes are stored one record per member vote (flattened);
+    # group them back into one record per division
+    rows = list(votes.find({
+        "date": date,
+        "debate_section": section_id
+    }))
+
+    divisions = {}
+    for row in rows:
+        vote_id = row.get("vote_id")
+        if vote_id not in divisions:
+            divisions[vote_id] = {
+                "vote_id": vote_id,
+                "date": row.get("date"),
+                "subject": row.get("subject"),
+                "outcome": row.get("outcome"),
+                "vote_count_yes": row.get("vote_count_yes"),
+                "vote_count_no": row.get("vote_count_no"),
+                "vote_count_abstain": row.get("vote_count_abstain"),
+                "votes": []
+            }
+
+        vote = {
+            "member_code": row.get("member_code"),
+            "member_name": row.get("member_name"),
+            "vote": row.get("vote")
+        }
+        if includeMembers:
+            vote["member"] = get_member_by_id(row.get("member_code"))
+
+        divisions[vote_id]["votes"].append(vote)
+
+    return list(divisions.values())
+
 
 def get_votes_by_section_id(debate_id, section_id, includeMembers=False):
     # votes are stored one record per member vote (flattened);
@@ -99,6 +141,26 @@ def get_debates():
 def get_debate_by_id(id):
     return debates.find_one({"_id": id})
 
+def get_debate_section_by_debate_id(id, includeMembers=False, includeVotes=False):
+    debate = debates.find_one({"_id": id})
+
+    if debate:          
+        #============================================
+        #===== Getting related Votes ================
+        #============================================
+        if includeVotes:
+            debate["votes"] = get_votes_by_date(
+                debate.get("date"),
+                debate.get("section_id").split("/")[-1],
+                includeMembers
+            )
+
+    
+    return debate
+                                    
+
+
+
 def get_debate_section(debate_id, section_id, includeQuestions=False, includeMembers=False, includeVotes=False):
 
     records = list(debates.aggregate([
@@ -148,7 +210,7 @@ def get_debate_section(debate_id, section_id, includeQuestions=False, includeMem
     #===== Getting related Votes ================
     #============================================
     if includeVotes:
-        section["votes"] = get_votes_by_section_id(
+        section["votes"] = get_votes_by_date(
             debate_id,
             section_id,
             includeMembers
