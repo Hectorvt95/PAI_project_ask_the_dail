@@ -8,7 +8,7 @@ import sys
 
 sys.path.append(str(Path.cwd().parent))
 PATH_DIR= Path(__file__).resolve().parent.parent
-TOP_K = 5
+TOP_K = 10
 
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
