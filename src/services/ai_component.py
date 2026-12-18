@@ -1,4 +1,4 @@
-from pymongo import MongoClient, errors
+from pymongo import MongoClient, errors, UpdateOne
 from sentence_transformers import SentenceTransformer
 
 
@@ -16,34 +16,28 @@ def vectorise():
 
     #this will include merged collections from mongo db - this part filters the embedding col and it retrieves then text and title
     records = list(COLLECTION.find({"embedding":{"$exists":False}}, {"text":1,"title":1}))
+    print(f"{len(records)} records without an embedding")
 
-    #we have to extract the text for each record
-    text = []
+    #records are encoded in batches, which is much faster than one record at a time
+    BATCH = 500
+    for start in range(0, len(records), BATCH):
+        batch = records[start:start + BATCH]
 
-    for record in records:
-        _id = record.get("_id")
-        text = []
-        text.append(
-            f"text: {record.get('text', '')}  \n"
-            f"title: {record.get('title', '')}"
-        )
+        texts = []
+        for record in batch:
+            texts.append(f"text: {record.get('text', '')}  \ntitle: {record.get('title', '')}")
 
         vectors = model.encode(
-                            text,
+                            texts,
                             normalize_embeddings=True,
                             batch_size=64).tolist()
 
-        result = COLLECTION.update_one(
-            {"_id": _id},
-            {"$set": {"embedding": vectors[0]}},
-            upsert=True)
+        updates = []
+        for record, vector in zip(batch, vectors):
+            updates.append(UpdateOne({"_id": record["_id"]}, {"$set": {"embedding": vector}}))
 
-        if result.upserted_id:
-            print(f"Record with id {_id} saved as vector")
-        elif result.modified_count:
-            print(f"Record with id {_id} updated with embedding vectors")
-        else:
-            print(f"Record with id {_id} already exists without changes")
+        result = COLLECTION.bulk_write(updates)
+        print(f"Embedded {start + len(batch)} of {len(records)} records ({result.modified_count} updated)")
 
     #client.close()
 
