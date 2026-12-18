@@ -45,7 +45,7 @@ FOOTER= "Msc in AI | PAI | Fara - Héctor - Fernanda | (Dic 2026)"
 FOOTER_FG= "#FCFCFA"
 FOOTER_BG= "#444444"
 
-DOCUMENT_MAX_LENGTH = 100
+DOCUMENT_MAX_LENGTH = 2000
 MAX_MEMBERS_VOTE = 20
 MEMBERS_YES_BG = "#83C937"
 MEMBERS_NO_BG = "#EB5F5E"
@@ -188,6 +188,7 @@ def display_results(results):
         document_type =  result.get("data_type") or {}
         document_data =  result.get("data") or {}
         document_content = ""
+        votes = document_data.get("votes") or []
 
         if document_type == "bills":
 
@@ -195,10 +196,10 @@ def display_results(results):
             member = primary_sponsor.get("member") or {}
             full_name = member.get("full_name", "")
 
-            document_content = f"""
-            Bill Number : {document_data.get("bill_number")} - {document_data.get("type")} - {document_data.get("year")} 
-            {"Primary sponsor: {full_name}" if full_name else ""}
-            """
+            document_content = (
+                f"Bill Number: {document_data.get('bill_number')} - {document_data.get('type')} - {document_data.get('year')}\n"
+                + (f"Primary sponsor: {full_name}\n" if full_name else "\n")
+)
 
         elif document_type == "questions":
             question_by = document_data.get("deputy") or {}
@@ -206,32 +207,47 @@ def display_results(results):
             question_text = document_data.get("question_text") or {}
             question_answer = document_data.get("answer_text") or {}
             topic = document_data.get("topic") or {}
+           
 
             # It doesnt return the question_number ??
             # Question number : {document_data.get("question_number")} related to the debate with id {document_data.get("debate_id")}
-            document_content = f"""
-            Question made by {question_by} to {question_to} related to {topic}
-            Question: {question_text}
-            Answer: {question_answer}
-            """
-        elif document_type == "debates":
-            document_content = result.get("text")#TODO
+            document_content = (
+                    f"Question made by {question_by} to {question_to} related to {topic}\n"
+                    f"Question: {question_text}\n"
+                    f"Answer: {question_answer}"
+                )
+     
 
-        tk.Label(
+        elif document_type == "debates":
+            document_content = result.get("text")
+
+            speakers = document_data.get("speakers") or {}
+            date = document_data.get("date") or {}                               
+
+            document_content = (f"Debate by {speakers} about to {document_title} on {date}\n")
+            
+
+        text_label_title =tk.Label(
             content,
             text=document_title,
             font=(FONT, 11, "bold"),
             bg=row_bg,
             anchor="w",
-            justify="left",
-            wraplength=800
-        ).pack(fill="x", padx=10, pady=(10, 3))
+            justify="left"
+        )
+        
+        text_label_title.pack(fill="x", padx=10, pady=(10, 3))
+        
+        text_label_title.bind(
+            "<Configure>",
+            lambda e: e.widget.configure(wraplength=max(1, e.width - 4)))
+
 
         document_text = document_content[:DOCUMENT_MAX_LENGTH] + (
             "..." if len(document_content) > DOCUMENT_MAX_LENGTH else ""
         )
 
-        tk.Label(
+        text_label_content = tk.Label(
             content,
             text=document_text,
             font=(FONT, 10),
@@ -239,7 +255,28 @@ def display_results(results):
             bg=row_bg,
             justify="left",
             anchor="w"
-        ).pack(fill="x", padx=10, pady=(0, 10))
+        )
+        text_label_content.pack(fill="x", padx=10, pady=(0, 10))
+
+        text_label_content.bind(
+            "<Configure>",
+            lambda e: e.widget.configure(wraplength=max(1, e.width - 4)))
+
+        if len(votes) > 0:
+            for voting in votes:
+                members = voting.get("votes", [])
+
+                yes_members = [(vote.get("member") or {}).get("full_name") for vote in members if vote.get("vote") == "Yes"]
+                no_members = [(vote.get("member") or {}).get("full_name") for vote in members if vote.get("vote") == "No"]
+                abs_members = [(vote.get("member") or {}).get("full_name") for vote in members if vote.get("vote") == "Absent"]
+
+                total_yes = voting.get("vote_count_yes", 0)
+                total_no = voting.get("vote_count_no", 0)
+                total_abs = voting.get("vote_count_abstain", 0)
+        
+            display_member_labels(content, f"{total_yes} Members voted YES:", yes_members, MEMBERS_YES_BG, row_bg)
+            display_member_labels(content, f"{total_no} Members voted NO:", no_members, MEMBERS_NO_BG, row_bg)
+            display_member_labels(content, f"{total_abs} Members Absent:", abs_members, MEMBERS_ABS_BG, row_bg)
                                              
 
         #============================================
@@ -309,8 +346,9 @@ def hide_error():
 
 window = tk.Tk()
 window.title(TITLE)
-window.geometry(WINDOW_SIZE)
+# window.geometry(WINDOW_SIZE)
 window.configure(bg=BG)
+window.state("zoomed")
 
 
 # ==============================================================

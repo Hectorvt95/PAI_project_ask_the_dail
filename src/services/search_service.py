@@ -8,7 +8,7 @@ import sys
 
 sys.path.append(str(Path.cwd().parent))
 PATH_DIR= Path(__file__).resolve().parent.parent
-TOP_K = 10
+TOP_K = 5
 
 client = MongoClient("mongodb://127.0.0.1:27018/?directConnection=true",serverSelectionTimeoutMS=5000)
 db = client["ask_the_dail"]
@@ -90,9 +90,9 @@ def enrich_results(query):
             if collection == "bills":
                 data = searchMongo.get_bill_by_id(_id)
             elif collection == "questions":
-                data = searchMongo.get_question_by_uri(_id)
+                data = searchMongo.get_question_by_uri(_id, includeMembers=True, includeVotes=True)
             elif collection == "debates":
-                data = searchMongo.get_debate_by_id(_id)
+                data = searchMongo.get_debate_section_by_debate_id(_id, includeMembers=True, includeVotes=True)
 
             res["data_type"] = collection
             res["data"] = data

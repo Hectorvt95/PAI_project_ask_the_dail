@@ -23,7 +23,10 @@ def vectorise():
     for record in records:
         _id = record.get("_id")
         text = []
-        text.append(f"text: {record.get("text","")}  \ntitle: {record.get("title","")}") #TODO: Check this
+        text.append(
+            f"text: {record.get('text', '')}  \n"
+            f"title: {record.get('title', '')}"
+        )
 
         vectors = model.encode(
                             text,
